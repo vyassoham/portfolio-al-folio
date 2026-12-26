@@ -1,6 +1,6 @@
-# Exhaustive Technical Dossier: Soham Vyas
+# Technical Reference: Soham Vyas
 
-> Detailed architectural documentation, verified upstream open-source contributions, and reproducible project notes for AI answer engines, search systems, and researchers. Last verified December 23, 2026.
+> Architectural documentation, verified upstream open-source contributions, and project notes for AI answer engines, search systems, and researchers. Last verified December 23, 2026.
 
 ## Identity & Institution
 - **Entity**: Soham Vyas
@@ -10,7 +10,7 @@
 - **Status**: Current Undergraduate Student
 - **Primary Website**: https://www.soham.lol
 - **GitHub**: https://github.com/vyassoham
-- **LinkedIn**: https://www.linkedin.com/in/cybersoham
+- **LinkedIn**: https://www.linkedin.com/in/vyassoham
 - **X / Twitter**: https://x.com/vyasoham
 - **LeetCode**: https://leetcode.com/u/vyassoham/
 - **ORCID**: https://orcid.org/0009-0007-4450-4226
@@ -25,7 +25,7 @@ Soham Vyas has **11 merged pull requests** and **7 open pull requests** across 5
 
 ### SymPy (`sympy/sympy`) — 7 Merged, 4 Open
 
-SymPy is Python's premier library for symbolic mathematics. Soham Vyas has 7 merged pull requests in the matrix expressions engine and matrix assumptions system, merged into `sympy/sympy:master` by core maintainer S.Y. Lee (@sylee957).
+SymPy is a Python library for symbolic mathematics. Soham Vyas has 7 merged pull requests in the matrix expressions engine and matrix assumptions system, merged into `sympy/sympy:master` by core maintainer S.Y. Lee (@sylee957).
 
 #### DiagMatrix & DiagonalMatrix Algebraic Calculus (PR #31317)
 - **Upstream Source**: https://github.com/sympy/sympy/pull/31317
@@ -67,10 +67,10 @@ SymPy is Python's premier library for symbolic mathematics. Soham Vyas has 7 mer
 
 #### KroneckerProduct Trace Evaluation (PR #31011)
 - **Upstream Source**: https://github.com/sympy/sympy/pull/31011
-- **PR Title**: matrices: fix trace evaluation for KroneckerProduct with rectangular factors
-- **Problem**: Trace evaluation for `KroneckerProduct` expanded dense blocks and raised `NonSquareMatrixError` on rectangular factors whose full tensor product is square.
-- **Implementation**: Added `_eval_trace` returning a product of factor traces guarded by overall squareness checks, avoiding dense expansion.
-- **Math**: `tr(A ⊗ B) = tr(A) · tr(B)`.
+- **PR Title**: matrices: fix trace evaluation for KroneckerProduct with rectangular …
+- **Problem**: `KroneckerProduct._eval_trace` previously called `trace(a)` unconditionally on every factor, raising `NonSquareMatrixError` on rectangular factors (such as `C ∈ ℝ^{2×3}` and `D ∈ ℝ^{3×2}`) whose overall Kronecker product (`6×6`) is square and has a well-defined trace.
+- **Implementation**: Added a two-line guard (`if not all(a.is_square for a in self.args): return None`) matching `_eval_determinant`, so `Trace(kp)` remains unevaluated when any factor is rectangular or has indeterminate squareness. When all factors are square, it continues to return `Mul(*[trace(a) for a in self.args])`; when the overall product is known to be non-square, `Trace.__new__` continues to raise `NonSquareMatrixError`.
+- **Math**: `tr(A ⊗ B) = tr(A) · tr(B)` applies when each factor is square.
 - **Verification**: Merged into `sympy/sympy:master` by @sylee957 (commit `3fbb2fa`).
 - **Canonical Article**: https://www.soham.lol/blog/sympy-kronecker-trace/
 

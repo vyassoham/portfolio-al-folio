@@ -33,11 +33,7 @@ related:
   - kicker: "Engineering Publication"
     title: "Quantifying Cryptographic Strength: Shannon Entropy & NIST 800-63B"
     url: "/blog/shannon-entropy-cybersecurity/"
-    cta: "Read Publication →"
-  - kicker: "Next Project"
-    title: "AI Rate Limiter Shield: Distributed Sliding Windows"
-    url: "/projects/ai-rate-limiter-shield/"
-    cta: "View Project Architecture →"
+    cta: "Read Article →"
 next_title: "AI Rate Limiter Shield: Distributed Sliding Windows"
 next_url: "/projects/ai-rate-limiter-shield/"
 ---
@@ -46,7 +42,7 @@ next_url: "/projects/ai-rate-limiter-shield/"
 
 Traditional password strength meters rely on superficial heuristic rules—such as requiring one uppercase letter, one digit, and one symbol. These simplistic rules create a false sense of security while encouraging predictable patterns like `P@ssword1!`.
 
-Modern adversaries utilize dedicated GPU hash cracking rigs (e.g. 8x NVIDIA RTX 4090 clusters) capable of computing upwards of **100 Billion NTLM/MD5 hashes per second (~100 GH/s, based on published Hashcat benchmark figures)**. To accurately assess resistance against such attacks, software must model true **information-theoretic entropy** rather than arbitrary heuristic checklists.
+Modern attackers use dedicated GPU hash-cracking rigs (for example, 8x NVIDIA RTX 4090 clusters) capable of computing upwards of **100 Billion NTLM/MD5 hashes per second (~100 GH/s, based on published Hashcat benchmark figures)**. To accurately assess resistance against such attacks, software must model true **information-theoretic entropy** rather than arbitrary heuristic checklists.
 
 ## 2. System Architecture & Component Breakdown
 
@@ -79,7 +75,7 @@ Claude Shannon's fundamental theorem of information entropy establishes the aver
   <p class="formula-card__eq formula-card__eq--accent">E = L · log₂(R) bits</p>
 </div>
 
-Where **R** is determined dynamically by analyzing character classes: lowercase (`26`), uppercase (`26`), digits (`10`), and ASCII punctuation (`32`), giving a maximum pool size of **R = 94**.
+Where **R** is set by the character classes present: lowercase (`26`), uppercase (`26`), digits (`10`), and ASCII punctuation (`32`), giving a maximum pool size of **R = 94**.
 
 ## 4. Testing Methodology & Benchmarks
 

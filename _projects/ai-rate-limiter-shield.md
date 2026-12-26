@@ -3,7 +3,7 @@ layout: project
 title: "AI Rate Limiter Shield"
 headline: "AI Rate Limiter Shield: Atomic Redis Lua & Sliding-Window Architecture"
 seo_title: "AI Rate Limiter Shield: Atomic Redis Lua Architecture | Soham Vyas"
-description: "A high-throughput API gateway middleware designed to prevent race conditions during concurrent request surges, protect LLM endpoints from token exhaustion, and detect distributed botnets using Isolation Forest machine learning."
+description: "An API gateway middleware that prevents race conditions under request bursts, protects LLM endpoints from token exhaustion, and flags bot traffic with Isolation Forest."
 image: /assets/og/og-rate-limiter.png
 og_type: article
 og_title: "AI Rate Limiter Shield: Atomic Redis Lua & Sliding-Window Architecture"
@@ -20,9 +20,9 @@ lab_label: "Test Live Simulator in Labs"
 blog_url: "/blog/redis-lua-rate-limiter/"
 blog_label: "Read Atomic Lua Technical Deep-Dive"
 lede: >-
-  A high-throughput API gateway middleware designed to prevent race conditions
-  during concurrent request surges, protect LLM endpoints from token exhaustion,
-  and detect distributed botnets using Isolation Forest machine learning.
+  An API gateway middleware that prevents race conditions
+  during concurrent request surges, protects LLM endpoints from token exhaustion,
+  and detects distributed botnets using Isolation Forest machine learning.
 summary: >-
   The AI Rate Limiter Shield enforces strict rate limits by encapsulating timestamp
   eviction (ZREMRANGEBYSCORE), cardinality checks (ZCARD), and request insertions
@@ -56,7 +56,7 @@ Under heavy automated traffic or distributed DDoS attacks, thousands of requests
 
 ## 2. The Atomic Lua Solution
 
-Redis executes Lua scripts as a single atomic operation. No other script or Redis command can execute while a script is running, completely eliminating concurrency race conditions.
+Redis executes Lua scripts as a single atomic operation. No other script or Redis command can execute while a script is running, eliminating read-modify-write race conditions inside Redis.
 
 ```lua
 -- Atomic Sliding Window in Redis Lua

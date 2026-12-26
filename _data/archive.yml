@@ -6,13 +6,13 @@
   href: https://github.com/vyassoham/quickdrop
 - title: GoLiftNGo
   description: >-
-    Hyperlocal marketplace and logistics platform with a Next.js web app and
-    native Kotlin delivery app.
+    Marketplace and delivery platform with a Next.js web app and a Kotlin
+    delivery app.
   tech: Next.js · Kotlin · TypeScript
   href: https://github.com/vyassoham/liftngo-marketplace
 - title: TalentAI
   description: >-
-    AI recruitment platform with semantic CV parsing, pgvector candidate ranking
-    and a FastAPI backend.
+    Recruitment tool with CV parsing, pgvector candidate ranking, and a FastAPI
+    backend.
   tech: Python · pgvector · Next.js
   href: https://github.com/vyassoham/talentai-recruitment

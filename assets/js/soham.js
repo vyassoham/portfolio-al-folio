@@ -9,6 +9,16 @@
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
   function pad2(n) { return String(n).padStart(2, '0'); }
   function toNum(v) { var n = parseFloat(v); return Number.isFinite(n) ? n : 0; }
+  function setText(sel, text, root) {
+    $$(sel, root).forEach(function (el) { el.textContent = text; });
+  }
+  function pressOnly(buttons, active, attr) {
+    buttons.forEach(function (b) {
+      var on = b === active;
+      b.classList.toggle('is-active', on);
+      b.setAttribute(attr || 'aria-pressed', String(on));
+    });
+  }
 
   function fallbackCopy(text) {
     try {
@@ -45,27 +55,38 @@
     var progress = $('#scroll-progress');
     var toTop = $('#to-top');
     var ticking = false;
+    var maxScroll = 0;
+
+    function measure() {
+      maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    }
 
     function onScroll() {
       var y = window.scrollY || window.pageYOffset || 0;
       if (header) header.classList.toggle('is-scrolled', y > 8);
       if (progress) {
-        var max = document.documentElement.scrollHeight - window.innerHeight;
-        var p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+        var p = maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0;
         progress.style.transform = 'scaleX(' + p + ')';
       }
       if (toTop) toTop.classList.toggle('is-visible', y > 480);
       ticking = false;
     }
 
+    function scheduleMeasureAndUpdate() {
+      window.requestAnimationFrame(function () {
+        measure();
+        onScroll();
+      });
+    }
+
     window.addEventListener('scroll', function () {
       if (!ticking) { ticking = true; window.requestAnimationFrame(onScroll); }
     }, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
+    window.addEventListener('resize', scheduleMeasureAndUpdate, { passive: true });
+    window.addEventListener('load', scheduleMeasureAndUpdate, { once: true });
     if (toTop) toTop.addEventListener('click', function () {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
-    onScroll();
   }
 
   function initMobileNav() {
@@ -185,11 +206,20 @@
     var links = $$('[data-rail-link]');
     var stations = $$('[data-station]');
     if (!links.length || !stations.length) return;
-    var ticking = false;
 
     function setActive(id) {
       links.forEach(function (a) { a.classList.toggle('is-active', a.dataset.railLink === id); });
     }
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        });
+      }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+      stations.forEach(function (s) { observer.observe(s); });
+      return;
+    }
+    var ticking = false;
     function update() {
       var mid = window.scrollY + window.innerHeight * 0.45;
       var current = stations[0];
@@ -200,7 +230,7 @@
     window.addEventListener('scroll', function () {
       if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
     }, { passive: true });
-    update();
+    window.addEventListener('load', function () { window.requestAnimationFrame(update); }, { once: true });
   }
 
   /* -------------------------------------------------------- filters/readouts */
@@ -272,7 +302,8 @@
       cards.forEach(function (c) {
         var on = c === card;
         c.classList.toggle('is-selected', on);
-        c.setAttribute('aria-pressed', String(on));
+        var btn = $('[data-pr-inspect]', c);
+        if (btn) btn.setAttribute('aria-pressed', String(on));
       });
       var title = $('[data-inspector-title]', inspector);
       if (title) title.textContent = card.dataset.prTitle || '';
@@ -406,6 +437,11 @@
         };
       }
 
+      function draftText(d) {
+        return 'From: ' + d.name + ' (' + d.email + ')\nTopic: ' + d.subject +
+          '\nReference: ' + d.ref + '\n\nMessage:\n' + d.message;
+      }
+
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         if (!validate()) {
@@ -417,9 +453,7 @@
         }
         var d = draftPayload();
         var subject = '[' + d.subject + '] Note from ' + d.name;
-        var body = 'From: ' + d.name + ' (' + d.email + ')\nTopic: ' + d.subject +
-          '\nReference: ' + d.ref + '\n\nMessage:\n' + d.message +
-          '\n\n---\nDispatched via soham.lol';
+        var body = draftText(d) + '\n\n---\nDispatched via soham.lol';
         if (status) {
           status.classList.remove('is-error');
           status.textContent = 'Opening your mail app with draft ' + d.ref + '…';
@@ -431,9 +465,7 @@
       if (copyBtn) {
         copyBtn.addEventListener('click', function () {
           var d = draftPayload();
-          var draft = 'From: ' + d.name + ' (' + d.email + ')\nTopic: ' + d.subject +
-            '\nReference: ' + d.ref + '\n\nMessage:\n' + d.message;
-          copyText(draft).then(function (ok) {
+          copyText(draftText(d)).then(function (ok) {
             if (status) {
               status.classList.remove('is-error');
               status.textContent = ok ? 'Draft copied to clipboard.' : 'Could not copy the draft.';
@@ -546,10 +578,6 @@
       });
     }
 
-    function setText(sel, text) {
-      $$(sel).forEach(function (el) { el.textContent = text; });
-    }
-
     function render() {
       var A = readMatrix('A');
       var B = readMatrix('B');
@@ -612,11 +640,7 @@
       setMatrix('B', p.B);
       var note = $('[data-matrix-note]');
       if (note) note.innerHTML = '<span aria-hidden="true">💡</span> <strong>Live Identity:</strong> ' + p.note;
-      presetBtns.forEach(function (b) {
-        var on = b.dataset.labPreset === key;
-        b.classList.toggle('is-active', on);
-        b.setAttribute('aria-pressed', String(on));
-      });
+      pressOnly(presetBtns, presetBtns.filter(function (b) { return b.dataset.labPreset === key; })[0]);
       render();
     }
 
@@ -625,10 +649,7 @@
     });
     inputs.forEach(function (inp) {
       inp.addEventListener('input', function () {
-        presetBtns.forEach(function (b) {
-          b.classList.remove('is-active');
-          b.setAttribute('aria-pressed', 'false');
-        });
+        pressOnly(presetBtns, null);
         render();
       });
     });
@@ -866,45 +887,43 @@
     };
     var timer = null;
 
-    function q(sel) { return $(sel); }
-
     function render() {
       var now = Date.now();
       timestamps = timestamps.filter(function (ts) { return ts > now - WINDOW; });
       var n = timestamps.length;
 
-      var slots = q('[data-rl-slots]');
+      var slots = $('[data-rl-slots]');
       if (slots) slots.textContent = n + ' / ' + CAPACITY + ' Slots';
-      var bar = q('[data-rl-window-bar]');
+      var bar = $('[data-rl-window-bar]');
       if (bar) {
         bar.style.width = Math.min(100, (n / CAPACITY) * 100) + '%';
         bar.classList.toggle('is-full', n >= CAPACITY);
         bar.classList.toggle('is-blocked', last.status === 429 && n >= CAPACITY);
       }
-      var allowedEl = q('[data-rl-allowed]');
+      var allowedEl = $('[data-rl-allowed]');
       if (allowedEl) allowedEl.textContent = String(allowed);
-      var blockedEl = q('[data-rl-blocked]');
+      var blockedEl = $('[data-rl-blocked]');
       if (blockedEl) blockedEl.textContent = String(blocked);
-      var latency = q('[data-rl-latency]');
+      var latency = $('[data-rl-latency]');
       if (latency) latency.textContent = (Number.isFinite(last.latencyMs) ? last.latencyMs : 0).toFixed(2);
-      var evalTs = q('[data-rl-eval-ts]');
+      var evalTs = $('[data-rl-eval-ts]');
       if (evalTs) evalTs.textContent = last.timestamp;
-      var statusEl = q('[data-rl-status]');
+      var statusEl = $('[data-rl-status]');
       if (statusEl) statusEl.textContent = String(last.status);
-      var statusTime = q('[data-rl-status-time]');
+      var statusTime = $('[data-rl-status-time]');
       if (statusTime) statusTime.textContent = last.timestamp;
-      var message = q('[data-rl-message]');
+      var message = $('[data-rl-message]');
       if (message) message.textContent = last.message;
-      var statusBox = q('[data-rl-status-box]');
+      var statusBox = $('[data-rl-status-box]');
       if (statusBox) {
         statusBox.classList.toggle('is-blocked', last.status === 429);
         statusBox.classList.toggle('is-ok', last.status === 200);
       }
-      var active = q('[data-rl-active]');
+      var active = $('[data-rl-active]');
       if (active) active.textContent = String(n);
-      var step3cmd = q('[data-rl-step3-cmd]');
+      var step3cmd = $('[data-rl-step3-cmd]');
       if (step3cmd) step3cmd.textContent = last.status === 429 ? 'DROP' : 'ZADD';
-      var step3detail = q('[data-rl-step3-detail]');
+      var step3detail = $('[data-rl-step3-detail]');
       if (step3detail) {
         step3detail.textContent = last.status === 429
           ? 'ip:client_102 rejected (429, no write)'
@@ -913,10 +932,10 @@
 
       var recent = timestamps.filter(function (ts) { return ts > now - 2500; }).length;
       var high = recent >= 4;
-      var classifier = q('[data-rl-classifier]');
+      var classifier = $('[data-rl-classifier]');
       if (classifier) classifier.textContent = high ? 'Botnet / High-Velocity' : 'Normal User';
       var risk = high ? 94 : Math.min(recent * 18, 45);
-      var riskEl = q('[data-rl-risk]');
+      var riskEl = $('[data-rl-risk]');
       if (riskEl) riskEl.textContent = 'Risk: ' + risk + '%';
       var anomalyRow = $('.anomaly-row');
       if (anomalyRow) anomalyRow.classList.toggle('is-anomaly', high);
@@ -942,7 +961,7 @@
         var wait = Math.max(1, Math.ceil((oldest + WINDOW - now) / 1000));
         last = {
           status: 429,
-          message: '429 TOO MANY REQUESTS — Atomic Lua threshold exceeded! Retry-After: ' + wait + 's. Lock-free drop.',
+          message: '429 TOO MANY REQUESTS — Lua window full. Retry-After: ' + wait + 's. Request dropped.',
           timestamp: time,
           latencyMs: latency
         };
@@ -1117,17 +1136,6 @@
       if (bytes > 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
       return (bytes / 1024).toFixed(2) + ' KB';
     }
-    function setText(sel, text) {
-      var el = slider.querySelector(sel);
-      if (el) el.textContent = text;
-    }
-    function clearPresets() {
-      presets.forEach(function (p) {
-        p.classList.remove('is-active');
-        p.setAttribute('aria-pressed', 'false');
-      });
-    }
-
     function update() {
       var n = nRange ? toNum(nRange.value) : 50;
       var m = mRange ? toNum(mRange.value) : 50;
@@ -1141,42 +1149,37 @@
       var saved = ((1 - optOps / naiveOps) * 100).toFixed(6);
       var ratio = naiveOps / Math.max(1, optOps);
 
-      setText('[data-kron-n-val]', n + ' × ' + n);
-      setText('[data-kron-m-val]', m + ' × ' + m);
-      setText('[data-kron-size]', totalDim.toLocaleString('en-US') + ' × ' + totalDim.toLocaleString('en-US'));
-      setText('[data-kron-cells]', '(' + totalElements.toLocaleString('en-US') + ' cells)');
-      setText('[data-kron-mem]', mem);
-      setText('[data-kron-naive-ops]', formatOps(naiveOps));
-      setText('[data-kron-opt-ops]', optOps + ' ops');
-      setText('[data-kron-saved]', saved + '% operations saved');
-      setText('[data-kron-ratio]', ratio.toLocaleString('en-US', { maximumFractionDigits: 0 }) + '× Faster');
+      setText('[data-kron-n-val]', n + ' × ' + n, slider);
+      setText('[data-kron-m-val]', m + ' × ' + m, slider);
+      setText('[data-kron-size]', totalDim.toLocaleString('en-US') + ' × ' + totalDim.toLocaleString('en-US'), slider);
+      setText('[data-kron-cells]', '(' + totalElements.toLocaleString('en-US') + ' cells)', slider);
+      setText('[data-kron-mem]', mem, slider);
+      setText('[data-kron-naive-ops]', formatOps(naiveOps), slider);
+      setText('[data-kron-opt-ops]', optOps + ' ops', slider);
+      setText('[data-kron-saved]', saved + '% operations saved', slider);
+      setText('[data-kron-ratio]', ratio.toLocaleString('en-US', { maximumFractionDigits: 0 }) + '× faster', slider);
 
       var bar = slider.querySelector('[data-kron-bar]');
       if (bar) bar.style.width = '100%';
       var insight = slider.querySelector('[data-kron-insight]');
       if (insight) {
         var td = totalDim.toLocaleString('en-US');
-        insight.innerHTML = '<strong>Key Insight:</strong> Rather than generating the full (' + td + ' × ' + td +
-          ') Kronecker block matrix in memory, the new algorithm applies the tensor trace theorem: ' +
-          '<code>tr(A ⊗ B) = tr(A) · tr(B)</code>. Expanded matrix memory drops from <strong>' + mem +
-          '</strong> to <strong>negligible scalar metadata</strong>, and evaluation complexity drops from ' +
-          '<strong>O(n³)</strong> explicit expansion to <strong>O(1)</strong> symbolic rewrite steps!';
+        insight.innerHTML = 'Rather than building the full (' + td + ' × ' + td +
+          ') Kronecker block matrix in memory, SymPy applies <code>tr(A ⊗ B) = tr(A) · tr(B)</code> for square factors. ' +
+          'Expanded matrix memory drops from <strong>' + mem +
+          '</strong> to scalar expression nodes, avoiding explicit expansion.';
       }
       setRangeFill(nRange);
       setRangeFill(mRange);
     }
 
-    if (nRange) nRange.addEventListener('input', function () { clearPresets(); update(); });
-    if (mRange) mRange.addEventListener('input', function () { clearPresets(); update(); });
+    if (nRange) nRange.addEventListener('input', function () { pressOnly(presets, null); update(); });
+    if (mRange) mRange.addEventListener('input', function () { pressOnly(presets, null); update(); });
     presets.forEach(function (p) {
       p.addEventListener('click', function () {
         if (nRange) nRange.value = p.dataset.n;
         if (mRange) mRange.value = p.dataset.m;
-        presets.forEach(function (x) {
-          var on = x === p;
-          x.classList.toggle('is-active', on);
-          x.setAttribute('aria-pressed', String(on));
-        });
+        pressOnly(presets, p);
         update();
       });
     });
@@ -1215,7 +1218,7 @@
 
     function sip() {
       sips += 1;
-      if (countEl) countEl.textContent = 'Click to Sip (' + sips + ' sips · ' + (sips * 65) + 'mg)';
+      if (countEl) countEl.textContent = 'Click to sip (' + sips + ' sips · ' + (sips * 65) + ' mg)';
       if (quoteEl && data.coffee && data.coffee.length) {
         quoteEl.textContent = data.coffee[(sips - 1) % data.coffee.length];
       }
@@ -1269,7 +1272,7 @@
           window.location.href = '/blog/';
         } else if (cmd === 'coffee' || cmd === 'sip') {
           sip();
-          addLine('☕ Gulp! +65mg Caffeine added. Coffee pipeline optimal.');
+          addLine('☕ Sip taken. +65 mg caffeine.');
         } else if (cmd === 'quote') {
           if (quoteCard) quoteCard.click();
           if (data.coders && data.coders.length) {
@@ -1296,57 +1299,6 @@
     }
   }
 
-  /* ------------------------------------------------------- ambient canvas */
-  function initCanvas() {
-    var canvas = document.getElementById('bg-canvas');
-    if (!canvas) return;
-    var ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    var w = 0, h = 0, stars = [];
-    function resize() {
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = window.innerWidth;
-      h = window.innerHeight;
-      canvas.width = Math.floor(w * dpr);
-      canvas.height = Math.floor(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var count = Math.min(60, Math.floor((w * h) / 30000));
-      stars = [];
-      for (var i = 0; i < count; i++) {
-        stars.push({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          r: Math.random() * 1.3 + 0.4,
-          vx: (Math.random() - 0.5) * 0.08,
-          vy: (Math.random() - 0.5) * 0.08,
-          c: Math.random() > 0.6 ? 'rgba(34, 211, 238, 0.28)' : 'rgba(139, 92, 246, 0.32)'
-        });
-      }
-    }
-    function frame() {
-      ctx.clearRect(0, 0, w, h);
-      for (var i = 0; i < stars.length; i++) {
-        var s = stars[i];
-        s.x += s.vx;
-        s.y += s.vy;
-        if (s.x < -5) s.x = w + 5;
-        if (s.x > w + 5) s.x = -5;
-        if (s.y < -5) s.y = h + 5;
-        if (s.y > h + 5) s.y = -5;
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = s.c;
-        ctx.fill();
-      }
-      window.requestAnimationFrame(frame);
-    }
-    window.addEventListener('resize', resize, { passive: true });
-    resize();
-    frame();
-  }
-
   /* --------------------------------------------------------------- startup */
   function init() {
     initScrollUI();
@@ -1365,7 +1317,6 @@
     initTTS();
     initKronSlider();
     init404();
-    initCanvas();
   }
 
   if (document.readyState === 'loading') {

@@ -3,7 +3,7 @@ layout: post
 title: "High-Throughput Distributed Rate Limiting with Atomic Redis Lua Scripts"
 short_title: "Atomic Redis Rate Limiter"
 seo_title: "High-Throughput Distributed Rate Limiting with Atomic Redis Lua Scripts | Soham Vyas"
-description: "Why traditional multi-step Redis rate limiting fails under concurrent load, and how we engineered an atomic sliding-window algorithm that executes in sub-millisecond latency."
+description: "Why multi-step Redis rate limits fail under concurrent load, and how I built an atomic sliding-window script that runs in under a millisecond."
 category: "Distributed Systems"
 track: "Redis & Atomic Lua"
 date: 2026-11-13
@@ -11,6 +11,7 @@ read_time: "6 min read"
 order: 2
 icon: "zap"
 interactive: true
+og_type: article
 image: /assets/og/og-rate-limiter.png
 citation: 'Vyas, S. (2026). "High-Throughput Distributed Rate Limiting with Atomic Redis Lua Scripts". Indian Institute of Technology (IIT) Jodhpur. Available at: https://www.soham.lol/blog/redis-lua-rate-limiter/'
 bibtex: |
@@ -25,7 +26,7 @@ bibtex: |
   }
 ---
 
-<div class="callout callout--cyan"><strong>Quick Summary / Direct Answer:</strong> Standard Redis rate limiters execute multiple round-trips (reading, checking, and incrementing), creating race conditions during concurrent request bursts that breach rate limits. By consolidating timestamp eviction (<code>ZREMRANGEBYSCORE</code>), cardinality verification (<code>ZCARD</code>), and conditional insertion (<code>ZADD</code>) into a single atomic Lua script, Redis executes the entire sliding-window check in a single thread with sub-millisecond p99 latency and zero race conditions.</div>
+<div class="callout"><strong>Quick Summary / Direct Answer:</strong> Standard Redis rate limiters execute multiple round-trips (reading, checking, and incrementing), creating race conditions during concurrent request bursts that breach rate limits. By consolidating timestamp eviction (<code>ZREMRANGEBYSCORE</code>), cardinality verification (<code>ZCARD</code>), and conditional insertion (<code>ZADD</code>) into a single atomic Lua script, Redis executes the entire sliding-window check in a single thread with sub-millisecond p99 latency and zero race conditions.</div>
 
 ## 1. The Concurrency Flaw of Naive Rate Limiters
 
@@ -36,7 +37,7 @@ Many naive rate limiting implementations follow this sequence:
 - `INCR request_count_key`
 - `EXPIRE request_count_key 60`
 
-In a distributed system handling 10,000 req/sec across multiple API gateways, steps 1 through 3 suffer from classic check-then-act race conditions. Between the time one thread reads the count and increments it, 50 other requests can bypass the boundary, completely defeating DDoS and token-exhaustion defenses.
+In a distributed system handling 10,000 req/sec across multiple API gateways, steps 1 through 3 suffer from classic check-then-act race conditions. Between the time one thread reads the count and increments it, 50 other requests can bypass the boundary and slip past single-key burst limits.
 
 ## 2. The Solution: Atomic Sliding Window in Redis Lua
 

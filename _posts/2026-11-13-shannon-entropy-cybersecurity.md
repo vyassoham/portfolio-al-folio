@@ -3,7 +3,7 @@ layout: post
 title: "Quantifying Cryptographic Strength: Shannon Entropy & NIST 800-63B Defense"
 short_title: "Shannon Entropy & NIST Defense"
 seo_title: "Quantifying Cryptographic Strength: Shannon Entropy & NIST 800-63B Defense | Soham Vyas"
-description: "How we combined Claude Shannon's 1948 mathematical information theory with NIST password guidelines to detect hardcoded secrets and estimate brute-force resistance against 100 GH/s GPU clusters."
+description: "How I used Claude Shannon's information theory and NIST password guidelines to estimate brute-force resistance against 100 GH/s GPU clusters."
 category: "Cybersecurity & Cryptography"
 track: "Information Theory"
 date: 2026-11-13
@@ -11,6 +11,7 @@ read_time: "5 min read"
 order: 3
 icon: "shield"
 interactive: true
+og_type: article
 image: /assets/og/og-entropy.png
 citation: 'Vyas, S. (2026). "Quantifying Cryptographic Strength: Shannon Entropy & NIST 800-63B Defense". Indian Institute of Technology (IIT) Jodhpur. Available at: https://www.soham.lol/blog/shannon-entropy-cybersecurity/'
 bibtex: |
@@ -31,7 +32,7 @@ bibtex: |
     <span>31 Stars Project</span>
     <span aria-hidden="true">↗</span>
   </a>
-  <span class="pill pill--muted">Flagship Security Analyzer</span>
+  <span class="pill">Flagship Security Analyzer</span>
 </div>
 
 <div class="callout callout--emerald"><strong>Quick Summary / Direct Answer:</strong> Heuristic password complexity rules (e.g. requiring symbols and digits) fail to measure real resistance against modern 100 GH/s GPU cracking rigs. By applying Shannon's information entropy E = L · log₂(R) alongside NIST SP 800-63B pattern penalties (repetition, sequences, dictionary terms), the Cybersecurity Risk Analyzer computes an exact bit-metric of randomness and projects realistic offline brute-force attack durations.</div>

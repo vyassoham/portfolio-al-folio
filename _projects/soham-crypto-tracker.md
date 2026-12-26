@@ -1,22 +1,22 @@
 ---
 layout: project
 title: "Soham Crypto Tracker"
-headline: "Resilient Crypto Tracker: API Resilience & Headless Test Architecture"
+headline: "Soham Crypto Tracker: API Retry & AppTest Architecture"
 seo_title: "Soham Crypto Tracker: API Resilience & AppTest Architecture | Soham Vyas"
-description: "A real-time financial tracking dashboard engineered to survive aggressive third-party HTTP 429 rate limits through transient caching, exponential jitter retry backoffs, and automated headless Streamlit AppTest assertions."
+description: "A real-time market dashboard that handles CoinGecko HTTP 429 limits with a short cache, exponential backoff with jitter, and headless Streamlit AppTest checks."
 image: /assets/og/og-crypto-tracker.png
 og_type: article
-og_title: "Resilient Crypto Tracker: API Resilience & Headless Test Architecture"
+og_title: "Soham Crypto Tracker: API Retry & AppTest Architecture"
 og_description: "84% fewer outbound API calls via 60-second TTL caching and jittered exponential backoff, verified with Streamlit AppTest."
 og_image_alt: "Soham Crypto Tracker — Resilient Market Telemetry by Soham Vyas"
-twitter_title: "Soham Crypto Tracker — API Resilience & AppTest Architecture"
+twitter_title: "Soham Crypto Tracker — API retry & AppTest architecture"
 twitter_description: "Surviving CoinGecko HTTP 429 limits with TTL caching, jittered retries and headless AppTest assertions."
 breadcrumb: "Crypto Telemetry Tracker"
 stars: 2
 stack: "Python · Streamlit · Plotly · REST APIs"
 repo: "https://github.com/vyassoham/soham-crypto-tracker"
 lede: >-
-  A real-time financial tracking dashboard engineered to survive aggressive
+  A real-time market dashboard that handles aggressive
   third-party HTTP 429 rate limits through transient caching, exponential jitter
   retry backoffs, and automated headless Streamlit AppTest assertions.
 summary: >-
@@ -29,10 +29,6 @@ related:
     title: "AI Rate Limiter Shield: Server-Side Rate Limiting"
     url: "/projects/ai-rate-limiter-shield/"
     cta: "View Rate Limiter →"
-  - kicker: "Security Tooling"
-    title: "Cybersecurity Risk Analyzer: Shannon Entropy Engine"
-    url: "/projects/cybersecurity-risk-analyzer/"
-    cta: "View Analyzer →"
 next_title: "Cybersecurity Risk Analyzer: Shannon Entropy Engine"
 next_url: "/projects/cybersecurity-risk-analyzer/"
 ---
@@ -62,7 +58,7 @@ To eliminate quota exhaustion, the application implements two coordinated defens
 
 ## 3. Headless Verification with Streamlit AppTest
 
-Unlike standard Streamlit scripts that lack test coverage, this project utilizes the headless **Streamlit AppTest** framework:
+Unlike standard Streamlit scripts that lack test coverage, this project uses the headless **Streamlit AppTest** framework:
 
 - Simulates headless user interactions (selecting currency dropdowns, toggling timeframes).
 - Asserts that mock API errors render clean warning banners rather than unhandled Python tracebacks.

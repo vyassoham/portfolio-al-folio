@@ -3,7 +3,7 @@ layout: project
 title: "SocialLogger"
 headline: "SocialLogger: Multi-Platform SaaS Architecture & Gemini AI"
 seo_title: "SocialLogger: Multi-Platform SaaS & Gemini AI | Soham Vyas"
-description: "An automated content scheduling and publishing platform leveraging Google Gemini AI for tone-adaptive copy generation, background queuing for multi-platform distribution (Twitter/X, LinkedIn, Instagram), and engagement analytics."
+description: "A content scheduling and publishing platform that uses Google Gemini to adapt copy for each platform, with background queues (Twitter/X, LinkedIn, Instagram) and engagement analytics."
 image: /assets/og/og-sociallogger.png
 og_type: article
 og_title: "SocialLogger: Multi-Platform SaaS Architecture & Gemini AI"
@@ -16,7 +16,7 @@ stars: 1
 stack: "Python · Gemini API · FastAPI · SaaS Architecture"
 repo: "https://github.com/vyassoham/SocialLogger"
 lede: >-
-  An automated content scheduling and publishing platform leveraging Google Gemini AI
+  A content scheduling and publishing platform that uses Google Gemini
   for tone-adaptive copy generation, background queuing for multi-platform
   distribution (Twitter/X, LinkedIn, Instagram), and engagement analytics.
 summary: >-
@@ -39,7 +39,7 @@ next_url: "/projects/soham-crypto-tracker/"
 
 ## 1. Architectural Overview & Gemini Prompt Design
 
-Cross-posting identical content across disparate social networks consistently yields low engagement due to divergent audience expectations. SocialLogger utilizes structured system prompts with few-shot examples to transform raw developer release notes into audience-appropriate formats:
+One post rarely fits Twitter, LinkedIn, and Instagram, because each audience expects a different format. SocialLogger uses structured system prompts with few-shot examples to turn release notes into platform-specific copy:
 
 - **LinkedIn Channel:** Structures insights with executive summaries, technical takeaways, and career context.
 - **Twitter/X Channel:** Condenses core ideas into high-velocity 280-character threads with syntax-highlighted code screenshots.

@@ -70,6 +70,17 @@ exclude:
   - test
   - vendor
   - _config.yml.bak
+  - assets/arrow.png
+  - assets/circle.png
+  - assets/hero.png
+  - assets/hero.webp
+  - assets/illustration.png
+  - assets/insta.webp
+  - assets/logo.png
+  - assets/me.png
+  - assets/me-glow.png
+  - assets/thumbnail.png
+  - assets/webhr.webp
 
 plugins: []
 

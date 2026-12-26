@@ -11,6 +11,7 @@ twitter_title: "Engineering Blog | Soham Vyas — IIT Jodhpur"
 twitter_description: "Mathematical and systems engineering deep dives by Soham Vyas."
 permalink: /blog/
 body_class: page-inner page-blog
+head_webpage: false
 ---
 
 <script type="application/ld+json">
@@ -42,23 +43,22 @@ body_class: page-inner page-blog
         <span>Return to Full Portfolio</span>
       </a>
       <span aria-hidden="true">/</span>
-      <span class="breadcrumb__current">Engineering Publications</span>
+      <span class="breadcrumb__current">Writing</span>
     </nav>
 
     <header class="blog-header">
-      <span class="pill pill--indigo">
+      <span class="pill">
         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-        <span>Technical Publications &amp; Mathematical Notes</span>
+        <span>Notes on systems, math, and security</span>
       </span>
-      <h1>Engineering Deep-Dives</h1>
-      <p>Rigorous writeups on algorithmic complexity optimizations, distributed systems concurrency primitives, and cryptographic defense authored by <strong>Soham Vyas</strong> (IIT Jodhpur).</p>
+      <h1>Writing</h1>
+      <p>Notes on performance, Redis concurrency, and password entropy, written by <strong>Soham Vyas</strong> (IIT Jodhpur).</p>
     </header>
 
     <div class="post-list">
       {% assign posts = site.posts | sort: "order" %}
       {% for post in posts %}
       <article class="glass-card post-card">
-        {% if post.interactive %}<span class="post-card__strip" aria-hidden="true"></span>{% endif %}
         <div class="post-card__top">
           <div class="post-card__badges">
             <span class="post-card__cat">
@@ -70,7 +70,7 @@ body_class: page-inner page-blog
               <span>{{ post.category }}</span>
             </span>
             {% if post.interactive %}
-            <span class="post-card__interactive">Interactive Simulator Included</span>
+            <span class="post-card__interactive">Includes interactive simulator</span>
             {% endif %}
           </div>
           <div class="post-card__meta">
@@ -90,7 +90,7 @@ body_class: page-inner page-blog
           <p>{{ post.description }}</p>
           <div class="post-card__foot">
             <span class="post-card__cta">
-              Read Technical Publication
+              Read the post
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
             </span>
             <span class="post-card__author">Soham Vyas · IIT Jodhpur</span>

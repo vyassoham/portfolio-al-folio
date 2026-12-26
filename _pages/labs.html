@@ -11,6 +11,7 @@ twitter_title: "Interactive Engineering Labs | Soham Vyas — IIT Jodhpur"
 twitter_description: "In-browser research simulators for symbolic algebra, distributed rate limiting, and cryptographic entropy."
 permalink: /labs/
 body_class: page-inner page-labs
+head_webpage: false
 ---
 
 <script type="application/ld+json">
@@ -45,28 +46,26 @@ body_class: page-inner page-labs
       <span class="breadcrumb__current">Interactive Simulators</span>
     </nav>
 
-    <h1 class="sr-only">Interactive Engineering Labs — Cybersecurity &amp; Rate Limiting Simulators</h1>
-
     <header class="labs-header">
-      <span class="pill pill--cyan">
+      <span class="pill">
         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>
-        <span>Interactive Engineering Lab · Research Benches</span>
+        <span>Interactive labs · runs in your browser</span>
       </span>
-      <h2>Live In-Browser System Simulators</h2>
-      <p>Rigorous client-side computational laboratories. Test symbolic tensor identities authored in SymPy, inspect atomic Redis sliding-window concurrency, and calculate cryptographic keyspace physics in real time.</p>
+      <h1>Interactive labs</h1>
+      <p>Run these in your browser. Test the SymPy tensor identities I wrote, watch a Redis sliding-window limiter, and calculate password crack times.</p>
 
       <div class="lab-tabs" role="tablist" aria-label="Research benches">
-        <button class="lab-tab lab-tab--violet is-active" type="button" role="tab" id="tab-sympy" aria-controls="panel-sympy" aria-selected="true" data-lab-tab="sympy">
+        <button class="lab-tab is-active" type="button" role="tab" id="tab-sympy" aria-controls="panel-sympy" aria-selected="true" data-lab-tab="sympy">
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h2M12 11h2M16 11h.01M8 15h2M12 15h2M16 15h.01M8 19h2M12 19h2M16 19h.01"/></svg>
           <span>SymPy Tensor &amp; CAS Engine</span>
           <span class="lab-tab__chip">GSoC '27 Core</span>
         </button>
-        <button class="lab-tab lab-tab--indigo" type="button" role="tab" id="tab-security" aria-controls="panel-security" aria-selected="false" tabindex="-1" data-lab-tab="security">
+        <button class="lab-tab" type="button" role="tab" id="tab-security" aria-controls="panel-security" aria-selected="false" tabindex="-1" data-lab-tab="security">
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
           <span>Cybersecurity Entropy Lab</span>
           <span class="lab-tab__chip">31⭐ Project</span>
         </button>
-        <button class="lab-tab lab-tab--cyan" type="button" role="tab" id="tab-ratelimit" aria-controls="panel-ratelimit" aria-selected="false" tabindex="-1" data-lab-tab="ratelimit">
+        <button class="lab-tab" type="button" role="tab" id="tab-ratelimit" aria-controls="panel-ratelimit" aria-selected="false" tabindex="-1" data-lab-tab="ratelimit">
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
           <span>Atomic Rate Limiter</span>
           <span class="lab-tab__chip">Lua + Redis</span>
@@ -79,8 +78,8 @@ body_class: page-inner page-labs
       <section class="lab-panel" id="panel-sympy" role="tabpanel" aria-labelledby="tab-sympy" data-lab-panel="sympy">
         <div class="bench-head">
           <div>
-            <h3 class="bench-head__title">Kronecker Tensor Product &amp; Algebraic Proof Engine <span class="mini-badge mini-badge--violet">SymPy CAS Upstream</span></h3>
-            <p class="bench-head__sub">Direct visual proof of Soham Vyas&rsquo;s merged upstream contributions (PR #31011, PR #31284, PR #31207). Live mixed-product power distribution and scalar trace decomposition.</p>
+            <h2 class="bench-head__title">Kronecker Product &amp; Trace Checker <span class="mini-badge">SymPy CAS Upstream</span></h2>
+            <p class="bench-head__sub">A live check of my merged SymPy PRs (#31011, #31284, #31207): mixed-product power distribution and the scalar trace identity.</p>
           </div>
           <div class="preset-row" role="group" aria-label="Matrix presets">
             <span class="preset-row__label">Presets:</span>
@@ -121,9 +120,9 @@ body_class: page-inner page-labs
             <div class="power-box">
               <div class="power-box__head">
                 <label class="power-box__title" for="lab-power">Kronecker Power Exponent: p = <span data-power-val>2</span></label>
-                <span class="mini-badge mini-badge--violet">PR #31284 Feature</span>
+                <span class="mini-badge">PR #31284 Feature</span>
               </div>
-              <input class="range range--violet" type="range" id="lab-power" min="0" max="3" step="1" value="2" data-lab-power>
+              <input class="range" type="range" id="lab-power" min="0" max="3" step="1" value="2" data-lab-power>
               <div class="range-scale" aria-hidden="true"><span>p=0 (Identity)</span><span>p=1</span><span>p=2 (Quadratic)</span><span>p=3 (Cubic)</span></div>
               <div class="power-box__formula">
                 <span class="power-box__eq">(A ⊗ B)^<span data-power-exp>2</span> = A^<span data-power-exp>2</span> ⊗ B^<span data-power-exp>2</span></span>
@@ -187,8 +186,8 @@ body_class: page-inner page-labs
       <section class="lab-panel" id="panel-security" role="tabpanel" aria-labelledby="tab-security" data-lab-panel="security" hidden>
         <div class="bench-head">
           <div>
-            <h3 class="bench-head__title">Shannon Entropy &amp; GPU Brute-Force Time Calculator <span class="mini-badge mini-badge--indigo">NIST 800-63B</span></h3>
-            <p class="bench-head__sub">Simulating cryptographic password strength evaluator from <code>Cybersecurity-Risk-Analyzer</code> (31⭐ GitHub Project).</p>
+            <h2 class="bench-head__title">Shannon Entropy &amp; GPU Brute-Force Time Calculator <span class="mini-badge">NIST 800-63B</span></h2>
+            <p class="bench-head__sub">A browser copy of the password strength evaluator from <code>Cybersecurity-Risk-Analyzer</code> (31 GitHub stars).</p>
           </div>
           <div class="preset-row" role="group" aria-label="Password presets">
             <span class="preset-row__label">Try presets:</span>
@@ -281,32 +280,32 @@ body_class: page-inner page-labs
       <section class="lab-panel" id="panel-ratelimit" role="tabpanel" aria-labelledby="tab-ratelimit" data-lab-panel="ratelimit" hidden>
         <div class="bench-head">
           <div>
-            <h3 class="bench-head__title">Atomic Lua Sliding Window Simulator (Redis ZSET) <span class="mini-badge mini-badge--cyan">Max 5 req / 6 sec</span></h3>
-            <p class="bench-head__sub">Live client-side reproduction of <code>ai-rate-limiter-shield</code>. Atomic concurrency guarantees with zero database race conditions.</p>
+            <h2 class="bench-head__title">Atomic Lua Sliding Window Simulator (Redis ZSET) <span class="mini-badge">Max 5 req / 6 sec</span></h2>
+            <p class="bench-head__sub">A browser copy of <code>ai-rate-limiter-shield</code>. It shows the atomic Lua sliding window.</p>
           </div>
           <button class="btn btn--soft btn--sm" type="button" data-rl-reset>
             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>
-            <span>Reset State</span>
+            <span>Reset</span>
           </button>
         </div>
 
         <div class="bench-grid bench-grid--ratelimit">
           <div class="bench-col">
-            <p class="bench-copy">Trigger manual requests or simulate coordinated botnet attacks. The atomic Lua script runs within Redis memory, ensuring zero race conditions even under 100k req/sec multi-threaded load.</p>
+            <p class="bench-copy">Send requests one at a time or fire a burst. In the real service, the Lua script runs inside Redis as one atomic call.</p>
 
             <div class="rl-actions">
               <button class="btn btn--cyan btn--lg" type="button" data-rl-send>
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7L8 5Z"/></svg>
-                <span>Send API Request (Fire Packet)</span>
+                <span>Send request</span>
               </button>
               <button class="btn btn--danger btn--lg" type="button" data-rl-burst>
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2c1 4-4 6-4 11a4 4 0 0 0 8 0c0-2-1-3-1-5 2 1 3 3 3 5a6 6 0 0 1-12 0c0-6 6-7 6-11Z"/></svg>
-                <span>Simulate Botnet Attack (12 Spikes)</span>
+                <span>Simulate burst (12 requests)</span>
               </button>
             </div>
             <button class="btn btn--soft btn--block" type="button" data-rl-organic>
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/></svg>
-              <span>Simulate Organic User Traffic (Steady Cadence)</span>
+              <span>Simulate steady traffic</span>
             </button>
 
             <div class="window-meter">
@@ -364,12 +363,12 @@ body_class: page-inner page-labs
     <!-- Neural TTS Speech Synthesis Bench -->
     <section class="lab-extra glass-card" id="tts" aria-labelledby="tts-bench-title">
       <div class="lab-extra__copy">
-        <span class="pill pill--violet">
+        <span class="pill">
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 10v4M6 6v12M10 3v18M14 7v10M18 5v14M22 10v4"/></svg>
           <span>Applied Speech ML Bench</span>
         </span>
         <h2 id="tts-bench-title">Neural TTS Voice Pipeline</h2>
-        <p>An end-to-end modular speech synthesis pipeline spanning phoneme processing, acoustic modeling and neural vocoding. The browser preview below plays your system&rsquo;s built-in voice alongside a 24 kHz chime; run the repository locally for the full HiFi-GAN vocoder output.</p>
+        <p>My speech pipeline has three steps: phonemes, acoustic model, then neural vocoder. The preview below plays your browser&rsquo;s built-in voice with a 24 kHz chime. Run the repository locally for the full HiFi-GAN output.</p>
         <ul class="lab-extra__list">
           <li>Phonemizer &rarr; acoustic model &rarr; neural vocoder separation</li>
           <li>Parametric pitch, speed and timbre control</li>

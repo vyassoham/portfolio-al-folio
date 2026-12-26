@@ -1,7 +1,6 @@
-# Canonical host — redirects apex soham.lol to www.soham.lol
+# Canonical host: https://www.soham.lol
 User-agent: *
 Allow: /
-Host: https://www.soham.lol
 
 # Search Engines
 User-agent: Googlebot

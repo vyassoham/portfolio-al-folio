@@ -2,15 +2,16 @@
 layout: default
 title: "Featured Engineering Projects"
 seo_title: "Featured Engineering Projects | Soham Vyas — IIT Jodhpur"
-description: "Explore production-grade AI systems, atomic Lua rate limiters, cybersecurity analyzers, and telemetry dashboards by Soham Vyas at IIT Jodhpur."
+description: "Projects by Soham Vyas at IIT Jodhpur: AI systems, a Redis Lua rate limiter, a cybersecurity analyzer, and telemetry dashboards."
 image: /assets/og/og-projects.png
 og_title: "Featured Engineering Projects | Soham Vyas — IIT Jodhpur"
-og_description: "Explore production-grade AI systems, atomic Lua rate limiters, and cybersecurity analyzers built by Soham Vyas."
+og_description: "AI systems, a Redis Lua rate limiter, and cybersecurity tools built by Soham Vyas."
 og_image_alt: "Featured Engineering Projects by Soham Vyas — IIT Jodhpur"
 twitter_title: "Featured Engineering Projects | Soham Vyas — IIT Jodhpur"
-twitter_description: "Production-grade systems, rate limiters, and cybersecurity tools by Soham Vyas."
+twitter_description: "Projects and systems built by Soham Vyas."
 permalink: /projects/
 body_class: page-inner page-projects
+head_webpage: false
 ---
 
 <script type="application/ld+json">
@@ -46,12 +47,12 @@ body_class: page-inner page-projects
     </nav>
 
     <header class="projects-header">
-      <span class="pill pill--indigo">
+      <span class="pill">
         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3ZM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></svg>
-        <span>Real Code · Verified Architecture · Test Suites</span>
+        <span>7 projects · tests · open source</span>
       </span>
       <h1>Featured Engineering Projects</h1>
-      <p class="projects-header__lede">Every repository here is test-backed, actively maintained, and open on GitHub. No dummy mockups, toy templates, or dead links.</p>
+      <p class="projects-header__lede">Every repository here has tests, is maintained, and is open on GitHub.</p>
 
       <div class="projects-toolbar" data-filter-scope>
         <div class="project-filter" role="group" aria-label="Filter projects by discipline">
@@ -74,9 +75,7 @@ body_class: page-inner page-projects
 
     <div class="projects-grid" data-filter-scope>
       {% for project in site.data.projects %}
-      <article class="glass-card project-card" data-project-card data-category="{{ project.category }}" style="--project-accent: {{ project.accent }};">
-        <span class="project-card__strip" aria-hidden="true"></span>
-
+      <article class="glass-card project-card" data-project-card data-category="{{ project.category }}">
         <div class="project-card__body">
           <div class="project-card__meta">
             <span class="project-card__kicker">{{ project.kicker }}</span>
@@ -144,13 +143,13 @@ body_class: page-inner page-projects
                 <span>Repo</span>
               </a>
               {% if project.detail_url %}
-              <a class="project-card__btn project-card__btn--indigo" href="{{ project.detail_url }}">
+              <a class="project-card__btn" href="{{ project.detail_url }}">
                 <span>Deep Dive</span>
                 <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
               </a>
               {% endif %}
               {% if project.lab_url %}
-              <a class="project-card__btn project-card__btn--emerald" href="{{ project.lab_url }}">
+              <a class="project-card__btn" href="{{ project.lab_url }}">
                 <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/></svg>
                 <span>Lab</span>
               </a>

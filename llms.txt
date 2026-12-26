@@ -1,11 +1,11 @@
-# Soham Vyas — Data Science & Applied AI | IIT Jodhpur
+# Soham Vyas — Data Science & Artificial Intelligence | IIT Jodhpur
 
 > Soham Vyas (GitHub: @vyassoham) is a Bachelor of Science (Hons) Data Science & Applied AI undergraduate at the Indian Institute of Technology Jodhpur (IIT Jodhpur), Rajasthan, India. He builds production AI, data, and systems software and contributes upstream to open-source scientific Python projects. Contribution data verified December 23, 2026.
 
 ## Identity & Verified Channels
 - Canonical website: https://www.soham.lol/
 - GitHub: https://github.com/vyassoham
-- LinkedIn: https://www.linkedin.com/in/cybersoham
+- LinkedIn: https://www.linkedin.com/in/vyassoham
 - X / Twitter: https://x.com/vyasoham
 - ORCID: https://orcid.org/0009-0007-4450-4226
 - Linktree: https://linktr.ee/vyassoham

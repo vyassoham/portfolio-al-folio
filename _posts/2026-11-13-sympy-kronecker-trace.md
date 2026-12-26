@@ -3,7 +3,7 @@ layout: post
 title: "How I Eliminated O(n³) Matrix Expansion in SymPy Kronecker Traces"
 short_title: "SymPy Kronecker Trace"
 seo_title: "How I Eliminated O(n³) Matrix Expansion in SymPy Kronecker Traces | Soham Vyas"
-description: "A mathematical and algorithmic deep dive into symbolic matrix expressions, Kronecker product tensor algebra, and implementing an exact scalar property in SymPy that avoids catastrophic memory allocation."
+description: "How a scalar trace identity in SymPy avoids building the full Kronecker tensor matrix, with the math and the implementation."
 category: "Computer Algebra & Tensor Math"
 track: "GSoC 2027 Preparation"
 date: 2026-11-13
@@ -11,12 +11,13 @@ read_time: "7 min read"
 order: 1
 icon: "git"
 interactive: true
+og_type: article
 image: /assets/og/og-sympy.png
 citation: 'Vyas, S. (2026). "How I Eliminated O(n³) Matrix Expansion in SymPy Kronecker Traces". Indian Institute of Technology (IIT) Jodhpur. Available at: https://www.soham.lol/blog/sympy-kronecker-trace/'
 bibtex: |
   @misc{vyas2026sympykronecker,
     author       = {Vyas, Soham},
-    title        = {How I Eliminated O(n{3}) Matrix Expansion in SymPy Kronecker Traces},
+    title        = {How I Eliminated O(n^3) Matrix Expansion in SymPy Kronecker Traces},
     year         = {2026},
     month        = {November},
     institution  = {Indian Institute of Technology Jodhpur},
@@ -25,13 +26,13 @@ bibtex: |
   }
 ---
 
-<div class="callout callout--violet"><strong>Quick Summary / Direct Answer:</strong> In SymPy, computing the trace of a Kronecker product tr(A ⊗ B) previously forced explicit block matrix expansion, consuming O(n³m³) time and gigabytes of memory. In SymPy PR #31011 (merged into master), Soham Vyas implemented exact scalar trace decomposition: tr(A ⊗ B) = tr(A) · tr(B). This reduces computation complexity to O(1) symbolic steps while strictly enforcing square dimension checks on factor matrices.</div>
+<div class="callout"><strong>Quick Summary / Direct Answer:</strong> SymPy's <code>KroneckerProduct._eval_trace</code> already used the identity tr(A ⊗ B) = tr(A) · tr(B) to avoid building the full matrix for square factors, but it called <code>trace(a)</code> unconditionally on every factor. That raised <code>NonSquareMatrixError</code> on rectangular factors (such as 2 × 3 and 3 × 2) whose overall Kronecker product (6 × 6) is square. In SymPy PR #31011 (merged Nov 12, 2026), I added a two-line guard returning <code>None</code> when any factor is not square, leaving <code>Trace(kp)</code> cleanly unevaluated while preserving the factor-wise identity for square factors.</div>
 
-## 1. The Problem: Catastrophic Complexity of Naive Kronecker Expansion
+## 1. The Problem: Calling Factor Traces on Rectangular Factors
 
-In symbolic computer algebra systems (CAS) such as SymPy, users frequently manipulate matrix expressions involving the Kronecker Product (A ⊗ B), particularly in quantum mechanics, tensor analysis, and multivariate statistics.
+In symbolic computer algebra systems (CAS) such as SymPy, users manipulate matrix expressions involving the Kronecker Product (A ⊗ B) in quantum mechanics, tensor analysis, and multivariate statistics.
 
-Given two square matrices A ∈ ℂ^(n×n) and B ∈ ℂ^(m×m), their Kronecker product A ⊗ B is a massive block matrix of dimension (n · m) × (n · m):
+Given two matrices A ∈ ℂ^(n×n) and B ∈ ℂ^(m×m), their Kronecker product A ⊗ B is a block matrix of dimension (n · m) × (n · m):
 
 ```text
 A ⊗ B = [ a₁₁·B  a₁₂·B  ...  a₁ₙ·B ]
@@ -40,17 +41,25 @@ A ⊗ B = [ a₁₁·B  a₁₂·B  ...  a₁ₙ·B ]
         [ aₙ₁·B  aₙ₂·B  ...  aₙₙ·B ]
 ```
 
-Under legacy SymPy implementations, calling `Trace(KroneckerProduct(A, B)).doit()` frequently fell back to expanding the full matrix or leaving the expression unevaluated. For modest matrix sizes—say, n=200 and m=200—the expanded matrix contains:
+Before PR #31011, <code>KroneckerProduct._eval_trace</code> called <code>trace(a)</code> directly on every factor:
+
+```python
+def _eval_trace(self):
+    from .trace import trace
+    return Mul(*[trace(a) for a in self.args])
+```
+
+For rectangular factors C ∈ ℝ^(2×3) and D ∈ ℝ^(3×2), the overall product C ⊗ D is a 6 × 6 square matrix with a well-defined trace, yet calling <code>trace(C)</code> raised <code>NonSquareMatrixError: Trace only defined on square matrices</code>.
+
+Separately, expanding a large Kronecker product explicitly just to sum its diagonal wastes memory: for n = 200 and m = 200, the expanded matrix contains:
 
 <div class="formula-card">
-  <p class="formula-card__eq">(200 · 200)² = 40,000² = 1,600,000,000 elements ≈ 12.8 GB RAM!</p>
+  <p class="formula-card__eq">(200 · 200)² = 40,000² = 1,600,000,000 elements ≈ 12.8 GB RAM</p>
 </div>
-
-Attempting to expand this in memory to sum the diagonal elements triggers immediate garbage collection churn, severe latency, or Python `MemoryError`.
 
 ## 2. Interactive Complexity Simulator: Play with the Dimensions
 
-Drag the sliders below to see how naive expansion memory and operations scale compared to the exact scalar trace formula implemented in our SymPy PR:
+Drag the sliders below to compare explicit block expansion against the symbolic factor-wise trace identity tr(A ⊗ B) = tr(A) · tr(B) that SymPy preserves for square factors:
 
 <div class="kron-slider" data-kron-slider data-n="50" data-m="50">
   <div class="kron-slider__head">
@@ -62,7 +71,7 @@ Drag the sliders below to see how naive expansion memory and operations scale co
       <button type="button" class="kron-preset" data-kron-preset data-n="10" data-m="10" aria-pressed="false">N=10, M=10</button>
       <button type="button" class="kron-preset is-active" data-kron-preset data-n="50" data-m="50" aria-pressed="true">N=50, M=50</button>
       <button type="button" class="kron-preset" data-kron-preset data-n="200" data-m="200" aria-pressed="false">N=200, M=200</button>
-      <button type="button" class="kron-preset kron-preset--danger" data-kron-preset data-n="500" data-m="500" aria-pressed="false">N=500 (OOM Stress Test)</button>
+      <button type="button" class="kron-preset kron-preset--danger" data-kron-preset data-n="500" data-m="500" aria-pressed="false">N=500, M=500</button>
     </div>
   </div>
 
@@ -114,7 +123,7 @@ Drag the sliders below to see how naive expansion memory and operations scale co
       <strong data-kron-ratio>157,828,283× Faster</strong>
     </div>
     <div class="kron-slider__track" aria-hidden="true"><div class="kron-slider__bar" data-kron-bar></div></div>
-    <p class="kron-slider__insight" data-kron-insight><strong>Key Insight:</strong> Rather than generating the full (2,500 × 2,500) Kronecker block matrix in memory, the new algorithm applies the tensor trace theorem: <code>tr(A ⊗ B) = tr(A) · tr(B)</code>. Expanded matrix memory drops from <strong>47.68 MB</strong> to <strong>negligible scalar metadata</strong>, and evaluation complexity drops from <strong>O(n³)</strong> explicit expansion to <strong>O(1)</strong> symbolic rewrite steps!</p>
+    <p class="kron-slider__insight" data-kron-insight>Rather than building the full (2,500 × 2,500) Kronecker block matrix in memory, SymPy applies the identity <code>tr(A ⊗ B) = tr(A) · tr(B)</code> for square factors. Expanded matrix memory drops from <strong>47.68 MB</strong> to scalar expression nodes, avoiding explicit expansion.</p>
   </div>
 </div>
 
@@ -136,64 +145,51 @@ This theorem generalizes by mathematical induction to any arbitrary chain of k K
 
 Instead of an O((n · m)³) explicit matrix computation, the exact trace can be evaluated in O(1) symbolic rewrite steps by delegating directly to the scalar product of the traces of the factors!
 
-<div class="callout callout--amber"><strong>Crucial Scope &amp; Complexity Note:</strong> It is essential to distinguish between symbolic expression tree evaluation in a Computer Algebra System (CAS) and dense numerical linear algebra. In SymPy, this optimization applies directly to symbolic expression trees: rather than expanding and instantiating a dense (n · m) × (n · m) tensor block matrix (which previously consumed O(n³m³) explicit expansion operations and gigabytes of memory), SymPy now rewrites the expression node Trace(KroneckerProduct(A, B)) into Mul(Trace(A), Trace(B)) in O(1) symbolic rewrite steps. For concrete numerical matrices, subsequently calculating the individual factor traces tr(A) and tr(B) takes O(n) and O(m) arithmetic additions respectively—preserving mathematical exactness while completely avoiding the catastrophic O(n²m²) memory footprint of the expanded tensor product.</div>
+<div class="callout callout--amber"><strong>Scope note:</strong> This PR did not replace dense matrix expansion or introduce a new <code>_eval_trace</code> method. SymPy already returned <code>Mul(*[trace(a) for a in self.args])</code>; PR #31011 added the two-line squareness guard so rectangular factors forming a square product stay unevaluated as <code>Trace(kp)</code> instead of crashing.</div>
 
 ## 4. Implementation in SymPy: Inside `kronecker.py`
 
-To implement this natively in SymPy, I created a specialized `_eval_trace()` method within `sympy.matrices.expressions.kronecker.KroneckerProduct`.
+The merged change in `sympy/matrices/expressions/kronecker.py` (commit `3fbb2fa41e0fd1f91d8304a35748f172b1e93ea1`, merged by `@sylee957`) adds two lines to the existing `_eval_trace` method, matching `_eval_determinant` in the same file:
 
 ```python
 # sympy/matrices/expressions/kronecker.py
 
-def _eval_trace(self):
-    """
-    Evaluates the trace of a KroneckerProduct symbolically using the identity:
-    tr(A ⊗ B ⊗ ...) = tr(A) * tr(B) * ...
-    """
-    from sympy.matrices.expressions.trace import Trace
-    from sympy.matrices.common import NonSquareMatrixError
-    from sympy.core.mul import Mul
-
-    # Step 1: In linear algebra, trace is strictly defined for square matrices.
-    for factor in self.args:
-        if factor.is_square is False:
-            raise NonSquareMatrixError(
-                f"Trace of non-square matrix factor '{factor}' ({factor.shape}) is undefined."
-            )
-
-    # Step 2: Return scalar product of factor traces in O(1) symbolic complexity
-    return Mul(*[Trace(arg) for arg in self.args])
+    def _eval_trace(self):
+        if not all(a.is_square for a in self.args):
+            return None
+        from .trace import trace
+        return Mul(*[trace(a) for a in self.args])
 ```
 
-## 5. Handling Critical Edge Cases
+## 5. Handling Edge Cases
 
-- **Non-Square Matrix Validation:** If any factor matrix in the Kronecker chain is symbolically known to be non-square (n ≠ m), attempting to compute a trace must raise `NonSquareMatrixError` rather than producing garbage outputs.
-- **Unevaluated Invariant Handling:** If `Trace(..., evaluate=False)` is passed, the wrapper preserves the symbolic unevaluated node for mathematical inspection.
-- **Non-Commutative Factors:** Correctly maintains symbolic multiplication order when matrices involve operator-valued elements.
+- **All-Square Factors:** Continues to simplify directly to `Mul(*[trace(a) for a in self.args])`.
+- **Rectangular Factors With a Square Product (`2 × 3 ⊗ 3 × 2`):** Because individual factor traces are undefined, `_eval_trace` returns `None`, leaving `Trace(kp)` cleanly unevaluated rather than raising `NonSquareMatrixError`. Calling `.as_explicit()` still computes the exact trace.
+- **Overall Non-Square Product (`2 × 3 ⊗ 2 × 2 → 4 × 6`):** `Trace.__new__` continues to raise `NonSquareMatrixError`.
+- **Indeterminate Symbolic Dimensions:** Leaves `Trace` unevaluated.
 
 ## 6. Test Suite & Verification
 
-I added comprehensive unit test suites in `sympy/matrices/expressions/tests/test_kronecker.py` covering:
+Regression tests added in `sympy/matrices/expressions/tests/test_kronecker.py` cover:
 
-- Numerical square matrix Kronecker trace matches `numpy.trace(numpy.kron(A, B))`.
-- Symbolic 2 × 2 and 3 × 3 matrices with unassigned variable coefficients.
-- Arbitrary N-ary products (A ⊗ B ⊗ C ⊗ D).
-- Exception assertion for rectangular factors (2 × 3 ⊗ 3 × 2).
-
-<div class="callout callout--emerald"><strong>✓ Ran 150+ SymPy matrix expression tests across Python 3.10, 3.11, 3.12, and 3.13 — 0 regressions, all green!</strong></div>
+- All-square two-factor and multi-factor products continuing to return the product of factor traces.
+- Rectangular factors with a square product (`2 × 3 ⊗ 3 × 2` and reversed `3 × 2 ⊗ 2 × 3`) staying unevaluated and matching explicit numerical traces.
+- Multi-factor mixed rectangular and square arguments (`2 × 2 ⊗ 2 × 3 ⊗ 3 × 2`).
+- Overall non-square products (`2 × 3 ⊗ 2 × 2`) raising `NonSquareMatrixError`.
+- Indeterminate symbolic dimensions leaving `Trace` unevaluated.
 
 ## 7. Primary Sources & Academic References
 
 <div class="ref-list">
   <div class="ref-card">
     <div class="ref-card__title">1. SymPy Pull Request #31011 (Upstream Master)</div>
-    <p>Soham Vyas. <em>"Fix complexity and dispatch for KroneckerProduct.trace()"</em>. Merged into SymPy repository.</p>
-    <a href="https://github.com/sympy/sympy/pull/31011" target="_blank" rel="noopener noreferrer">https://github.com/sympy/sympy/pull/31011</a>
+    <p>Soham Vyas. <em>"matrices: fix trace evaluation for KroneckerProduct with rectangular …"</em>. Merged into <code>sympy/sympy</code> by <code>@sylee957</code> (Nov 12, 2026).</p>
+    <a href="https://github.com/sympy/sympy/pull/31011" target="_blank" rel="noopener noreferrer">SymPy PR #31011 on GitHub</a>
   </div>
   <div class="ref-card">
-    <div class="ref-card__title">2. SymPy Pull Request #31010 (MatrixUnit Canonical Trace)</div>
-    <p>Soham Vyas. <em>"Implement canonical KroneckerDelta evaluation for MatrixUnit.trace()"</em>. Merged into SymPy repository.</p>
-    <a href="https://github.com/sympy/sympy/pull/31010" target="_blank" rel="noopener noreferrer">https://github.com/sympy/sympy/pull/31010</a>
+    <div class="ref-card__title">2. SymPy Pull Request #31010 (MatrixUnit Trace &amp; is_square)</div>
+    <p>Soham Vyas. <em>"matrices: fix trace evaluation and is_square for MatrixUnit"</em>. Merged into <code>sympy/sympy</code> by <code>@sylee957</code>.</p>
+    <a href="https://github.com/sympy/sympy/pull/31010" target="_blank" rel="noopener noreferrer">SymPy PR #31010 on GitHub</a>
   </div>
   <div class="ref-card">
     <div class="ref-card__title">3. Matrix Analysis Standard Reference</div>
@@ -201,7 +197,7 @@ I added comprehensive unit test suites in `sympy/matrices/expressions/tests/test
   </div>
 </div>
 
-<div class="callout callout--indigo callout--links">
+<div class="callout callout--links">
   <strong>Explore Related Engineering Systems</strong>
   <div class="callout__links">
     <a href="/opensource/"><span>SymPy Open Source Portfolio</span><span aria-hidden="true">↗</span></a>

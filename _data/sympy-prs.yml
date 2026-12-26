@@ -86,16 +86,18 @@
   title: KroneckerProduct.trace() Evaluation
   module: sympy.matrices.expressions.kronecker
   url: https://github.com/sympy/sympy/pull/31011
-  math: "tr(A ⊗ B) = tr(A) · tr(B)"
+  math: "tr(A ⊗ B) = tr(A) · tr(B) (square factors)"
   description: >-
-    Evaluates KroneckerProduct traces as a product of factor traces and handles
-    rectangular factors without NonSquareMatrixError.
+    Guarded KroneckerProduct._eval_trace so rectangular factors forming a square
+    product stay unevaluated instead of raising NonSquareMatrixError.
   before: >-
-    Trace(KroneckerProduct(A, B)) expanded dense blocks and raised
-    NonSquareMatrixError on rectangular factors whose full product is square.
+    KroneckerProduct._eval_trace called trace(a) unconditionally on each factor,
+    raising NonSquareMatrixError for rectangular factors (e.g., 2×3 ⊗ 3×2) even
+    when the overall product is square.
   after: >-
-    KroneckerProduct._eval_trace returns Mul(Trace(factor), ...) guarded by
-    overall squareness checks, avoiding dense expansion.
+    Added `if not all(a.is_square for a in self.args): return None` (matching
+    _eval_determinant), leaving Trace(kp) unevaluated for non-square or
+    indeterminate factors while keeping Mul(*[trace(a) ...]) for square ones.
   verification: "PR #31011 · Merged into sympy:master"
 - id: matrixunit
   number: 31010

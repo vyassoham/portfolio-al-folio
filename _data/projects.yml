@@ -7,24 +7,21 @@
   metric: 31★ GitHub · 100 GH/s Model
   description: >-
     A Streamlit risk assessment engine that scores cybersecurity habits, models
-    password crack times with Shannon entropy, and returns actionable mitigations.
+    password crack times with Shannon entropy, and suggests concrete fixes.
   long_description: >-
-    Advanced cybersecurity risk evaluation engine that assesses digital habits,
-    computes actionable risk posture scores, and estimates real-time password
-    crack times with entropy calculation.
+    Streamlit app that reviews digital habits, gives a risk score, and estimates
+    password crack time from Shannon entropy.
   architecture_details: >-
-    Modular Python engine implementing Shannon entropy calculations alongside
-    NIST password security standards. Provides instant risk recommendations
-    using state-driven Streamlit reactive forms.
+    Python module with Shannon entropy calculations and NIST password rules.
+    Streamlit forms update results as you type.
   tech: [Python, Streamlit, Cryptography, Security Architecture]
   github: https://github.com/vyassoham/Cybersecurity-Risk-Analyzer
   stars: 31
   glyph: shield
-  accent: "#8b5cf6"
   terminal: "$ H(X) = -Σ p(x) log₂ p(x) | GPU Brute Force: 1e11 H/s"
   bullets:
     - Real-time password entropy & crack-time estimation
-    - Dynamic risk score computation with actionable mitigations
+    - Risk score calculation with concrete fixes
     - 31 GitHub stars with active community adoption
   detail_url: /projects/cybersecurity-risk-analyzer/
   lab_url: /labs/#security
@@ -40,22 +37,20 @@
     A FastAPI and Redis API shield built around an atomic Lua sliding window,
     Isolation Forest anomaly detection, and a live WebSocket attack dashboard.
   long_description: >-
-    Enterprise-grade API security shield and high-throughput rate limiter.
-    Employs an atomic Lua-powered sliding window in Redis, Isolation Forest ML
-    anomaly detection, and a live WebSocket attack telemetry feed.
+    API rate limiter built on a FastAPI middleware. It uses an atomic Redis Lua
+    sliding window, Isolation Forest anomaly checks, and a live WebSocket
+    dashboard.
   architecture_details: >-
-    Single-turn atomic sliding window prevents race conditions under distributed
-    traffic. Unsupervised scikit-learn Isolation Forest identifies outlier
-    request velocity patterns without database roundtrips.
+    One atomic Lua call updates the sliding window, so concurrent requests cannot
+    race. A scikit-learn Isolation Forest flags unusual request rates.
   tech: [FastAPI, Redis, Lua, Scikit-Learn, WebSockets]
   github: https://github.com/vyassoham/ai-rate-limiter-shield
   stars: 1
   glyph: server
-  accent: "#22d3ee"
   terminal: "$ EVALSHA rate_limiter.lua 1 ip 1732445000 6000 5 ⟹ 200 OK"
   bullets:
     - Atomic sliding window executed via single-turn Redis Lua scripts
-    - Unsupervised Isolation Forest ML for zero-day attack identification
+    - Isolation Forest anomaly detection for unusual traffic patterns
     - 8/8 test suite with offline fakeredis verification
   detail_url: /projects/ai-rate-limiter-shield/
   lab_url: /labs/#ratelimit
@@ -71,23 +66,20 @@
     A universal schema and data-quality engine for CSV, Excel, JSON and PDF, with
     structural anomaly detection, drift checks and a CLI plus Python SDK.
   long_description: >-
-    Universal automated data schema and quality validation engine. Validates
-    multi-format datasets (CSV, Excel, JSON, and PDF) with automated structural
-    anomaly detection and comprehensive error diagnostics.
+    Schema and quality checker for CSV, Excel, JSON, and PDF files. It detects
+    structural changes and reports clear errors.
   architecture_details: >-
-    Custom parser abstraction layers normalize heterogeneous datasets into
-    standardized schema definitions, testing column types, regex invariants,
-    and missingness metrics with sub-second latency.
+    Parser backends normalize each format into one schema model, then check
+    column types, regex rules, and missing values.
   tech: [Python, Pandas, pytest, OpenPyXL, Validation Engine]
   github: https://github.com/vyassoham/SchemaGuard
   stars: 1
   glyph: table
-  accent: "#34d399"
   terminal: "$ schemaguard validate --dataset input.xlsx --detect-drift"
   bullets:
     - 25/25 unit tests passing with full multi-format test coverage
     - Automated tabular anomaly detection & schema drift alerts
-    - Production-grade CLI and programmatic Python SDK
+    - Command-line tool and Python API
   detail_url:
   lab_url:
   blog_url:
@@ -102,18 +94,15 @@
     A modular speech synthesis pipeline spanning phoneme processing, acoustic
     modelling and neural vocoding, with control over pitch, speed and timbre.
   long_description: >-
-    Modular Python speech synthesis pipeline providing ultra-clear, real-time
-    voice generation. Features phoneme processing, fast acoustic modeling, a
-    neural vocoder, and parametric control over pitch, speed, and timbre.
+    Python speech synthesis pipeline with phoneme input, an acoustic model, and
+    a neural vocoder. Pitch, speed, and timbre are adjustable.
   architecture_details: >-
-    Separates text-to-phoneme conversion, spectrogram prediction, and time-domain
-    neural vocoding for modular fine-tuning, latency optimization, and custom
-    speaker embedding.
+    Text-to-phoneme conversion, spectrogram prediction, and neural vocoding are
+    separate steps, so each can be tuned or swapped.
   tech: [Python, DSP, Audio ML, Neural Vocoders, PyTorch]
   github: https://github.com/vyassoham/neural-tts
   stars: 1
   glyph: wave
-  accent: "#a78bfa"
   terminal: "$ python synthesize.py --text 'Soham' --vocoder hifigan"
   bullets:
     - "End-to-end modular pipeline: phonemizer → acoustic model → neural vocoder"
@@ -126,25 +115,22 @@
   slug: medipro
   title: MediPro
   category: data
-  category_label: Desktop Intelligence
-  kicker: Offline Clinical Intelligence & OCR Scanner
+  category_label: Desktop Tool
+  kicker: Offline medicine reference & OCR scanner
   metric: 20/20 Test Suite · Cross-Platform Auto-Discovery
   description: >-
     An offline desktop medicine intelligence suite covering composition, dosage,
     side effects and interactions, with Tesseract OCR prescription scanning.
   long_description: >-
-    Smart desktop medical intelligence suite providing offline database access to
-    medicine compositions, dosages, side effects, and drug-drug interactions, with
-    integrated Tesseract OCR prescription scanning.
+    Offline desktop lookup tool for medicine composition, dosage, side effects,
+    and drug interactions, with Tesseract OCR for prescriptions.
   architecture_details: >-
-    Employs platform-agnostic binary path discovery on Windows/POSIX, relational
-    SQLite schema indexed by active ingredients, and local OCR preprocessing with
-    OpenCV filters.
+    Finds the Tesseract binary on Windows and POSIX systems, stores data in
+    SQLite indexed by active ingredient, and preprocesses scans with OpenCV.
   tech: [Python, Tkinter, Tesseract OCR, SQLite, APScheduler]
   github: https://github.com/vyassoham/MediPro
   stars: 2
   glyph: medical
-  accent: "#38bdf8"
   terminal: "$ tesseract engine initialized | sqlite compose index: OK"
   bullets:
     - Automated Windows & cross-platform Tesseract binary auto-discovery
@@ -158,27 +144,24 @@
   title: Soham Crypto Tracker
   category: data
   category_label: Market Data
-  kicker: Resilience-First Market Telemetry & Caching
+  kicker: CoinGecko feed with retry and cache
   metric: Streamlit AppTest · HTTP 429 Interceptor
   description: >-
     Real-time cryptocurrency analytics with CoinGecko feeds, interactive Plotly
     charts, caching and 429-aware retry handling.
   long_description: >-
-    Real-time cryptocurrency analytics dashboard built with Streamlit. Provides
-    live price feeds, comparative multi-token analysis, and interactive historical
-    charting via CoinGecko API and Plotly.
+    Streamlit dashboard with live CoinGecko prices, side-by-side token
+    comparisons, and Plotly history charts.
   architecture_details: >-
-    Integrates transient cache middleware to minimize outbound CoinGecko API
-    quota usage, backed by comprehensive unit tests asserting error recoveries
+    A short-lived cache cuts CoinGecko API calls, and unit tests cover retries
     and data parsing.
   tech: [Python, Streamlit, Plotly, CoinGecko API, pytest]
   github: https://github.com/vyassoham/soham-crypto-tracker
   stars: 2
   glyph: chart
-  accent: "#fbbf24"
   terminal: "$ GET /api/v3/coins/markets | cache hit (30s TTL) | 200 OK"
   bullets:
-    - Robust HTTP 429 rate-limit interceptors with exponential retry handling
+    - HTTP 429 handling with exponential backoff and jitter
     - Interactive multi-timeframe Plotly candlestick & line charts
     - Verified with automated Streamlit AppTest framework
   detail_url: /projects/soham-crypto-tracker/
@@ -189,29 +172,26 @@
   title: SocialLogger
   category: ai
   category_label: AI Product Engineering
-  kicker: Gemini AI Automation & Scheduled Distribution
+  kicker: Gemini captions & scheduled posting
   metric: Multi-Platform Dispatch · Queue Architecture
   description: >-
     An AI-assisted social operations dashboard with scheduling, multi-platform
     publishing and Gemini-powered content analytics.
   long_description: >-
-    AI-powered social media management SaaS with glassmorphic dashboard, automated
-    content scheduling, multi-platform publishing (Twitter, LinkedIn, Instagram),
-    and Gemini AI analytics.
+    Social media scheduling dashboard with a multi-platform queue (Twitter,
+    LinkedIn, Instagram) and Gemini-based copy suggestions.
   architecture_details: >-
-    Leverages Google Gemini models for tone-adaptive caption generation, queued
-    background dispatchers for scheduled publishing, and analytics ingestion
-    pipelines.
+    Uses Google Gemini models to adapt captions to each platform, background
+    workers for scheduled posts, and a pipeline that stores engagement data.
   tech: [Python, Gemini API, FastAPI, SaaS Architecture]
   github: https://github.com/vyassoham/SocialLogger
   stars: 1
   glyph: orbit
-  accent: "#fb7185"
   terminal: "$ gemini-1.5-flash generate_copy --tone 'executive' ⟹ 200"
   bullets:
-    - Google Gemini AI integration for contextual copy generation
+    - Gemini API calls that adapt captions to platform and tone
     - Unified multi-platform distribution engine
-    - Glassmorphic analytics dashboard with engagement metrics
+    - Analytics dashboard with engagement metrics
   detail_url: /projects/sociallogger/
   lab_url:
   blog_url:

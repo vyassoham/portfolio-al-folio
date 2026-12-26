@@ -1,5 +1,5 @@
 {% assign glyph = include.glyph | default: "shield" %}
-<span class="glyph glyph--{{ glyph }}" style="--glyph-accent: {{ include.accent | default: '#8b5cf6' }}" aria-hidden="true">
+<span class="glyph glyph--{{ glyph }}" aria-hidden="true">
   {% case glyph %}
   {% when "shield" %}
   <svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3 5 7v8c0 6.2 4.4 11 11 14 6.6-3 11-7.8 11-14V7L16 3Z"/><path d="m11.5 16 3 3 6-6.5"/></svg>

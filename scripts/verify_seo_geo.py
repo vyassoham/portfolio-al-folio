@@ -67,7 +67,6 @@ def test_robots():
     assert os.path.exists(robots_path), f"robots.txt missing at {robots_path}"
     with open(robots_path, "r", encoding="utf-8") as f:
         content = f.read()
-    assert f"Host: {CANONICAL_DOMAIN}" in content, "robots.txt missing Host directive"
     assert f"Sitemap: {CANONICAL_DOMAIN}/sitemap.xml" in content, "robots.txt missing Sitemap directive"
     crawlers = [
         "GPTBot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot",
@@ -75,7 +74,7 @@ def test_robots():
     ]
     for bot in crawlers:
         assert bot in content, f"Crawler {bot} not explicitly addressed in robots.txt"
-    print("OK robots.txt has Host, Sitemap and all AI/search crawlers")
+    print("OK robots.txt has Sitemap and all AI/search crawlers")
 
 
 def test_html_files():
