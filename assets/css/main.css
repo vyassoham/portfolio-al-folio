@@ -270,6 +270,12 @@ table.table a:hover:after :not(.nav-item.dropdown) {
   padding-top: 2rem;
   padding-bottom: 2rem;
 }
+.post-list li .post-tags {
+  color: var(--global-text-color-light);
+  font-size: 0.875rem;
+  padding-top: 0.25rem;
+  padding-bottom: 0;
+}
 .post-list li a {
   color: var(--global-text-color);
   text-decoration: none;
@@ -286,6 +292,19 @@ table.table a:hover:after :not(.nav-item.dropdown) {
   margin-top: 1.25rem;
   margin-bottom: 1.5rem;
   list-style: none;
+}
+.post .post-tags {
+  color: var(--global-text-color-light);
+  font-size: 0.875rem;
+  padding-top: 0.25rem;
+  padding-bottom: 1rem;
+}
+.post .post-tags a {
+  color: var(--global-text-color-light);
+  text-decoration: none;
+}
+.post .post-tags a:hover {
+  color: var(--global-theme-color);
 }
 
 /* Built-in Sass modules you’ll likely use across partials */
@@ -358,6 +377,19 @@ table.table a:hover:after :not(.nav-item.dropdown) {
 .publications ol.bibliography li .links a.award.btn {
   border-color: var(--global-highlight-color);
 }
+.publications ol.bibliography li .badges {
+  padding-bottom: 0.5rem;
+}
+.publications ol.bibliography li .badges span {
+  display: inline-block;
+  color: #000000;
+  height: 100%;
+  padding-right: 0.5rem;
+  vertical-align: middle;
+}
+.publications ol.bibliography li .badges span:hover {
+  text-decoration: underline;
+}
 .publications ol.bibliography li .hidden {
   font-size: 0.875rem;
   max-height: 0px;
@@ -402,6 +434,13 @@ table.table a:hover:after :not(.nav-item.dropdown) {
 /*******************************************************************************
  * Reusable component styles: Cards, captions, profiles, etc.
  ******************************************************************************/
+
+.caption {
+  font-size: 0.875rem;
+  margin-top: 0.75rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
 
 .card {
   background-color: var(--global-card-bg-color);

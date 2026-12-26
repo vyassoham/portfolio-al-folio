@@ -57,7 +57,13 @@ def test_sitemap():
         path = url[len(CANONICAL_DOMAIN):].strip("/")
         candidate = os.path.join(SITE_DIR, path, "index.html") if path else os.path.join(SITE_DIR, "index.html")
         assert os.path.exists(candidate), f"Sitemap URL {url} has no built page at {candidate}"
-    assert len(urls) == 14, f"Expected 14 sitemap URLs, found {len(urls)}"
+    assert len(urls) >= 14, f"Expected at least 14 sitemap URLs, found {len(urls)}"
+    blog_dir = os.path.join(SITE_DIR, "blog")
+    for entry in sorted(os.listdir(blog_dir)):
+        post_index = os.path.join(blog_dir, entry, "index.html")
+        if os.path.isdir(os.path.join(blog_dir, entry)) and os.path.exists(post_index):
+            expected_url = f"{CANONICAL_DOMAIN}/blog/{entry}/"
+            assert expected_url in urls, f"Built blog post missing from sitemap: {expected_url}"
     print(f"OK Sitemap valid with {len(urls)} URLs, all using {CANONICAL_DOMAIN} and resolving to built pages")
     return urls
 
@@ -165,6 +171,12 @@ def test_llms_txt():
         full_text = f.read()
     assert "Bachelor of Science (Hons)" in full_text
     assert "B.Tech" not in full_text
+    blog_dir = os.path.join(SITE_DIR, "blog")
+    for entry in sorted(os.listdir(blog_dir)):
+        if os.path.isdir(os.path.join(blog_dir, entry)) and os.path.exists(os.path.join(blog_dir, entry, "index.html")):
+            post_url = f"{CANONICAL_DOMAIN}/blog/{entry}/"
+            assert post_url in text, f"Blog post missing from llms.txt: {post_url}"
+            assert post_url in full_text, f"Blog post missing from llms-full.txt: {post_url}"
     print("OK llms.txt and llms-full.txt match the Jekyll page URLs and verified credentials")
 
 

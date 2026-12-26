@@ -3,95 +3,169 @@
   <!-- Core Entity & Portfolio Landing -->
   <url>
     <loc>https://www.soham.lol/</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-27</lastmod>
     <image:image>
       <image:loc>https://www.soham.lol/assets/soham-vyas.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://www.soham.lol/about/</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-27</lastmod>
   </url>
-
-  <!-- Open Source, Systems, Labs & Contact -->
   <url>
     <loc>https://www.soham.lol/opensource/</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://www.soham.lol/projects/</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://www.soham.lol/labs/</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://www.soham.lol/contact/</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-27</lastmod>
   </url>
-
-  <!-- Technical Publications & Deep-Dives -->
   <url>
     <loc>https://www.soham.lol/blog/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+
+  <!-- Blog Posts (generated from site.posts) -->
+  <url>
+    <loc>https://www.soham.lol/blog/rebuilding-soham-lol-al-folio/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://www.soham.lol/blog/sympy-groebner-fglm/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://www.soham.lol/blog/sympy-kronecker-predicates/</loc>
     <lastmod>2026-12-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.soham.lol/blog/sktime-test-arar-fh-len/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://www.soham.lol/blog/sktime-transformif-statsmodels-skip/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://www.soham.lol/blog/cvxpy-quantum-rel-entr-windows/</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://www.soham.lol/blog/sympy-checksol-crootof/</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://www.soham.lol/blog/arviz-plots-auto-figsize/</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://www.soham.lol/blog/arviz-loo-influence-scalar-probs/</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://www.soham.lol/blog/arviz-sampling-wrapper-log-lik-fun/</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://www.soham.lol/blog/xarray-pep-695-type-params/</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://www.soham.lol/blog/arviz-loo-expectations-khat/</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://www.soham.lol/blog/sympy-construct-composite-zeros/</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://www.soham.lol/blog/sympy-diagonal-matrix-calculus/</loc>
+    <lastmod>2026-11-25</lastmod>
+  </url>
+  <url>
+    <loc>https://www.soham.lol/blog/sympy-companion-matrix/</loc>
+    <lastmod>2026-11-25</lastmod>
+  </url>
+  <url>
+    <loc>https://www.soham.lol/blog/sympy-permutation-matrix-power/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://www.soham.lol/blog/sympy-hermitian-squareness/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://www.soham.lol/blog/sympy-kronecker-power/</loc>
+    <lastmod>2026-11-23</lastmod>
+  </url>
+  <url>
+    <loc>https://www.soham.lol/blog/sympy-kronecker-zeromatrix/</loc>
+    <lastmod>2026-11-20</lastmod>
+  </url>
+  <url>
+    <loc>https://www.soham.lol/blog/cpython-datetime-unpickle-bounds/</loc>
+    <lastmod>2026-11-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.soham.lol/blog/sociallogger/</loc>
+    <lastmod>2026-11-18</lastmod>
+  </url>
+  <url>
+    <loc>https://www.soham.lol/blog/soham-crypto-tracker/</loc>
+    <lastmod>2026-11-17</lastmod>
+  </url>
+  <url>
+    <loc>https://www.soham.lol/blog/medipro/</loc>
+    <lastmod>2026-11-16</lastmod>
+  </url>
+  <url>
+    <loc>https://www.soham.lol/blog/neural-tts/</loc>
+    <lastmod>2026-11-15</lastmod>
+  </url>
+  <url>
+    <loc>https://www.soham.lol/blog/schemaguard/</loc>
+    <lastmod>2026-11-14</lastmod>
   </url>
   <url>
     <loc>https://www.soham.lol/blog/sympy-kronecker-trace/</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.soham.lol/blog/redis-lua-rate-limiter/</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-11-13</lastmod>
   </url>
   <url>
     <loc>https://www.soham.lol/blog/shannon-entropy-cybersecurity/</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-11-13</lastmod>
+  </url>
+  <url>
+    <loc>https://www.soham.lol/blog/redis-lua-rate-limiter/</loc>
+    <lastmod>2026-11-13</lastmod>
+  </url>
+  <url>
+    <loc>https://www.soham.lol/blog/sympy-matrixunit-trace/</loc>
+    <lastmod>2026-11-12</lastmod>
   </url>
 
-  <!-- Projects Index & Dedicated Landing Pages -->
-  <url>
-    <loc>https://www.soham.lol/projects/cybersecurity-risk-analyzer/</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
+  <!-- Project Detail Pages (generated from site.projects) -->
   <url>
     <loc>https://www.soham.lol/projects/ai-rate-limiter-shield/</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
-    <loc>https://www.soham.lol/projects/soham-crypto-tracker/</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://www.soham.lol/projects/cybersecurity-risk-analyzer/</loc>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://www.soham.lol/projects/sociallogger/</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://www.soham.lol/projects/soham-crypto-tracker/</loc>
+    <lastmod>2026-12-27</lastmod>
   </url>
 </urlset>

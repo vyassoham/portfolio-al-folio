@@ -217,45 +217,70 @@
     <header class="blog-header">
       <span class="pill">
         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-        <span>Notes on systems, math, and security</span>
+        <span>Notes on open-source PRs, systems, math, and this site</span>
       </span>
       <h1>Writing</h1>
-      <p>Notes on performance, Redis concurrency, and password entropy, written by <strong>Soham Vyas</strong> (IIT Jodhpur).</p>
+      <p>Short engineering notes on verified pull requests, shipped projects, and how I rebuilt soham.lol — written by <strong>Soham Vyas</strong> (IIT Jodhpur).</p>
+
+      
+      
+      
+      
+      <div class="projects-toolbar" data-filter-scope>
+        <div class="project-filter" role="group" aria-label="Filter posts by topic">
+          <button type="button" class="project-filter__btn is-active" data-blog-filter="all" aria-pressed="true">
+            <span>All</span><span class="project-filter__count">29</span>
+          </button>
+          <button type="button" class="project-filter__btn" data-blog-filter="sympy" aria-pressed="false">
+            <span>SymPy</span><span class="project-filter__count">12</span>
+          </button>
+          <button type="button" class="project-filter__btn" data-blog-filter="ecosystem" aria-pressed="false">
+            <span>Scientific Python</span><span class="project-filter__count">9</span>
+          </button>
+          <button type="button" class="project-filter__btn" data-blog-filter="projects" aria-pressed="false">
+            <span>Projects &amp; Site</span><span class="project-filter__count">8</span>
+          </button>
+        </div>
+        <span class="projects-toolbar__count" data-blog-count aria-live="polite">29 / 29 posts</span>
+      </div>
     </header>
 
     <div class="post-list">
       
-      
-      <article class="glass-card post-card">
+      <article class="glass-card post-card" data-blog-card data-category="projects">
         <div class="post-card__top">
           <div class="post-card__badges">
             <span class="post-card__cat">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v4a3 3 0 0 0 3 3h6M18 15v-4a3 3 0 0 0-3-3H9"/></svg>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
               
-              <span>Computer Algebra & Tensor Math</span>
+              <span>Site Engineering</span>
             </span>
             
-            <span class="post-card__interactive">Includes interactive simulator</span>
             
           </div>
           <div class="post-card__meta">
             <span>
               <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-              Nov 2026
+              Dec 27, 2026
             </span>
             <span>
               <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-              7 min read
+              4 min read
             </span>
           </div>
         </div>
 
-        <a class="post-card__link" href="/blog/sympy-kronecker-trace/">
-          <h2>How I Eliminated O(n³) Matrix Expansion in SymPy Kronecker Traces</h2>
-          <p>How a scalar trace identity in SymPy avoids building the full Kronecker tensor matrix, with the math and the implementation.</p>
+        <a class="post-card__link" href="/blog/rebuilding-soham-lol-al-folio/">
+          <h2>Rebuilding soham.lol on al-folio: SEO, GEO, Performance, and Fact Checks</h2>
+          <p>What actually changed when moving soham.lol to Jekyll / al-folio: Lighthouse scores, PurgeCSS safelisting, fact verification, and eliminating flash/contrast bugs.</p>
+          
+          <ul class="post-tags post-tags--compact" aria-label="Tags">
+            <li>Jekyll</li><li>al-folio</li><li>SEO</li><li>Performance</li>
+          </ul>
+          
           <div class="post-card__foot">
             <span class="post-card__cta">
-              Read the post
+              Read post
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
             </span>
             <span class="post-card__author">Soham Vyas · IIT Jodhpur</span>
@@ -263,22 +288,1025 @@
         </a>
       </article>
       
-      <article class="glass-card post-card">
+      <article class="glass-card post-card" data-blog-card data-category="sympy">
         <div class="post-card__top">
           <div class="post-card__badges">
             <span class="post-card__cat">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v4a3 3 0 0 0 3 3h6M18 15v-4a3 3 0 0 0-3-3H9"/></svg>
               
-              <span>Distributed Systems</span>
+              <span>SymPy</span>
             </span>
+            <span class="status-badge status-badge--open">Open</span>
             
-            <span class="post-card__interactive">Includes interactive simulator</span>
             
           </div>
           <div class="post-card__meta">
             <span>
               <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-              Nov 2026
+              Dec 26, 2026
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              3 min read
+            </span>
+          </div>
+        </div>
+
+        <a class="post-card__link" href="/blog/sympy-groebner-fglm/">
+          <h2>Guarded grevlex-to-FGLM Path in SymPy's groebner for lex Order (#31992)</h2>
+          <p>Open PR adding a guarded grevlex -> matrix_fglm conversion for coupled zero-dimensional systems with order='lex', cutting #30609 f5b from 20.46 s to 0.09 s.</p>
+          
+          <ul class="post-tags post-tags--compact" aria-label="Tags">
+            <li>SymPy</li><li>Groebner</li><li>FGLM</li><li>Polynomials</li>
+          </ul>
+          
+          <div class="post-card__foot">
+            <span class="post-card__cta">
+              Read post
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </span>
+            <span class="post-card__author">Soham Vyas · IIT Jodhpur</span>
+          </div>
+        </a>
+      </article>
+      
+      <article class="glass-card post-card" data-blog-card data-category="sympy">
+        <div class="post-card__top">
+          <div class="post-card__badges">
+            <span class="post-card__cat">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v4a3 3 0 0 0 3 3h6M18 15v-4a3 3 0 0 0-3-3H9"/></svg>
+              
+              <span>SymPy</span>
+            </span>
+            <span class="status-badge">Closed</span>
+            
+          </div>
+          <div class="post-card__meta">
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              Dec 23, 2026
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              2 min read
+            </span>
+          </div>
+        </div>
+
+        <a class="post-card__link" href="/blog/sympy-kronecker-predicates/">
+          <h2>Note on Closed PR: Registering KroneckerProduct Matrix Predicates (#31232)</h2>
+          <p>Record of an unmerged PR (closed Dec 23, 2026) that proposed fuzzy_and predicate handlers for KroneckerProduct.</p>
+          
+          <ul class="post-tags post-tags--compact" aria-label="Tags">
+            <li>SymPy</li><li>KroneckerProduct</li><li>Assumptions</li>
+          </ul>
+          
+          <div class="post-card__foot">
+            <span class="post-card__cta">
+              Read post
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </span>
+            <span class="post-card__author">Soham Vyas · IIT Jodhpur</span>
+          </div>
+        </a>
+      </article>
+      
+      <article class="glass-card post-card" data-blog-card data-category="ecosystem">
+        <div class="post-card__top">
+          <div class="post-card__badges">
+            <span class="post-card__cat">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v4a3 3 0 0 0 3 3h6M18 15v-4a3 3 0 0 0-3-3H9"/></svg>
+              
+              <span>Scientific Python</span>
+            </span>
+            <span class="status-badge status-badge--open">Open</span>
+            
+            
+          </div>
+          <div class="post-card__meta">
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              Dec 22, 2026
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              2 min read
+            </span>
+          </div>
+        </div>
+
+        <a class="post-card__link" href="/blog/sktime-test-arar-fh-len/">
+          <h2>Fixing Integer fh TypeError Assertions in test_arar.py (sktime #12439)</h2>
+          <p>Open PR changing len(fh) to fh in 5 assertions in sktime/forecasting/tests/test_arar.py where fh is an integer.</p>
+          
+          <ul class="post-tags post-tags--compact" aria-label="Tags">
+            <li>sktime</li><li>pytest</li><li>Forecasting</li><li>Python</li>
+          </ul>
+          
+          <div class="post-card__foot">
+            <span class="post-card__cta">
+              Read post
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </span>
+            <span class="post-card__author">Soham Vyas · IIT Jodhpur</span>
+          </div>
+        </a>
+      </article>
+      
+      <article class="glass-card post-card" data-blog-card data-category="ecosystem">
+        <div class="post-card__top">
+          <div class="post-card__badges">
+            <span class="post-card__cat">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v4a3 3 0 0 0 3 3h6M18 15v-4a3 3 0 0 0-3-3H9"/></svg>
+              
+              <span>Scientific Python</span>
+            </span>
+            <span class="status-badge status-badge--open">Open</span>
+            
+            
+          </div>
+          <div class="post-card__meta">
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              Dec 21, 2026
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              2 min read
+            </span>
+          </div>
+        </div>
+
+        <a class="post-card__link" href="/blog/sktime-transformif-statsmodels-skip/">
+          <h2>Skipping test_conditional_deseasonalization Without statsmodels (sktime #12431)</h2>
+          <p>Open PR adding a _check_soft_dependencies('statsmodels') guard to @pytest.mark.skipif in sktime/transformations/tests/test_transformif.py.</p>
+          
+          <ul class="post-tags post-tags--compact" aria-label="Tags">
+            <li>sktime</li><li>pytest</li><li>statsmodels</li><li>Python</li>
+          </ul>
+          
+          <div class="post-card__foot">
+            <span class="post-card__cta">
+              Read post
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </span>
+            <span class="post-card__author">Soham Vyas · IIT Jodhpur</span>
+          </div>
+        </a>
+      </article>
+      
+      <article class="glass-card post-card" data-blog-card data-category="ecosystem">
+        <div class="post-card__top">
+          <div class="post-card__badges">
+            <span class="post-card__cat">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v4a3 3 0 0 0 3 3h6M18 15v-4a3 3 0 0 0-3-3H9"/></svg>
+              
+              <span>Scientific Python</span>
+            </span>
+            <span class="status-badge status-badge--open">Open</span>
+            
+            
+          </div>
+          <div class="post-card__meta">
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              Dec 20, 2026
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              1 min read
+            </span>
+          </div>
+        </div>
+
+        <a class="post-card__link" href="/blog/cvxpy-quantum-rel-entr-windows/">
+          <h2>Re-Enabling TestQuantumRelEntr.test_1 on Windows in CVXPY (#3804)</h2>
+          <p>Open PR removing a stale Windows skipif decorator, leftover debug print statements, and unused platform/sys imports in CVXPY.</p>
+          
+          <ul class="post-tags post-tags--compact" aria-label="Tags">
+            <li>CVXPY</li><li>Windows</li><li>pytest</li><li>Clarabel</li>
+          </ul>
+          
+          <div class="post-card__foot">
+            <span class="post-card__cta">
+              Read post
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </span>
+            <span class="post-card__author">Soham Vyas · IIT Jodhpur</span>
+          </div>
+        </a>
+      </article>
+      
+      <article class="glass-card post-card" data-blog-card data-category="ecosystem">
+        <div class="post-card__top">
+          <div class="post-card__badges">
+            <span class="post-card__cat">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v4a3 3 0 0 0 3 3h6M18 15v-4a3 3 0 0 0-3-3H9"/></svg>
+              
+              <span>Scientific Python</span>
+            </span>
+            <span class="status-badge status-badge--open">Open</span>
+            
+            
+          </div>
+          <div class="post-card__meta">
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              Dec 13, 2026
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              2 min read
+            </span>
+          </div>
+        </div>
+
+        <a class="post-card__link" href="/blog/arviz-plots-auto-figsize/">
+          <h2>Auto-Scaling Default figsize in init_plotting_grid (arviz-plots #619)</h2>
+          <p>Open draft PR centralizing default figsize scaling in init_plotting_grid and removing duplicate set_wrap_layout / set_grid_layout helpers.</p>
+          
+          <ul class="post-tags post-tags--compact" aria-label="Tags">
+            <li>ArviZ</li><li>Plotting</li><li>Refactor</li><li>Python</li>
+          </ul>
+          
+          <div class="post-card__foot">
+            <span class="post-card__cta">
+              Read post
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </span>
+            <span class="post-card__author">Soham Vyas · IIT Jodhpur</span>
+          </div>
+        </a>
+      </article>
+      
+      <article class="glass-card post-card" data-blog-card data-category="sympy">
+        <div class="post-card__top">
+          <div class="post-card__badges">
+            <span class="post-card__cat">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v4a3 3 0 0 0 3 3h6M18 15v-4a3 3 0 0 0-3-3H9"/></svg>
+              
+              <span>SymPy</span>
+            </span>
+            <span class="status-badge status-badge--open">Open</span>
+            
+            
+          </div>
+          <div class="post-card__meta">
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              Dec 13, 2026
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              2 min read
+            </span>
+          </div>
+        </div>
+
+        <a class="post-card__link" href="/blog/sympy-checksol-crootof/">
+          <h2>Exact Polynomial Remainder in checksol for ComplexRootOf (#31746)</h2>
+          <p>Open PR using QQ polynomial remainder inside checksol to avoid ~90s of numerical interval refinement on ComplexRootOf checks.</p>
+          
+          <ul class="post-tags post-tags--compact" aria-label="Tags">
+            <li>SymPy</li><li>Solvers</li><li>ComplexRootOf</li><li>Polynomials</li>
+          </ul>
+          
+          <div class="post-card__foot">
+            <span class="post-card__cta">
+              Read post
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </span>
+            <span class="post-card__author">Soham Vyas · IIT Jodhpur</span>
+          </div>
+        </a>
+      </article>
+      
+      <article class="glass-card post-card" data-blog-card data-category="ecosystem">
+        <div class="post-card__top">
+          <div class="post-card__badges">
+            <span class="post-card__cat">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v4a3 3 0 0 0 3 3h6M18 15v-4a3 3 0 0 0-3-3H9"/></svg>
+              
+              <span>Scientific Python</span>
+            </span>
+            <span class="status-badge status-badge--merged">Merged</span>
+            
+            
+          </div>
+          <div class="post-card__meta">
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              Dec 10, 2026
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              2 min read
+            </span>
+          </div>
+        </div>
+
+        <a class="post-card__link" href="/blog/arviz-loo-influence-scalar-probs/">
+          <h2>Handling Scalar probs in loo_influence (arviz-stats #624)</h2>
+          <p>One-line np.atleast_1d(probs) fix in arviz-devs/arviz-stats so scalar quantile probabilities match list inputs.</p>
+          
+          <ul class="post-tags post-tags--compact" aria-label="Tags">
+            <li>ArviZ</li><li>LOO</li><li>xarray</li><li>Python</li>
+          </ul>
+          
+          <div class="post-card__foot">
+            <span class="post-card__cta">
+              Read post
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </span>
+            <span class="post-card__author">Soham Vyas · IIT Jodhpur</span>
+          </div>
+        </a>
+      </article>
+      
+      <article class="glass-card post-card" data-blog-card data-category="ecosystem">
+        <div class="post-card__top">
+          <div class="post-card__badges">
+            <span class="post-card__cat">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v4a3 3 0 0 0 3 3h6M18 15v-4a3 3 0 0 0-3-3H9"/></svg>
+              
+              <span>Scientific Python</span>
+            </span>
+            <span class="status-badge status-badge--merged">Merged</span>
+            
+            
+          </div>
+          <div class="post-card__meta">
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              Dec 09, 2026
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              2 min read
+            </span>
+          </div>
+        </div>
+
+        <a class="post-card__link" href="/blog/arviz-sampling-wrapper-log-lik-fun/">
+          <h2>Allowing log_lik_fun in SamplingWrapper Validation (arviz-stats #622)</h2>
+          <p>Merged fix in arviz-devs/arviz-stats letting log_lik_fun pass check_implemented_methods, deprecating is_ufunc, and validating posterior_vars.</p>
+          
+          <ul class="post-tags post-tags--compact" aria-label="Tags">
+            <li>ArviZ</li><li>SamplingWrapper</li><li>reloo</li><li>Python</li>
+          </ul>
+          
+          <div class="post-card__foot">
+            <span class="post-card__cta">
+              Read post
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </span>
+            <span class="post-card__author">Soham Vyas · IIT Jodhpur</span>
+          </div>
+        </a>
+      </article>
+      
+      <article class="glass-card post-card" data-blog-card data-category="ecosystem">
+        <div class="post-card__top">
+          <div class="post-card__badges">
+            <span class="post-card__cat">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v4a3 3 0 0 0 3 3h6M18 15v-4a3 3 0 0 0-3-3H9"/></svg>
+              
+              <span>Scientific Python</span>
+            </span>
+            <span class="status-badge status-badge--merged">Merged</span>
+            
+            
+          </div>
+          <div class="post-card__meta">
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              Dec 08, 2026
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              2 min read
+            </span>
+          </div>
+        </div>
+
+        <a class="post-card__link" href="/blog/arviz-loo-expectations-khat/">
+          <h2>Using Raw Log-Likelihood Ratios for loo_expectations k-hat (arviz-stats #616)</h2>
+          <p>Merged fix in arviz-devs/arviz-stats passing -log_likelihood instead of smoothed log_weights when computing k-hat with pre-computed weights.</p>
+          
+          <ul class="post-tags post-tags--compact" aria-label="Tags">
+            <li>ArviZ</li><li>PSIS-LOO</li><li>Bayesian</li><li>Python</li>
+          </ul>
+          
+          <div class="post-card__foot">
+            <span class="post-card__cta">
+              Read post
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </span>
+            <span class="post-card__author">Soham Vyas · IIT Jodhpur</span>
+          </div>
+        </a>
+      </article>
+      
+      <article class="glass-card post-card" data-blog-card data-category="ecosystem">
+        <div class="post-card__top">
+          <div class="post-card__badges">
+            <span class="post-card__cat">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v4a3 3 0 0 0 3 3h6M18 15v-4a3 3 0 0 0-3-3H9"/></svg>
+              
+              <span>Scientific Python</span>
+            </span>
+            <span class="status-badge status-badge--merged">Merged</span>
+            
+            
+          </div>
+          <div class="post-card__meta">
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              Dec 08, 2026
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              2 min read
+            </span>
+          </div>
+        </div>
+
+        <a class="post-card__link" href="/blog/xarray-pep-695-type-params/">
+          <h2>PEP 695 Type Parameters in xarray Backends and Rolling (#12001)</h2>
+          <p>Merged typing cleanup migrating TypeVar definitions to PEP 695 syntax in file_manager, lru_cache, and rolling, and removing an unused TypeVar in missing.py.</p>
+          
+          <ul class="post-tags post-tags--compact" aria-label="Tags">
+            <li>xarray</li><li>Python</li><li>Typing</li><li>PEP 695</li>
+          </ul>
+          
+          <div class="post-card__foot">
+            <span class="post-card__cta">
+              Read post
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </span>
+            <span class="post-card__author">Soham Vyas · IIT Jodhpur</span>
+          </div>
+        </a>
+      </article>
+      
+      <article class="glass-card post-card" data-blog-card data-category="sympy">
+        <div class="post-card__top">
+          <div class="post-card__badges">
+            <span class="post-card__cat">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v4a3 3 0 0 0 3 3h6M18 15v-4a3 3 0 0 0-3-3H9"/></svg>
+              
+              <span>SymPy</span>
+            </span>
+            <span class="status-badge status-badge--open">Open</span>
+            
+            
+          </div>
+          <div class="post-card__meta">
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              Dec 07, 2026
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              2 min read
+            </span>
+          </div>
+        </div>
+
+        <a class="post-card__link" href="/blog/sympy-construct-composite-zeros/">
+          <h2>Handling Expanded Constants in _construct_composite and Zero Filtering in linsolve (#31593)</h2>
+          <p>Open PR fixing {(nan,)} in linsolve when generators cancel out during domain construction and filtering zeros from SDM rows.</p>
+          
+          <ul class="post-tags post-tags--compact" aria-label="Tags">
+            <li>SymPy</li><li>polys</li><li>linsolve</li><li>Domain</li>
+          </ul>
+          
+          <div class="post-card__foot">
+            <span class="post-card__cta">
+              Read post
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </span>
+            <span class="post-card__author">Soham Vyas · IIT Jodhpur</span>
+          </div>
+        </a>
+      </article>
+      
+      <article class="glass-card post-card" data-blog-card data-category="sympy">
+        <div class="post-card__top">
+          <div class="post-card__badges">
+            <span class="post-card__cat">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v4a3 3 0 0 0 3 3h6M18 15v-4a3 3 0 0 0-3-3H9"/></svg>
+              
+              <span>SymPy</span>
+            </span>
+            <span class="status-badge status-badge--open">Open</span>
+            
+            
+          </div>
+          <div class="post-card__meta">
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              Nov 25, 2026
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              2 min read
+            </span>
+          </div>
+        </div>
+
+        <a class="post-card__link" href="/blog/sympy-companion-matrix/">
+          <h2>Evaluating Trace and Determinant for CompanionMatrix in SymPy (#31336)</h2>
+          <p>Open PR adding closed-form _eval_trace and _eval_determinant methods to CompanionMatrix directly from polynomial coefficients.</p>
+          
+          <ul class="post-tags post-tags--compact" aria-label="Tags">
+            <li>SymPy</li><li>CompanionMatrix</li><li>Trace</li><li>Determinant</li>
+          </ul>
+          
+          <div class="post-card__foot">
+            <span class="post-card__cta">
+              Read post
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </span>
+            <span class="post-card__author">Soham Vyas · IIT Jodhpur</span>
+          </div>
+        </a>
+      </article>
+      
+      <article class="glass-card post-card" data-blog-card data-category="sympy">
+        <div class="post-card__top">
+          <div class="post-card__badges">
+            <span class="post-card__cat">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v4a3 3 0 0 0 3 3h6M18 15v-4a3 3 0 0 0-3-3H9"/></svg>
+              
+              <span>SymPy</span>
+            </span>
+            <span class="status-badge status-badge--merged">Merged</span>
+            
+            
+          </div>
+          <div class="post-card__meta">
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              Nov 25, 2026
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              3 min read
+            </span>
+          </div>
+        </div>
+
+        <a class="post-card__link" href="/blog/sympy-diagonal-matrix-calculus/">
+          <h2>Adding Algebraic Calculus for Diagonal Matrices in SymPy (#31317)</h2>
+          <p>Implementing trace, determinant, power, inverse, conjugate, adjoint, and matrix predicate handlers for DiagMatrix and DiagonalMatrix.</p>
+          
+          <ul class="post-tags post-tags--compact" aria-label="Tags">
+            <li>SymPy</li><li>DiagMatrix</li><li>DiagonalMatrix</li><li>Assumptions</li>
+          </ul>
+          
+          <div class="post-card__foot">
+            <span class="post-card__cta">
+              Read post
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </span>
+            <span class="post-card__author">Soham Vyas · IIT Jodhpur</span>
+          </div>
+        </a>
+      </article>
+      
+      <article class="glass-card post-card" data-blog-card data-category="sympy">
+        <div class="post-card__top">
+          <div class="post-card__badges">
+            <span class="post-card__cat">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v4a3 3 0 0 0 3 3h6M18 15v-4a3 3 0 0 0-3-3H9"/></svg>
+              
+              <span>SymPy</span>
+            </span>
+            <span class="status-badge status-badge--merged">Merged</span>
+            
+            
+          </div>
+          <div class="post-card__meta">
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              Nov 24, 2026
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              2 min read
+            </span>
+          </div>
+        </div>
+
+        <a class="post-card__link" href="/blog/sympy-hermitian-squareness/">
+          <h2>Guarding Squareness in MatrixBase Hermitian Predicates (#31303)</h2>
+          <p>A two-line squareness check per handler stopped ask(Q.hermitian(mat)) from returning True on tall matrices and crashing on wide ones.</p>
+          
+          <ul class="post-tags post-tags--compact" aria-label="Tags">
+            <li>SymPy</li><li>Assumptions</li><li>Hermitian</li><li>Matrices</li>
+          </ul>
+          
+          <div class="post-card__foot">
+            <span class="post-card__cta">
+              Read post
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </span>
+            <span class="post-card__author">Soham Vyas · IIT Jodhpur</span>
+          </div>
+        </a>
+      </article>
+      
+      <article class="glass-card post-card" data-blog-card data-category="sympy">
+        <div class="post-card__top">
+          <div class="post-card__badges">
+            <span class="post-card__cat">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v4a3 3 0 0 0 3 3h6M18 15v-4a3 3 0 0 0-3-3H9"/></svg>
+              
+              <span>SymPy</span>
+            </span>
+            <span class="status-badge status-badge--merged">Merged</span>
+            
+            
+          </div>
+          <div class="post-card__meta">
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              Nov 24, 2026
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              2 min read
+            </span>
+          </div>
+        </div>
+
+        <a class="post-card__link" href="/blog/sympy-permutation-matrix-power/">
+          <h2>Fixing PermutationMatrix._eval_power for Non-Integer Exponents (#31311)</h2>
+          <p>Why P**S.Half silently evaluated to Identity and P**n raised TypeError in SymPy, and the two-line exp.is_Integer fix.</p>
+          
+          <ul class="post-tags post-tags--compact" aria-label="Tags">
+            <li>SymPy</li><li>PermutationMatrix</li><li>MatPow</li><li>Matrices</li>
+          </ul>
+          
+          <div class="post-card__foot">
+            <span class="post-card__cta">
+              Read post
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </span>
+            <span class="post-card__author">Soham Vyas · IIT Jodhpur</span>
+          </div>
+        </a>
+      </article>
+      
+      <article class="glass-card post-card" data-blog-card data-category="sympy">
+        <div class="post-card__top">
+          <div class="post-card__badges">
+            <span class="post-card__cat">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v4a3 3 0 0 0 3 3h6M18 15v-4a3 3 0 0 0-3-3H9"/></svg>
+              
+              <span>SymPy</span>
+            </span>
+            <span class="status-badge status-badge--merged">Merged</span>
+            
+            
+          </div>
+          <div class="post-card__meta">
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              Nov 23, 2026
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              2 min read
+            </span>
+          </div>
+        </div>
+
+        <a class="post-card__link" href="/blog/sympy-kronecker-power/">
+          <h2>Implementing _eval_power for KroneckerProduct in SymPy (#31284)</h2>
+          <p>Distributing concrete and symbolic integer powers across square KroneckerProduct factors while guarding non-square shapes.</p>
+          
+          <ul class="post-tags post-tags--compact" aria-label="Tags">
+            <li>SymPy</li><li>KroneckerProduct</li><li>MatPow</li><li>Matrices</li>
+          </ul>
+          
+          <div class="post-card__foot">
+            <span class="post-card__cta">
+              Read post
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </span>
+            <span class="post-card__author">Soham Vyas · IIT Jodhpur</span>
+          </div>
+        </a>
+      </article>
+      
+      <article class="glass-card post-card" data-blog-card data-category="sympy">
+        <div class="post-card__top">
+          <div class="post-card__badges">
+            <span class="post-card__cat">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v4a3 3 0 0 0 3 3h6M18 15v-4a3 3 0 0 0-3-3H9"/></svg>
+              
+              <span>SymPy</span>
+            </span>
+            <span class="status-badge status-badge--merged">Merged</span>
+            
+            
+          </div>
+          <div class="post-card__meta">
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              Nov 20, 2026
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              2 min read
+            </span>
+          </div>
+        </div>
+
+        <a class="post-card__link" href="/blog/sympy-kronecker-zeromatrix/">
+          <h2>Simplifying KroneckerProduct with a ZeroMatrix Factor in SymPy (#31207)</h2>
+          <p>Adding a fuzzy-bool is_zero_matrix property and an extract_zeromatrix canonicalization rule to sympy.matrices.expressions.kronecker.</p>
+          
+          <ul class="post-tags post-tags--compact" aria-label="Tags">
+            <li>SymPy</li><li>KroneckerProduct</li><li>ZeroMatrix</li><li>Matrices</li>
+          </ul>
+          
+          <div class="post-card__foot">
+            <span class="post-card__cta">
+              Read post
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </span>
+            <span class="post-card__author">Soham Vyas · IIT Jodhpur</span>
+          </div>
+        </a>
+      </article>
+      
+      <article class="glass-card post-card" data-blog-card data-category="ecosystem">
+        <div class="post-card__top">
+          <div class="post-card__badges">
+            <span class="post-card__cat">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v4a3 3 0 0 0 3 3h6M18 15v-4a3 3 0 0 0-3-3H9"/></svg>
+              
+              <span>Scientific Python</span>
+            </span>
+            <span class="status-badge status-badge--open">Open</span>
+            
+            
+          </div>
+          <div class="post-card__meta">
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              Nov 19, 2026
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              2 min read
+            </span>
+          </div>
+        </div>
+
+        <a class="post-card__link" href="/blog/cpython-datetime-unpickle-bounds/">
+          <h2>Validating Year and Day Bounds When Unpickling date/datetime in CPython (#162261)</h2>
+          <p>Open PR checking MINYEAR/MAXYEAR, month, and days-in-month when unpickling 4-byte date/datetime payloads in _pydatetime.py and _datetimemodule.c.</p>
+          
+          <ul class="post-tags post-tags--compact" aria-label="Tags">
+            <li>CPython</li><li>datetime</li><li>pickle</li><li>C</li>
+          </ul>
+          
+          <div class="post-card__foot">
+            <span class="post-card__cta">
+              Read post
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </span>
+            <span class="post-card__author">Soham Vyas · IIT Jodhpur</span>
+          </div>
+        </a>
+      </article>
+      
+      <article class="glass-card post-card" data-blog-card data-category="projects">
+        <div class="post-card__top">
+          <div class="post-card__badges">
+            <span class="post-card__cat">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>
+              
+              <span>Projects</span>
+            </span>
+            
+            
+          </div>
+          <div class="post-card__meta">
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              Nov 18, 2026
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              2 min read
+            </span>
+          </div>
+        </div>
+
+        <a class="post-card__link" href="/blog/sociallogger/">
+          <h2>SocialLogger: Decoupling Gemini Caption Generation from HTTP Requests</h2>
+          <p>Notes on adapting release notes for X/Twitter, LinkedIn, and Instagram via background workers and OAuth2 token refresh in SocialLogger.</p>
+          
+          <ul class="post-tags post-tags--compact" aria-label="Tags">
+            <li>Python</li><li>FastAPI</li><li>Gemini API</li><li>SaaS</li>
+          </ul>
+          
+          <div class="post-card__foot">
+            <span class="post-card__cta">
+              Read post
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </span>
+            <span class="post-card__author">Soham Vyas · IIT Jodhpur</span>
+          </div>
+        </a>
+      </article>
+      
+      <article class="glass-card post-card" data-blog-card data-category="projects">
+        <div class="post-card__top">
+          <div class="post-card__badges">
+            <span class="post-card__cat">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>
+              
+              <span>Projects</span>
+            </span>
+            
+            
+          </div>
+          <div class="post-card__meta">
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              Nov 17, 2026
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              2 min read
+            </span>
+          </div>
+        </div>
+
+        <a class="post-card__link" href="/blog/soham-crypto-tracker/">
+          <h2>Soham Crypto Tracker: Surviving CoinGecko HTTP 429 Limits</h2>
+          <p>Cutting outbound CoinGecko API calls by 84% with a 60-second TTL cache, jittered exponential backoff, and headless Streamlit AppTest checks.</p>
+          
+          <ul class="post-tags post-tags--compact" aria-label="Tags">
+            <li>Python</li><li>Streamlit</li><li>Plotly</li><li>REST API</li>
+          </ul>
+          
+          <div class="post-card__foot">
+            <span class="post-card__cta">
+              Read post
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </span>
+            <span class="post-card__author">Soham Vyas · IIT Jodhpur</span>
+          </div>
+        </a>
+      </article>
+      
+      <article class="glass-card post-card" data-blog-card data-category="projects">
+        <div class="post-card__top">
+          <div class="post-card__badges">
+            <span class="post-card__cat">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+              
+              <span>Projects</span>
+            </span>
+            
+            
+          </div>
+          <div class="post-card__meta">
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              Nov 16, 2026
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              2 min read
+            </span>
+          </div>
+        </div>
+
+        <a class="post-card__link" href="/blog/medipro/">
+          <h2>MediPro: Offline Medicine Lookup and Tesseract OCR Prescription Scanning</h2>
+          <p>Building an offline desktop lookup tool with SQLite indexed by active ingredient, cross-platform Tesseract discovery, and OpenCV preprocessing.</p>
+          
+          <ul class="post-tags post-tags--compact" aria-label="Tags">
+            <li>Python</li><li>SQLite</li><li>Tesseract OCR</li><li>Tkinter</li>
+          </ul>
+          
+          <div class="post-card__foot">
+            <span class="post-card__cta">
+              Read post
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </span>
+            <span class="post-card__author">Soham Vyas · IIT Jodhpur</span>
+          </div>
+        </a>
+      </article>
+      
+      <article class="glass-card post-card" data-blog-card data-category="projects">
+        <div class="post-card__top">
+          <div class="post-card__badges">
+            <span class="post-card__cat">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>
+              
+              <span>Projects</span>
+            </span>
+            
+            
+          </div>
+          <div class="post-card__meta">
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              Nov 15, 2026
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              2 min read
+            </span>
+          </div>
+        </div>
+
+        <a class="post-card__link" href="/blog/neural-tts/">
+          <h2>Neural TTS: Splitting Speech Synthesis into Phonemes, Acoustics, and Vocoding</h2>
+          <p>Notes on structuring a Python speech synthesis pipeline into separate phonemizer, acoustic model, and neural vocoder stages.</p>
+          
+          <ul class="post-tags post-tags--compact" aria-label="Tags">
+            <li>Python</li><li>PyTorch</li><li>Audio ML</li><li>DSP</li>
+          </ul>
+          
+          <div class="post-card__foot">
+            <span class="post-card__cta">
+              Read post
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </span>
+            <span class="post-card__author">Soham Vyas · IIT Jodhpur</span>
+          </div>
+        </a>
+      </article>
+      
+      <article class="glass-card post-card" data-blog-card data-category="projects">
+        <div class="post-card__top">
+          <div class="post-card__badges">
+            <span class="post-card__cat">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+              
+              <span>Projects</span>
+            </span>
+            
+            
+          </div>
+          <div class="post-card__meta">
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              Nov 14, 2026
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              2 min read
+            </span>
+          </div>
+        </div>
+
+        <a class="post-card__link" href="/blog/schemaguard/">
+          <h2>SchemaGuard: Multi-Format Schema and Drift Validation in Python</h2>
+          <p>How SchemaGuard normalizes CSV, Excel, JSON, and PDF inputs into one schema model for type, regex, missing-value, and drift checks.</p>
+          
+          <ul class="post-tags post-tags--compact" aria-label="Tags">
+            <li>Python</li><li>Pandas</li><li>Data Quality</li><li>pytest</li>
+          </ul>
+          
+          <div class="post-card__foot">
+            <span class="post-card__cta">
+              Read post
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </span>
+            <span class="post-card__author">Soham Vyas · IIT Jodhpur</span>
+          </div>
+        </a>
+      </article>
+      
+      <article class="glass-card post-card" data-blog-card data-category="projects">
+        <div class="post-card__top">
+          <div class="post-card__badges">
+            <span class="post-card__cat">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>
+              
+              <span>Projects</span>
+            </span>
+            
+            
+            <span class="post-card__interactive">Interactive</span>
+            
+          </div>
+          <div class="post-card__meta">
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              Nov 13, 2026
             </span>
             <span>
               <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
@@ -290,9 +1318,14 @@
         <a class="post-card__link" href="/blog/redis-lua-rate-limiter/">
           <h2>High-Throughput Distributed Rate Limiting with Atomic Redis Lua Scripts</h2>
           <p>Why multi-step Redis rate limits fail under concurrent load, and how I built an atomic sliding-window script that runs in under a millisecond.</p>
+          
+          <ul class="post-tags post-tags--compact" aria-label="Tags">
+            <li>Redis</li><li>Lua</li><li>FastAPI</li><li>Rate Limiting</li>
+          </ul>
+          
           <div class="post-card__foot">
             <span class="post-card__cta">
-              Read the post
+              Read post
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
             </span>
             <span class="post-card__author">Soham Vyas · IIT Jodhpur</span>
@@ -300,22 +1333,23 @@
         </a>
       </article>
       
-      <article class="glass-card post-card">
+      <article class="glass-card post-card" data-blog-card data-category="projects">
         <div class="post-card__top">
           <div class="post-card__badges">
             <span class="post-card__cat">
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
               
-              <span>Cybersecurity & Cryptography</span>
+              <span>Projects</span>
             </span>
             
-            <span class="post-card__interactive">Includes interactive simulator</span>
+            
+            <span class="post-card__interactive">Interactive</span>
             
           </div>
           <div class="post-card__meta">
             <span>
               <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-              Nov 2026
+              Nov 13, 2026
             </span>
             <span>
               <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
@@ -327,9 +1361,100 @@
         <a class="post-card__link" href="/blog/shannon-entropy-cybersecurity/">
           <h2>Quantifying Cryptographic Strength: Shannon Entropy & NIST 800-63B Defense</h2>
           <p>How I used Claude Shannon's information theory and NIST password guidelines to estimate brute-force resistance against 100 GH/s GPU clusters.</p>
+          
+          <ul class="post-tags post-tags--compact" aria-label="Tags">
+            <li>Security</li><li>Shannon Entropy</li><li>NIST 800-63B</li><li>Streamlit</li>
+          </ul>
+          
           <div class="post-card__foot">
             <span class="post-card__cta">
-              Read the post
+              Read post
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </span>
+            <span class="post-card__author">Soham Vyas · IIT Jodhpur</span>
+          </div>
+        </a>
+      </article>
+      
+      <article class="glass-card post-card" data-blog-card data-category="sympy">
+        <div class="post-card__top">
+          <div class="post-card__badges">
+            <span class="post-card__cat">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v4a3 3 0 0 0 3 3h6M18 15v-4a3 3 0 0 0-3-3H9"/></svg>
+              
+              <span>SymPy</span>
+            </span>
+            <span class="status-badge status-badge--merged">Merged</span>
+            
+            
+            <span class="post-card__interactive">Interactive</span>
+            
+          </div>
+          <div class="post-card__meta">
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              Nov 13, 2026
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              7 min read
+            </span>
+          </div>
+        </div>
+
+        <a class="post-card__link" href="/blog/sympy-kronecker-trace/">
+          <h2>How I Eliminated O(n³) Matrix Expansion in SymPy Kronecker Traces</h2>
+          <p>How a scalar trace identity in SymPy avoids building the full Kronecker tensor matrix, with the math and the implementation.</p>
+          
+          <ul class="post-tags post-tags--compact" aria-label="Tags">
+            <li>SymPy</li><li>KroneckerProduct</li><li>Matrices</li><li>Trace</li>
+          </ul>
+          
+          <div class="post-card__foot">
+            <span class="post-card__cta">
+              Read post
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </span>
+            <span class="post-card__author">Soham Vyas · IIT Jodhpur</span>
+          </div>
+        </a>
+      </article>
+      
+      <article class="glass-card post-card" data-blog-card data-category="sympy">
+        <div class="post-card__top">
+          <div class="post-card__badges">
+            <span class="post-card__cat">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v4a3 3 0 0 0 3 3h6M18 15v-4a3 3 0 0 0-3-3H9"/></svg>
+              
+              <span>SymPy</span>
+            </span>
+            <span class="status-badge status-badge--merged">Merged</span>
+            
+            
+          </div>
+          <div class="post-card__meta">
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              Nov 12, 2026
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              2 min read
+            </span>
+          </div>
+        </div>
+
+        <a class="post-card__link" href="/blog/sympy-matrixunit-trace/">
+          <h2>Fixing MatrixUnit._eval_trace and is_square in SymPy (#31010)</h2>
+          <p>Why MatrixUnit.trace() returned 0 for diagonal units larger than 1×1 and why its custom is_square property broke MatrixExpr's contract.</p>
+          
+          <ul class="post-tags post-tags--compact" aria-label="Tags">
+            <li>SymPy</li><li>MatrixUnit</li><li>Trace</li><li>Matrices</li>
+          </ul>
+          
+          <div class="post-card__foot">
+            <span class="post-card__cta">
+              Read post
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
             </span>
             <span class="post-card__author">Soham Vyas · IIT Jodhpur</span>

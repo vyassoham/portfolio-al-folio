@@ -431,6 +431,13 @@ pre {
   cursor: auto;
 }
 
+mark,
+.mark {
+  background-color: #ffffff;
+  color: #353535;
+  padding: 0.15em;
+}
+
 audio {
   display: inline;
   vertical-align: middle;
