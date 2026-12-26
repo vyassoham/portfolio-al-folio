@@ -4,8 +4,12 @@ title: "High-Throughput Distributed Rate Limiting with Atomic Redis Lua Scripts"
 short_title: "Atomic Redis Rate Limiter"
 seo_title: "High-Throughput Distributed Rate Limiting with Atomic Redis Lua Scripts | Soham Vyas"
 description: "Why multi-step Redis rate limits fail under concurrent load, and how I built an atomic sliding-window script that runs in under a millisecond."
-category: "Distributed Systems"
+category: "Projects"
 track: "Redis & Atomic Lua"
+filter_cat: "projects"
+source_url: "https://github.com/vyassoham/ai-rate-limiter-shield"
+source_label: "vyassoham/ai-rate-limiter-shield on GitHub"
+tags: [Redis, Lua, FastAPI, Rate Limiting]
 date: 2026-11-13
 read_time: "6 min read"
 order: 2

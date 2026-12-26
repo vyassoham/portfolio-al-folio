@@ -82,7 +82,7 @@
     - Command-line tool and Python API
   detail_url:
   lab_url:
-  blog_url:
+  blog_url: /blog/schemaguard/
 - id: neural-tts
   slug: neural-tts
   title: Neural TTS
@@ -110,7 +110,7 @@
     - Multi-speaker voice synthesis capability
   detail_url:
   lab_url: /labs/#tts
-  blog_url:
+  blog_url: /blog/neural-tts/
 - id: medipro
   slug: medipro
   title: MediPro
@@ -138,7 +138,7 @@
     - 20/20 test suite verifying OCR, scheduling, and database integrity
   detail_url:
   lab_url:
-  blog_url:
+  blog_url: /blog/medipro/
 - id: soham-crypto-tracker
   slug: soham-crypto-tracker
   title: Soham Crypto Tracker
@@ -166,7 +166,7 @@
     - Verified with automated Streamlit AppTest framework
   detail_url: /projects/soham-crypto-tracker/
   lab_url:
-  blog_url:
+  blog_url: /blog/soham-crypto-tracker/
 - id: sociallogger
   slug: sociallogger
   title: SocialLogger
@@ -194,4 +194,4 @@
     - Analytics dashboard with engagement metrics
   detail_url: /projects/sociallogger/
   lab_url:
-  blog_url:
+  blog_url: /blog/sociallogger/

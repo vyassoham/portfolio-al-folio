@@ -4,8 +4,13 @@ title: "How I Eliminated O(n³) Matrix Expansion in SymPy Kronecker Traces"
 short_title: "SymPy Kronecker Trace"
 seo_title: "How I Eliminated O(n³) Matrix Expansion in SymPy Kronecker Traces | Soham Vyas"
 description: "How a scalar trace identity in SymPy avoids building the full Kronecker tensor matrix, with the math and the implementation."
-category: "Computer Algebra & Tensor Math"
-track: "GSoC 2027 Preparation"
+category: "SymPy"
+track: "sympy.matrices.expressions"
+filter_cat: "sympy"
+pr_status: "Merged"
+source_url: "https://github.com/sympy/sympy/pull/31011"
+source_label: "sympy/sympy#31011 on GitHub"
+tags: [SymPy, KroneckerProduct, Matrices, Trace]
 date: 2026-11-13
 read_time: "7 min read"
 order: 1

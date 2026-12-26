@@ -4,8 +4,12 @@ title: "Quantifying Cryptographic Strength: Shannon Entropy & NIST 800-63B Defen
 short_title: "Shannon Entropy & NIST Defense"
 seo_title: "Quantifying Cryptographic Strength: Shannon Entropy & NIST 800-63B Defense | Soham Vyas"
 description: "How I used Claude Shannon's information theory and NIST password guidelines to estimate brute-force resistance against 100 GH/s GPU clusters."
-category: "Cybersecurity & Cryptography"
+category: "Projects"
 track: "Information Theory"
+filter_cat: "projects"
+source_url: "https://github.com/vyassoham/Cybersecurity-Risk-Analyzer"
+source_label: "vyassoham/Cybersecurity-Risk-Analyzer on GitHub"
+tags: [Security, Shannon Entropy, NIST 800-63B, Streamlit]
 date: 2026-11-13
 read_time: "5 min read"
 order: 3

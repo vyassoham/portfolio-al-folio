@@ -263,6 +263,34 @@
     renderCounts();
   }
 
+  function initBlogFilters() {
+    var buttons = $$('[data-blog-filter]');
+    var cards = $$('[data-blog-card]');
+    if (!buttons.length || !cards.length) return;
+
+    function renderCounts() {
+      var visible = cards.filter(function (c) { return !c.hidden; }).length;
+      $$('[data-blog-count]').forEach(function (el) {
+        el.textContent = visible + ' / ' + cards.length + ' posts';
+      });
+    }
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var filter = btn.dataset.blogFilter || 'all';
+        buttons.forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', String(on));
+        });
+        cards.forEach(function (c) {
+          c.hidden = !(filter === 'all' || c.dataset.category === filter);
+        });
+        renderCounts();
+      });
+    });
+    renderCounts();
+  }
+
   function initReadouts() {
     $$('[data-readout-toggle]').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -1306,6 +1334,7 @@
     initPalette();
     initStationRail();
     initFilters();
+    initBlogFilters();
     initReadouts();
     initInspector();
     initClipboard();

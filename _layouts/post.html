@@ -15,7 +15,8 @@
   "publisher": { "@id": "https://www.soham.lol/#person" },
   "isPartOf": { "@id": "https://www.soham.lol/#website" },
   "mainEntityOfPage": { "@id": "{{ site.url }}{{ page.url }}#webpage" },
-  "image": "{{ site.url }}{{ page.image | default: '/assets/og-image.png' }}",
+  "image": "{{ site.url }}{{ page.image | default: '/assets/og-image.png' }}",{% if page.tags and page.tags.size > 0 %}
+  "keywords": {{ page.tags | join: ", " | jsonify }},{% endif %}
   "inLanguage": "en-US"
 }
 </script>
@@ -44,19 +45,52 @@
         <div class="badge-row">
           <span class="pill">{{ page.category }}</span>
           {% if page.track %}<span class="pill">{{ page.track }}</span>{% endif %}
+          {% if page.pr_status == "Merged" %}<span class="status-badge status-badge--merged">Merged</span>
+          {% elsif page.pr_status == "Open" %}<span class="status-badge status-badge--open">Open · Under review</span>
+          {% elsif page.pr_status == "Closed" %}<span class="status-badge">Closed · Unmerged</span>{% endif %}
         </div>
         <h1>{{ page.title }}</h1>
         <p class="article-hero__lede">{{ page.description }}</p>
         <div class="article-meta">
           <span class="author-chip"><span class="author-chip__avatar" aria-hidden="true">SV</span><span><strong>Soham Vyas</strong><small>IIT Jodhpur</small></span></span>
-          <span>{{ page.date | date: "%B %Y" }}</span>
+          <span>{{ page.date | date: "%B %d, %Y" }}</span>
           <span>{{ page.read_time }}</span>
         </div>
+        {% if page.source_url %}
+        <div class="article-source">
+          <a class="os-verify" href="{{ page.source_url }}" target="_blank" rel="noopener noreferrer">
+            <span>{{ page.source_label | default: "View source on GitHub" }}</span>
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
+        {% endif %}
+        {% if page.tags and page.tags.size > 0 %}
+        <ul class="post-tags" aria-label="Tags">
+          {% for tag in page.tags %}<li>{{ tag }}</li>{% endfor %}
+        </ul>
+        {% endif %}
       </header>
 
       <div class="prose article-content">
         {{ content }}
       </div>
+
+      {% if page.previous.url or page.next.url %}
+      <nav class="post-pager" aria-label="Adjacent posts">
+        {% if page.previous.url %}
+        <a class="post-pager__link post-pager__link--prev" href="{{ page.previous.url }}">
+          <small>← Previous</small>
+          <strong>{{ page.previous.short_title | default: page.previous.title }}</strong>
+        </a>
+        {% endif %}
+        {% if page.next.url %}
+        <a class="post-pager__link post-pager__link--next" href="{{ page.next.url }}">
+          <small>Next →</small>
+          <strong>{{ page.next.short_title | default: page.next.title }}</strong>
+        </a>
+        {% endif %}
+      </nav>
+      {% endif %}
 
       <section class="share-cite" aria-labelledby="share-heading">
         <div class="share-cite__head">

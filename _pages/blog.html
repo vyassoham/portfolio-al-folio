@@ -49,16 +49,37 @@ head_webpage: false
     <header class="blog-header">
       <span class="pill">
         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-        <span>Notes on systems, math, and security</span>
+        <span>Notes on open-source PRs, systems, math, and this site</span>
       </span>
       <h1>Writing</h1>
-      <p>Notes on performance, Redis concurrency, and password entropy, written by <strong>Soham Vyas</strong> (IIT Jodhpur).</p>
+      <p>Short engineering notes on verified pull requests, shipped projects, and how I rebuilt soham.lol — written by <strong>Soham Vyas</strong> (IIT Jodhpur).</p>
+
+      {% assign posts_all = site.posts | sort: "date" | reverse %}
+      {% assign c_sympy = posts_all | where: "filter_cat", "sympy" | size %}
+      {% assign c_eco = posts_all | where: "filter_cat", "ecosystem" | size %}
+      {% assign c_proj = posts_all | where: "filter_cat", "projects" | size %}
+      <div class="projects-toolbar" data-filter-scope>
+        <div class="project-filter" role="group" aria-label="Filter posts by topic">
+          <button type="button" class="project-filter__btn is-active" data-blog-filter="all" aria-pressed="true">
+            <span>All</span><span class="project-filter__count">{{ posts_all.size }}</span>
+          </button>
+          <button type="button" class="project-filter__btn" data-blog-filter="sympy" aria-pressed="false">
+            <span>SymPy</span><span class="project-filter__count">{{ c_sympy }}</span>
+          </button>
+          <button type="button" class="project-filter__btn" data-blog-filter="ecosystem" aria-pressed="false">
+            <span>Scientific Python</span><span class="project-filter__count">{{ c_eco }}</span>
+          </button>
+          <button type="button" class="project-filter__btn" data-blog-filter="projects" aria-pressed="false">
+            <span>Projects &amp; Site</span><span class="project-filter__count">{{ c_proj }}</span>
+          </button>
+        </div>
+        <span class="projects-toolbar__count" data-blog-count aria-live="polite">{{ posts_all.size }} / {{ posts_all.size }} posts</span>
+      </div>
     </header>
 
     <div class="post-list">
-      {% assign posts = site.posts | sort: "order" %}
-      {% for post in posts %}
-      <article class="glass-card post-card">
+      {% for post in posts_all %}
+      <article class="glass-card post-card" data-blog-card data-category="{{ post.filter_cat | default: 'projects' }}">
         <div class="post-card__top">
           <div class="post-card__badges">
             <span class="post-card__cat">
@@ -69,14 +90,17 @@ head_webpage: false
               {% endcase %}
               <span>{{ post.category }}</span>
             </span>
+            {% if post.pr_status == "Merged" %}<span class="status-badge status-badge--merged">Merged</span>
+            {% elsif post.pr_status == "Open" %}<span class="status-badge status-badge--open">Open</span>
+            {% elsif post.pr_status == "Closed" %}<span class="status-badge">Closed</span>{% endif %}
             {% if post.interactive %}
-            <span class="post-card__interactive">Includes interactive simulator</span>
+            <span class="post-card__interactive">Interactive</span>
             {% endif %}
           </div>
           <div class="post-card__meta">
             <span>
               <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-              {{ post.date | date: "%b %Y" }}
+              {{ post.date | date: "%b %d, %Y" }}
             </span>
             <span>
               <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
@@ -88,9 +112,14 @@ head_webpage: false
         <a class="post-card__link" href="{{ post.url }}">
           <h2>{{ post.title }}</h2>
           <p>{{ post.description }}</p>
+          {% if post.tags and post.tags.size > 0 %}
+          <ul class="post-tags post-tags--compact" aria-label="Tags">
+            {% for tag in post.tags limit: 4 %}<li>{{ tag }}</li>{% endfor %}
+          </ul>
+          {% endif %}
           <div class="post-card__foot">
             <span class="post-card__cta">
-              Read the post
+              Read post
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
             </span>
             <span class="post-card__author">Soham Vyas · IIT Jodhpur</span>

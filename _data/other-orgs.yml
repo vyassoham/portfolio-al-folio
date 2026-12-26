@@ -50,3 +50,23 @@
       url: https://github.com/cvxpy/cvxpy/pull/3804
       title: Re-enable TestQuantumRelEntr.test_1 on Windows
       status: Open
+- org: ArviZ Plots
+  repo: arviz-devs/arviz-plots
+  repo_url: https://github.com/arviz-devs/arviz-plots
+  merged: 0
+  open: 1
+  prs:
+    - number: 619
+      url: https://github.com/arviz-devs/arviz-plots/pull/619
+      title: Scale default figsize automatically in init_plotting_grid
+      status: Open
+- org: CPython
+  repo: python/cpython
+  repo_url: https://github.com/python/cpython
+  merged: 0
+  open: 1
+  prs:
+    - number: 162261
+      url: https://github.com/python/cpython/pull/162261
+      title: "gh-160358: Validate year and day boundaries when unpickling date/datetime"
+      status: Open
