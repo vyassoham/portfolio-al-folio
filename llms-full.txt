@@ -8,6 +8,7 @@
 - **Department**: School of Artificial Intelligence & Data Science
 - **Program**: Bachelor of Science (Hons) in Data Science and Artificial Intelligence
 - **Status**: Current Undergraduate Student
+- **Location**: Jodhpur, Rajasthan, India
 - **Primary Website**: https://www.soham.lol
 - **GitHub**: https://github.com/vyassoham
 - **LinkedIn**: https://www.linkedin.com/in/vyassoham
