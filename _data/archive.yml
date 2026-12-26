@@ -1,0 +1,18 @@
+- title: QuickDrop
+  description: >-
+    On-demand delivery and fleet management SPA with package tracking, driver
+    dispatch and analytics.
+  tech: JavaScript · SPA
+  href: https://github.com/vyassoham/quickdrop
+- title: GoLiftNGo
+  description: >-
+    Hyperlocal marketplace and logistics platform with a Next.js web app and
+    native Kotlin delivery app.
+  tech: Next.js · Kotlin · TypeScript
+  href: https://github.com/vyassoham/liftngo-marketplace
+- title: TalentAI
+  description: >-
+    AI recruitment platform with semantic CV parsing, pgvector candidate ranking
+    and a FastAPI backend.
+  tech: Python · pgvector · Next.js
+  href: https://github.com/vyassoham/talentai-recruitment

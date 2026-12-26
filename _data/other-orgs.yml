@@ -1,0 +1,52 @@
+- org: ArviZ
+  repo: arviz-devs/arviz-stats
+  repo_url: https://github.com/arviz-devs/arviz-stats
+  merged: 3
+  open: 0
+  prs:
+    - number: 616
+      url: https://github.com/arviz-devs/arviz-stats/pull/616
+      title: Use raw log_likelihood ratios for loo_expectations k-hat
+      status: Merged
+    - number: 622
+      url: https://github.com/arviz-devs/arviz-stats/pull/622
+      title: Allow log_lik_fun in SamplingWrapper.check_implemented_methods
+      status: Merged
+    - number: 624
+      url: https://github.com/arviz-devs/arviz-stats/pull/624
+      title: Handle scalar probs in loo_influence
+      status: Merged
+- org: xarray
+  repo: pydata/xarray
+  repo_url: https://github.com/pydata/xarray
+  merged: 1
+  open: 0
+  prs:
+    - number: 12001
+      url: https://github.com/pydata/xarray/pull/12001
+      title: Use PEP 695 type parameters in backends, rolling, and missing
+      status: Merged
+- org: sktime
+  repo: sktime/sktime
+  repo_url: https://github.com/sktime/sktime
+  merged: 0
+  open: 2
+  prs:
+    - number: 12431
+      url: https://github.com/sktime/sktime/pull/12431
+      title: "[BUG] Skip test_conditional_deseasonalization when statsmodels is not installed"
+      status: Open
+    - number: 12439
+      url: https://github.com/sktime/sktime/pull/12439
+      title: "[BUG] Fix integer fh TypeError in test_arar.py"
+      status: Open
+- org: CVXPY
+  repo: cvxpy/cvxpy
+  repo_url: https://github.com/cvxpy/cvxpy
+  merged: 0
+  open: 1
+  prs:
+    - number: 3804
+      url: https://github.com/cvxpy/cvxpy/pull/3804
+      title: Re-enable TestQuantumRelEntr.test_1 on Windows
+      status: Open

@@ -1,0 +1,115 @@
+- id: diagonal-calculus
+  number: 31317
+  title: Diagonal Matrix Algebraic Calculus
+  module: sympy.matrices.expressions.diagonal
+  url: https://github.com/sympy/sympy/pull/31317
+  math: "DiagMatrix(v)^{-1} = DiagMatrix(v^{-1})"
+  description: >-
+    Added closed-form trace, determinant, power, inverse, conjugate, and adjoint
+    evaluation for DiagMatrix and DiagonalMatrix.
+  before: >-
+    Diagonal matrix expressions left trace, determinant, powers, inverse,
+    conjugate, and adjoint as generic unevaluated expression nodes.
+  after: >-
+    Implemented closed-form _eval_trace, _eval_determinant, _eval_power,
+    _eval_inverse, _eval_conjugate, and _eval_adjoint hooks for DiagMatrix and
+    DiagonalMatrix.
+  verification: "PR #31317 · Merged into sympy:master"
+- id: permutation-power
+  number: 31311
+  title: PermutationMatrix Power Guard
+  module: sympy.matrices.expressions.permutation
+  url: https://github.com/sympy/sympy/pull/31311
+  math: "P^k valid for k ∈ ℤ"
+  description: >-
+    Fixed PermutationMatrix._eval_power for non-integer and symbolic exponents by
+    guarding the integer-only permutation power path.
+  before: >-
+    PermutationMatrix._eval_power passed non-integer and symbolic exponents
+    directly to Permutation.__pow__, which only handles integer powers.
+  after: >-
+    Checks that the exponent is an integer before delegating; non-integer and
+    symbolic powers remain unevaluated instead of producing invalid permutation
+    powers.
+  verification: "PR #31311 · Merged into sympy:master"
+- id: hermitian-squareness
+  number: 31303
+  title: Hermitian / Antihermitian Squareness Guards
+  module: sympy.assumptions.handlers.sets
+  url: https://github.com/sympy/sympy/pull/31303
+  math: "M non-square ⇒ Q.hermitian(M) = False"
+  description: >-
+    Checks squareness before elementwise comparison in Hermitian and
+    antihermitian assumption handlers.
+  before: >-
+    HermitianPredicate and AntihermitianPredicate compared elements before
+    checking shape, so tall matrices could return True and wide matrices raised
+    IndexError.
+  after: >-
+    Added explicit `if not mat.is_square: return False` guards to both
+    MatrixBase predicate handlers.
+  verification: "PR #31303 · Merged into sympy:master"
+- id: kronecker-power
+  number: 31284
+  title: KroneckerProduct Exponentiation & Powers
+  module: sympy.matrices.expressions.kronecker
+  url: https://github.com/sympy/sympy/pull/31284
+  math: "(A ⊗ B)^p = A^p ⊗ B^p, p ∈ ℤ"
+  description: >-
+    Implemented mixed-product power distribution for Kronecker products across
+    concrete and symbolic integer exponents.
+  before: >-
+    MatPow(KroneckerProduct(A, B), p) stayed unevaluated even when the exponent
+    was a concrete or symbolic integer.
+  after: >-
+    KroneckerProduct._eval_power(exp) distributes integer powers over square
+    factors and returns Identity for exp = 0.
+  verification: "PR #31284 · Merged into sympy:master"
+- id: zeromatrix
+  number: 31207
+  title: KroneckerProduct ZeroMatrix Canonicalization
+  module: sympy.matrices.expressions.kronecker
+  url: https://github.com/sympy/sympy/pull/31207
+  math: "A ⊗ 0_{m×n} = 0_{(rows·m)×(cols·n)}"
+  description: >-
+    Canonicalized Kronecker products with a ZeroMatrix factor into a single
+    ZeroMatrix and simplified factor extraction.
+  before: >-
+    KroneckerProduct containing a ZeroMatrix factor remained unevaluated after
+    .doit() and failed fuzzy boolean matrix checks.
+  after: >-
+    KroneckerProduct with a ZeroMatrix factor canonicalizes to a single
+    ZeroMatrix with the correct dimensions.
+  verification: "PR #31207 · Merged into sympy:master"
+- id: kronecker-trace
+  number: 31011
+  title: KroneckerProduct.trace() Evaluation
+  module: sympy.matrices.expressions.kronecker
+  url: https://github.com/sympy/sympy/pull/31011
+  math: "tr(A ⊗ B) = tr(A) · tr(B)"
+  description: >-
+    Evaluates KroneckerProduct traces as a product of factor traces and handles
+    rectangular factors without NonSquareMatrixError.
+  before: >-
+    Trace(KroneckerProduct(A, B)) expanded dense blocks and raised
+    NonSquareMatrixError on rectangular factors whose full product is square.
+  after: >-
+    KroneckerProduct._eval_trace returns Mul(Trace(factor), ...) guarded by
+    overall squareness checks, avoiding dense expansion.
+  verification: "PR #31011 · Merged into sympy:master"
+- id: matrixunit
+  number: 31010
+  title: MatrixUnit.trace() Canonical Evaluation
+  module: sympy.matrices.expressions.special
+  url: https://github.com/sympy/sympy/pull/31010
+  math: "tr(E_{i,j}) = δ_{i,j}"
+  description: >-
+    Fixed MatrixUnit trace evaluation to KroneckerDelta(i, j) and corrected
+    is_square for square matrix units.
+  before: >-
+    Trace(MatrixUnit(n, n, i, j)) returned incorrect results for diagonal matrix
+    units, and is_square needed a valid boolean contract.
+  after: >-
+    MatrixUnit.trace() evaluates to KroneckerDelta(i, j) with bounded indices,
+    and is_square returns a fuzzy-safe boolean.
+  verification: "PR #31010 · Merged into sympy:master"

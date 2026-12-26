@@ -1,0 +1,119 @@
+{% if page.canonical %}{% assign canonical_url = page.canonical %}{% else %}{% assign canonical_url = site.url | append: page.url %}{% endif %}
+{% if page.seo_title %}{% assign full_title = page.seo_title %}{% elsif page.title %}{% assign full_title = page.title | append: " | Soham Vyas" %}{% else %}{% assign full_title = "Soham Vyas - Data Science & Applied AI | IIT Jodhpur" %}{% endif %}
+{% assign meta_description = page.description | default: site.description %}
+{% assign og_image_path = page.image | default: "/assets/og-image.png" %}
+{% if og_image_path contains "http" %}{% assign og_image = og_image_path %}{% else %}{% assign og_image = site.url | append: og_image_path %}{% endif %}
+{% assign og_type = page.og_type | default: "website" %}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ full_title }}</title>
+<meta name="description" content="{{ meta_description | escape }}">
+<meta name="author" content="Soham Vyas">
+<meta name="theme-color" content="#04050a">
+<meta name="color-scheme" content="dark">
+{% unless page.noindex %}
+<link rel="canonical" href="{{ canonical_url }}">
+<meta property="og:type" content="{{ og_type }}">
+<meta property="og:site_name" content="Soham Vyas">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="{{ page.og_title | default: full_title | escape }}">
+<meta property="og:description" content="{{ page.og_description | default: meta_description | escape }}">
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:image" content="{{ og_image }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ page.og_image_alt | default: 'Soham Vyas - Data Science & Applied AI at IIT Jodhpur' | escape }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@vyasoham">
+<meta name="twitter:title" content="{{ page.twitter_title | default: page.og_title | default: full_title | escape }}">
+<meta name="twitter:description" content="{{ page.twitter_description | default: meta_description | escape }}">
+<meta name="twitter:image" content="{{ og_image }}">
+{% else %}
+<meta name="robots" content="noindex, nofollow">
+{% endunless %}
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/soham.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.soham.lol/#website",
+      "url": "https://www.soham.lol/",
+      "name": "Soham Vyas - Official Portfolio",
+      "alternateName": ["soham.lol", "Soham Vyas Portfolio"],
+      "description": "Official portfolio of Soham Vyas, a Data Science & Applied AI undergraduate at the Indian Institute of Technology Jodhpur, open-source contributor, and systems builder.",
+      "publisher": { "@id": "https://www.soham.lol/#person" },
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.soham.lol/#person",
+      "name": "Soham Vyas",
+      "givenName": "Soham",
+      "familyName": "Vyas",
+      "alternateName": ["vyassoham", "Soham Vyas IIT Jodhpur"],
+      "url": "https://www.soham.lol/",
+      "image": "https://www.soham.lol/assets/soham-vyas.webp",
+      "email": "mailto:hello@soham.lol",
+      "jobTitle": "Data Science & Applied AI Undergraduate, Software Developer & Open-Source Contributor",
+      "description": "Bachelor of Science (Hons) in Data Science & Artificial Intelligence student at IIT Jodhpur based in Rajasthan, India. Open-source contributor to SymPy, ArviZ, and xarray building production AI, data, and systems software.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Jodhpur",
+        "addressRegion": "Rajasthan",
+        "addressCountry": "IN"
+      },
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "Indian Institute of Technology Jodhpur",
+        "alternateName": "IIT Jodhpur",
+        "sameAs": "https://www.iitj.ac.in/",
+        "url": "https://www.iitj.ac.in/"
+      },
+      "knowsAbout": [
+        "Symbolic Computation",
+        "Computer Algebra",
+        "SymPy",
+        "Open-Source AI/ML",
+        "Applied Machine Learning",
+        "Systems Engineering",
+        "Distributed Systems",
+        "Rate Limiting",
+        "Cybersecurity",
+        "Information Theory",
+        "Python",
+        "FastAPI",
+        "Redis",
+        "Data Science",
+        "Artificial Intelligence"
+      ],
+      "sameAs": [
+        "https://github.com/vyassoham",
+        "https://www.linkedin.com/in/cybersoham",
+        "https://x.com/vyasoham",
+        "https://orcid.org/0009-0007-4450-4226",
+        "https://linktr.ee/vyassoham"
+      ]
+    }
+    {% unless page.head_webpage == false %},
+    {
+      "@type": "WebPage",
+      "@id": "{{ canonical_url }}#webpage",
+      "url": "{{ canonical_url }}",
+      "name": {{ full_title | jsonify }},
+      "description": {{ meta_description | jsonify }},
+      "isPartOf": { "@id": "https://www.soham.lol/#website" },
+      "about": { "@id": "https://www.soham.lol/#person" },
+      "inLanguage": "en-US"
+    }
+    {% endunless %}
+  ]
+}
+</script>

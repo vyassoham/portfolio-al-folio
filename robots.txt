@@ -1,7 +1,35 @@
----
-permalink: /robots.txt
----
+# Canonical host — redirects apex soham.lol to www.soham.lol
 User-agent: *
-Disallow:
+Allow: /
+Host: https://www.soham.lol
 
-Sitemap: {{ site.baseurl | prepend: site.url }}/sitemap.xml
+# Search Engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# AI Search & Citation Crawlers
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://www.soham.lol/sitemap.xml

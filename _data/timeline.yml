@@ -1,0 +1,47 @@
+- period: ONGOING
+  title: BSc (Hons) Data Science & Artificial Intelligence
+  org: Indian Institute of Technology Jodhpur
+  status: ongoing
+  status_label: IN PROGRESS
+  description: >-
+    Coursework across programming, statistics, machine learning, databases and
+    computer networks. My focus is the overlap between mathematical foundations,
+    applied AI and systems engineering.
+  tags: [Data Science, AI, Machine Learning, Networks]
+  href: https://www.iitj.ac.in/
+  href_label: IIT Jodhpur
+- period: 2026 - PRESENT
+  title: Open Source Contributor
+  org: SymPy
+  status: active
+  status_label: ACTIVE
+  description: >-
+    Seven merged pull requests across matrix algebra and assumptions: diagonal
+    matrix calculus, Kronecker product powers and traces, MatrixUnit evaluation,
+    and predicate handlers. Reviewed by SymPy maintainers.
+  tags: [Python, SymPy, Computer Algebra, Open Source]
+  href: https://github.com/sympy/sympy/pulls?q=is%3Apr+author%3Avyassoham+is%3Amerged
+  href_label: Merged PRs
+- period: 2025 - PRESENT
+  title: Independent Developer
+  org: Building in public
+  status: active
+  status_label: ACTIVE
+  description: >-
+    Designing and shipping open-source systems across AI security, data
+    validation, speech synthesis, desktop tooling and full-stack products.
+    25 public repositories on GitHub.
+  tags: [Python, FastAPI, Redis, Next.js, SQL]
+  href: https://github.com/vyassoham?tab=repositories
+  href_label: Repositories
+- period: NEXT // 2027
+  title: GSoC Preparation
+  org: SymPy track
+  status: next
+  status_label: NEXT / 2027
+  description: >-
+    Preparing a Google Summer of Code proposal around matrix algebra and symbolic
+    computation. Open to mentorship, research conversations and AI systems roles.
+  tags: [GSoC, SymPy, Research]
+  href: mailto:hello@soham.lol?subject=GSoC%202027%20%2F%20SymPy
+  href_label: Start a conversation

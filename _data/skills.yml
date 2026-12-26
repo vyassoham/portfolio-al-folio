@@ -1,0 +1,104 @@
+- id: programming
+  title: Programming
+  icon: code
+  description: Languages I reach for across systems work, data pipelines and interfaces.
+  skills:
+    - name: Python
+      tier: core
+    - name: C
+      tier: working
+    - name: C++
+      tier: working
+    - name: JavaScript / TypeScript
+      tier: working
+    - name: SQL
+      tier: working
+    - name: R
+      tier: working
+    - name: Bash / Shell
+      tier: working
+- id: data-science
+  title: Data Science
+  icon: database
+  description: Turning messy data into validated, testable and presentable systems.
+  skills:
+    - name: Pandas
+      tier: core
+    - name: NumPy
+      tier: core
+    - name: Statistical analysis
+      tier: working
+    - name: Data validation
+      tier: core
+    - name: Plotly
+      tier: working
+    - name: Streamlit
+      tier: working
+- id: machine-learning
+  title: Machine Learning
+  icon: brain
+  description: Applied modelling, anomaly detection and audio/signal experiments.
+  skills:
+    - name: scikit-learn
+      tier: core
+    - name: Isolation Forest
+      tier: working
+    - name: PyTorch
+      tier: working
+    - name: NLP
+      tier: working
+    - name: Anomaly detection
+      tier: working
+    - name: Audio DSP
+      tier: working
+- id: ai
+  title: Artificial Intelligence
+  icon: sparkles
+  description: Applied AI systems, LLM integrations and symbolic computation.
+  skills:
+    - name: Applied ML systems
+      tier: core
+    - name: LLM integration
+      tier: working
+    - name: Gemini API
+      tier: working
+    - name: Neural speech synthesis
+      tier: working
+    - name: Symbolic computation
+      tier: working
+    - name: SymPy internals
+      tier: working
+- id: databases
+  title: Databases
+  icon: server
+  description: Persistence choices from embedded stores to cache and vector search.
+  skills:
+    - name: SQLite
+      tier: core
+    - name: Redis
+      tier: core
+    - name: MySQL
+      tier: working
+    - name: PostgreSQL / pgvector
+      tier: working
+- id: infrastructure
+  title: Tools & Infrastructure
+  icon: wrench
+  description: The engineering surface around the code - testing, shipping and the web.
+  skills:
+    - name: Git
+      tier: core
+    - name: pytest
+      tier: core
+    - name: FastAPI
+      tier: core
+    - name: Linux
+      tier: working
+    - name: Docker
+      tier: working
+    - name: GitHub Actions
+      tier: working
+    - name: Next.js / React
+      tier: working
+    - name: Tailwind CSS
+      tier: working

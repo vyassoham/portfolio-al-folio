@@ -1,0 +1,31 @@
+<div class="palette" id="command-palette" hidden>
+  <div class="palette__backdrop" data-close-palette></div>
+  <div class="palette__dialog" role="dialog" aria-modal="true" aria-label="Quick search">
+    <div class="palette__search">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="palette-input" placeholder="Search pages, projects, labs, writing..." autocomplete="off" aria-label="Search portfolio">
+      <kbd>ESC</kbd>
+    </div>
+    <div class="palette__results" id="palette-results">
+      <p class="palette__group">Navigate</p>
+      <a href="/" data-search="home origin soham vyas portfolio iit jodhpur">Home <span>Origin / overview</span></a>
+      <a href="/about/" data-search="about profile academic iit jodhpur curriculum skills">About Soham Vyas <span>Profile &amp; skills</span></a>
+      <a href="/projects/" data-search="projects systems security ai data engineering">Projects Directory <span>7 featured builds</span></a>
+      <a href="/labs/" data-search="labs simulators sympy kronecker entropy lua rate limiter neural tts">Interactive Labs <span>4 live simulators</span></a>
+      <a href="/opensource/" data-search="open source sympy arviz xarray sktime cvxpy gsoc prs">Open Source <span>Verified PR index</span></a>
+      <a href="/blog/" data-search="blog engineering publications articles sympy redis shannon">Blog <span>Technical deep-dives</span></a>
+      <a href="/contact/" data-search="contact email hello@soham.lol github linkedin">Contact <span>Open a channel</span></a>
+      <p class="palette__group">Projects &amp; Writing</p>
+      <a href="/projects/cybersecurity-risk-analyzer/" data-search="cybersecurity risk analyzer shannon entropy nist python streamlit">Cybersecurity Risk Analyzer <span>Project deep dive</span></a>
+      <a href="/projects/ai-rate-limiter-shield/" data-search="ai rate limiter shield redis lua fastapi isolation forest">AI Rate Limiter Shield <span>Project deep dive</span></a>
+      <a href="/projects/sociallogger/" data-search="sociallogger gemini fastapi saas">SocialLogger <span>Project deep dive</span></a>
+      <a href="/projects/soham-crypto-tracker/" data-search="crypto tracker streamlit plotly coingecko 429">Soham Crypto Tracker <span>Project deep dive</span></a>
+      <a href="/blog/sympy-kronecker-trace/" data-search="sympy kronecker trace pr 31011 matrix complexity">SymPy Kronecker Trace <span>Blog publication</span></a>
+      <a href="/blog/redis-lua-rate-limiter/" data-search="redis lua rate limiter atomic sliding window">Atomic Redis Lua Rate Limiting <span>Blog publication</span></a>
+      <a href="/blog/shannon-entropy-cybersecurity/" data-search="shannon entropy nist 800-63b cybersecurity gpu">Shannon Entropy &amp; NIST Security <span>Blog publication</span></a>
+      <a href="/resume.pdf" data-search="resume cv pdf">Resume PDF <span>Download CV</span></a>
+      <p class="palette__empty" hidden>No matching destinations. Try “SymPy”, “Lua”, “entropy”, or “contact”.</p>
+    </div>
+    <div class="palette__footer"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+  </div>
+</div>

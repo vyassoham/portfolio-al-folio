@@ -1,0 +1,105 @@
+{% assign prefix = include.prefix | default: "contact" %}
+<section class="contact-section section-anchor" id="contact" aria-labelledby="{{ prefix }}-contact-heading">
+  <div class="container">
+    <div class="section-heading section-heading--center">
+      <span class="eyebrow">Get in Touch</span>
+      <h2 id="{{ prefix }}-contact-heading">Let's Build Something Significant</h2>
+      <p>I am actively exploring GSoC 2027 mentorship, research collaborations in symbolic computing and machine learning, and high-impact engineering roles.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-channels">
+        <div class="channel-grid">
+          <a class="channel-card" href="mailto:hello@soham.lol">
+            <span class="channel-card__kicker">Direct Email</span>
+            <strong>hello@soham.lol</strong>
+            <span class="channel-card__cta">Send Email <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="channel-card" href="https://github.com/vyassoham" target="_blank" rel="noopener noreferrer">
+            <span class="channel-card__kicker">GitHub Profile</span>
+            <strong>@vyassoham</strong>
+            <span class="channel-card__cta">Explore Repositories <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="channel-card" href="https://www.linkedin.com/in/vyassoham/" target="_blank" rel="noopener noreferrer">
+            <span class="channel-card__kicker">LinkedIn Network</span>
+            <strong>/in/vyassoham</strong>
+            <span class="channel-card__cta">Connect on LinkedIn <span aria-hidden="true">↗</span></span>
+          </a>
+          <div class="channel-card channel-card--static">
+            <span class="channel-card__kicker">Campus Location</span>
+            <strong>IIT Jodhpur Campus</strong>
+            <span class="channel-card__detail">NH 62, Nagaur Road, Karwar<br>Jodhpur, Rajasthan, India<br>Timezone: Asia/Kolkata (IST)</span>
+          </div>
+        </div>
+
+        <div class="all-channels">
+          <div class="all-channels__head">
+            <span class="eyebrow">All Channels</span>
+            <button class="btn btn--soft btn--sm js-copy-email" type="button" data-email="hello@soham.lol">
+              <span data-copy-label>Copy Email</span>
+            </button>
+          </div>
+          <div class="social-links">
+            <a href="https://github.com/vyassoham" target="_blank" rel="noopener noreferrer"><strong>GitHub</strong><span>@vyassoham</span></a>
+            <a href="https://www.linkedin.com/in/vyassoham/" target="_blank" rel="noopener noreferrer"><strong>LinkedIn</strong><span>/in/vyassoham</span></a>
+            <a href="https://x.com/vyasoham" target="_blank" rel="noopener noreferrer"><strong>X</strong><span>@vyasoham</span></a>
+            <a href="https://orcid.org/0009-0007-4450-4226" target="_blank" rel="noopener noreferrer"><strong>ORCID</strong><span>0009-0007-4450-4226</span></a>
+            <a href="https://linktr.ee/vyassoham" target="_blank" rel="noopener noreferrer"><strong>Linktree</strong><span>vyassoham</span></a>
+            <a href="/resume.pdf" target="_blank" rel="noopener noreferrer"><strong>Résumé</strong><span>PDF dossier ↗</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="composer-card">
+        <div class="composer-card__head">
+          <span class="eyebrow">In-Browser Dispatch Console</span>
+          <h3>Send a Direct Quick Note</h3>
+          <p>Fill this in and it opens a pre-written email to hello@soham.lol in your mail app. No mail app? You can copy the draft instead.</p>
+          <span class="pill pill--emerald">Replies within 24h</span>
+        </div>
+
+        <form class="contact-form js-contact-form" data-prefix="{{ prefix }}" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="{{ prefix }}-name">Your Name / Organization</label>
+              <input id="{{ prefix }}-name" name="name" type="text" autocomplete="name" placeholder="Ada Lovelace">
+              <span class="field__error" data-error-for="name" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="{{ prefix }}-email">Your Contact Email</label>
+              <input id="{{ prefix }}-email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+              <span class="field__error" data-error-for="email" aria-live="polite"></span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="{{ prefix }}-subject">Select Inquiry Topic</label>
+            <select id="{{ prefix }}-subject" name="subject">
+              <option value="GSoC 2027 / SymPy">GSoC 2027 / SymPy</option>
+              <option value="General / hello">General / hello</option>
+              <option value="AI systems role">AI systems role</option>
+              <option value="Open-source collaboration">Open-source collaboration</option>
+              <option value="Research conversation">Research conversation</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="{{ prefix }}-message">Message &amp; Brief Description <span data-char-count>0 chars</span></label>
+            <textarea id="{{ prefix }}-message" name="message" rows="5" placeholder="I will reach you in 24 hours. What are you building, and where could I help?"></textarea>
+            <span class="field__error" data-error-for="message" aria-live="polite"></span>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn--primary" type="submit">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7Z"/><path d="M22 2 11 13"/></svg>
+              <span>Dispatch Quick Note</span>
+            </button>
+            <button class="btn btn--soft" type="button" data-copy-draft>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+              <span>Copy Draft</span>
+            </button>
+          </div>
+          <p class="form-status" role="status" aria-live="polite"></p>
+          <p class="form-note">This is a static site with no backend. The form opens a pre-filled email in your mail app; nothing is stored or transmitted by soham.lol.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

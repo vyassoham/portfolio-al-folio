@@ -1,0 +1,12 @@
+- number: 31336
+  url: https://github.com/sympy/sympy/pull/31336
+  title: "matrices.expressions: evaluate Trace and Determinant for CompanionMatrix"
+- number: 31232
+  url: https://github.com/sympy/sympy/pull/31232
+  title: "assumptions: register KroneckerProduct in matrix predicate handlers"
+- number: 31746
+  url: https://github.com/sympy/sympy/pull/31746
+  title: "solvers: use exact polynomial remainder in checksol for ComplexRootOf"
+- number: 31593
+  url: https://github.com/sympy/sympy/pull/31593
+  title: "polys: handle expanded constants in _construct_composite and filter zeros in sympy_dict_to_dm"

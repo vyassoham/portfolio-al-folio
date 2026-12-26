@@ -1,0 +1,177 @@
+---
+layout: default
+title: "Featured Engineering Projects"
+seo_title: "Featured Engineering Projects | Soham Vyas — IIT Jodhpur"
+description: "Explore production-grade AI systems, atomic Lua rate limiters, cybersecurity analyzers, and telemetry dashboards by Soham Vyas at IIT Jodhpur."
+image: /assets/og/og-projects.png
+og_title: "Featured Engineering Projects | Soham Vyas — IIT Jodhpur"
+og_description: "Explore production-grade AI systems, atomic Lua rate limiters, and cybersecurity analyzers built by Soham Vyas."
+og_image_alt: "Featured Engineering Projects by Soham Vyas — IIT Jodhpur"
+twitter_title: "Featured Engineering Projects | Soham Vyas — IIT Jodhpur"
+twitter_description: "Production-grade systems, rate limiters, and cybersecurity tools by Soham Vyas."
+permalink: /projects/
+body_class: page-inner page-projects
+---
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": "https://www.soham.lol/projects/#webpage",
+  "url": "https://www.soham.lol/projects/",
+  "name": "Featured Engineering Projects | Soham Vyas",
+  "description": "Technical portfolio of open-source and systems engineering projects by Soham Vyas at IIT Jodhpur.",
+  "isPartOf": { "@id": "https://www.soham.lol/#website" },
+  "about": { "@id": "https://www.soham.lol/#person" },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "@id": "https://www.soham.lol/projects/#breadcrumb",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Portfolio", "item": "https://www.soham.lol/" },
+      { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://www.soham.lol/projects/" }
+    ]
+  }
+}
+</script>
+
+<div class="page-shell projects-shell">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/" class="breadcrumb__back">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        <span>Return to Full Portfolio</span>
+      </a>
+      <span aria-hidden="true">/</span>
+      <span class="breadcrumb__current">Projects Directory</span>
+    </nav>
+
+    <header class="projects-header">
+      <span class="pill pill--indigo">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3ZM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></svg>
+        <span>Real Code · Verified Architecture · Test Suites</span>
+      </span>
+      <h1>Featured Engineering Projects</h1>
+      <p class="projects-header__lede">Every repository here is test-backed, actively maintained, and open on GitHub. No dummy mockups, toy templates, or dead links.</p>
+
+      <div class="projects-toolbar" data-filter-scope>
+        <div class="project-filter" role="group" aria-label="Filter projects by discipline">
+          <button type="button" class="project-filter__btn is-active" data-filter="all" aria-pressed="true">
+            <span>All Systems</span><span class="project-filter__count">7</span>
+          </button>
+          <button type="button" class="project-filter__btn" data-filter="systems" aria-pressed="false">
+            <span>Systems &amp; Security</span><span class="project-filter__count">2</span>
+          </button>
+          <button type="button" class="project-filter__btn" data-filter="ai" aria-pressed="false">
+            <span>AI &amp; ML</span><span class="project-filter__count">2</span>
+          </button>
+          <button type="button" class="project-filter__btn" data-filter="data" aria-pressed="false">
+            <span>Data Engineering</span><span class="project-filter__count">3</span>
+          </button>
+        </div>
+        <span class="projects-toolbar__count" data-filter-count aria-live="polite">07 / 07 modules</span>
+      </div>
+    </header>
+
+    <div class="projects-grid" data-filter-scope>
+      {% for project in site.data.projects %}
+      <article class="glass-card project-card" data-project-card data-category="{{ project.category }}" style="--project-accent: {{ project.accent }};">
+        <span class="project-card__strip" aria-hidden="true"></span>
+
+        <div class="project-card__body">
+          <div class="project-card__meta">
+            <span class="project-card__kicker">{{ project.kicker }}</span>
+            {% if project.stars and project.stars > 0 %}
+            <span class="project-card__stars" title="{{ project.stars }} GitHub stars">
+              <svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>
+              <span>{{ project.stars }}</span>
+            </span>
+            {% endif %}
+          </div>
+
+          <div class="project-card__title-row">
+            {% if project.detail_url %}
+            <h2 class="project-card__title"><a href="{{ project.detail_url }}">{{ project.title }}</a></h2>
+            {% else %}
+            <h2 class="project-card__title"><a href="{{ project.github }}" target="_blank" rel="noopener noreferrer">{{ project.title }}</a></h2>
+            {% endif %}
+            <a class="project-card__ext" href="{{ project.github }}" target="_blank" rel="noopener noreferrer" aria-label="View {{ project.title }} source on GitHub" title="View Source on GitHub">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+          </div>
+
+          <div class="project-card__metric-wrap">
+            <span class="project-card__metric">
+              <i class="project-card__pulse" aria-hidden="true"></i>
+              <span>{{ project.metric }}</span>
+            </span>
+          </div>
+
+          <p class="project-card__desc">{{ project.long_description }}</p>
+
+          {% if project.id == "neural-tts" %}
+          <div class="project-card__tts">{% include neural-tts-preview.liquid %}</div>
+          {% endif %}
+
+          <div class="project-card__terminal" role="group" aria-label="CLI snippet">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 17 6-6-6-6M12 19h8"/></svg>
+            <code>{{ project.terminal }}</code>
+          </div>
+
+          <ul class="project-card__highlights">
+            {% for highlight in project.bullets %}
+            <li>{{ highlight }}</li>
+            {% endfor %}
+          </ul>
+
+          <div class="project-card__drawer" id="spec-{{ project.id }}" hidden>
+            <p class="project-card__drawer-title">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 17l9 5 9-5"/></svg>
+              <span>Deep System Architecture:</span>
+            </p>
+            <p>{{ project.architecture_details }}</p>
+          </div>
+        </div>
+
+        <div class="project-card__footer">
+          <ul class="project-card__tech" aria-label="Technology stack">
+            {% for tech in project.tech %}<li>{{ tech }}</li>{% endfor %}
+          </ul>
+
+          <div class="project-card__actions">
+            <div class="project-card__buttons">
+              <a class="project-card__btn" href="{{ project.github }}" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12.02c0 5.1 3.29 9.42 7.86 10.95.58.1.79-.25.79-.56v-2.18c-3.2.7-3.87-1.36-3.87-1.36-.52-1.34-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.52 11.52 0 0 0 23.5 12.02C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                <span>Repo</span>
+              </a>
+              {% if project.detail_url %}
+              <a class="project-card__btn project-card__btn--indigo" href="{{ project.detail_url }}">
+                <span>Deep Dive</span>
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+              </a>
+              {% endif %}
+              {% if project.lab_url %}
+              <a class="project-card__btn project-card__btn--emerald" href="{{ project.lab_url }}">
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/></svg>
+                <span>Lab</span>
+              </a>
+              {% endif %}
+            </div>
+
+            <button type="button" class="project-card__spec-toggle js-spec-toggle" data-target="spec-{{ project.id }}" aria-expanded="false" aria-controls="spec-{{ project.id }}">
+              <span data-spec-label>Arch Spec</span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <p class="projects-note">
+      <span class="status-dot" aria-hidden="true"></span>
+      Verified December 2026 · 11 merged upstream PRs · 7 open PRs · 25 public repositories · 31 stars on the flagship Cybersecurity Risk Analyzer.
+    </p>
+  </div>
+</div>
+
+{% include contact-section.liquid prefix="projects" %}

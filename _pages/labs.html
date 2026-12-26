@@ -1,0 +1,396 @@
+---
+layout: default
+title: "Interactive Engineering Labs | SymPy & Systems Simulators"
+seo_title: "Interactive Engineering Labs | SymPy & Systems Simulators | Soham Vyas"
+description: "Live client-side computational engineering laboratories: SymPy Kronecker tensor product & power proof engine, atomic Lua sliding-window rate limiter, and Shannon cryptographic entropy calculator by Soham Vyas at IIT Jodhpur."
+image: /assets/og/og-labs.png
+og_title: "Interactive Engineering Labs | Soham Vyas — IIT Jodhpur"
+og_description: "Interactive scientific simulators: SymPy symbolic tensor engine, atomic Redis sliding window, and NIST 800-63B cryptographic crack-time physics by Soham Vyas."
+og_image_alt: "Interactive Engineering Labs by Soham Vyas — SymPy, Entropy and Rate Limiter simulators"
+twitter_title: "Interactive Engineering Labs | Soham Vyas — IIT Jodhpur"
+twitter_description: "In-browser research simulators for symbolic algebra, distributed rate limiting, and cryptographic entropy."
+permalink: /labs/
+body_class: page-inner page-labs
+---
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemPage",
+  "@id": "https://www.soham.lol/labs/#webpage",
+  "url": "https://www.soham.lol/labs/",
+  "name": "Interactive Engineering Labs | SymPy & Systems Simulators | Soham Vyas",
+  "description": "Live client-side engineering simulators for symbolic algebra, cybersecurity entropy and distributed rate limiting by Soham Vyas.",
+  "isPartOf": { "@id": "https://www.soham.lol/#website" },
+  "about": { "@id": "https://www.soham.lol/#person" },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "@id": "https://www.soham.lol/labs/#breadcrumb",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Portfolio", "item": "https://www.soham.lol/" },
+      { "@type": "ListItem", "position": 2, "name": "Labs", "item": "https://www.soham.lol/labs/" }
+    ]
+  }
+}
+</script>
+
+<div class="page-shell labs-shell">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/" class="breadcrumb__back">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        <span>Return to Full Portfolio</span>
+      </a>
+      <span aria-hidden="true">/</span>
+      <span class="breadcrumb__current">Interactive Simulators</span>
+    </nav>
+
+    <h1 class="sr-only">Interactive Engineering Labs — Cybersecurity &amp; Rate Limiting Simulators</h1>
+
+    <header class="labs-header">
+      <span class="pill pill--cyan">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>
+        <span>Interactive Engineering Lab · Research Benches</span>
+      </span>
+      <h2>Live In-Browser System Simulators</h2>
+      <p>Rigorous client-side computational laboratories. Test symbolic tensor identities authored in SymPy, inspect atomic Redis sliding-window concurrency, and calculate cryptographic keyspace physics in real time.</p>
+
+      <div class="lab-tabs" role="tablist" aria-label="Research benches">
+        <button class="lab-tab lab-tab--violet is-active" type="button" role="tab" id="tab-sympy" aria-controls="panel-sympy" aria-selected="true" data-lab-tab="sympy">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h2M12 11h2M16 11h.01M8 15h2M12 15h2M16 15h.01M8 19h2M12 19h2M16 19h.01"/></svg>
+          <span>SymPy Tensor &amp; CAS Engine</span>
+          <span class="lab-tab__chip">GSoC '27 Core</span>
+        </button>
+        <button class="lab-tab lab-tab--indigo" type="button" role="tab" id="tab-security" aria-controls="panel-security" aria-selected="false" tabindex="-1" data-lab-tab="security">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          <span>Cybersecurity Entropy Lab</span>
+          <span class="lab-tab__chip">31⭐ Project</span>
+        </button>
+        <button class="lab-tab lab-tab--cyan" type="button" role="tab" id="tab-ratelimit" aria-controls="panel-ratelimit" aria-selected="false" tabindex="-1" data-lab-tab="ratelimit">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          <span>Atomic Rate Limiter</span>
+          <span class="lab-tab__chip">Lua + Redis</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="lab-stage glass-card">
+      <!-- BENCH 1: SymPy Tensor & Matrix Engine -->
+      <section class="lab-panel" id="panel-sympy" role="tabpanel" aria-labelledby="tab-sympy" data-lab-panel="sympy">
+        <div class="bench-head">
+          <div>
+            <h3 class="bench-head__title">Kronecker Tensor Product &amp; Algebraic Proof Engine <span class="mini-badge mini-badge--violet">SymPy CAS Upstream</span></h3>
+            <p class="bench-head__sub">Direct visual proof of Soham Vyas&rsquo;s merged upstream contributions (PR #31011, PR #31284, PR #31207). Live mixed-product power distribution and scalar trace decomposition.</p>
+          </div>
+          <div class="preset-row" role="group" aria-label="Matrix presets">
+            <span class="preset-row__label">Presets:</span>
+            <button class="chip-btn is-active" type="button" data-lab-preset="quantum" aria-pressed="true">Quantum Spin Operators</button>
+            <button class="chip-btn" type="button" data-lab-preset="matrixunit" aria-pressed="false">MatrixUnit Delta Test</button>
+            <button class="chip-btn" type="button" data-lab-preset="triangular" aria-pressed="false">Triangular &amp; Nilpotent</button>
+            <button class="chip-btn" type="button" data-lab-preset="zeromatrix" aria-pressed="false">Zero-Tensor Collapse</button>
+          </div>
+        </div>
+
+        <div class="bench-grid bench-grid--sympy">
+          <div class="bench-col">
+            <div class="matrix-editor">
+              <span class="field-label">Input Factor Matrices (2 × 2 Real Field)</span>
+              <div class="matrix-editor__boxes">
+                <div class="matrix-box matrix-box--a">
+                  <div class="matrix-box__head"><span class="matrix-box__name">Matrix A</span><span class="matrix-box__trace" data-matrix-trace="A">tr(A) = 0</span></div>
+                  <div class="matrix-grid matrix-grid--input" data-matrix-inputs="A">
+                    <input type="number" step="any" inputmode="decimal" aria-label="Matrix A element 0,0" data-matrix="A" data-row="0" data-col="0" value="0">
+                    <input type="number" step="any" inputmode="decimal" aria-label="Matrix A element 0,1" data-matrix="A" data-row="0" data-col="1" value="1">
+                    <input type="number" step="any" inputmode="decimal" aria-label="Matrix A element 1,0" data-matrix="A" data-row="1" data-col="0" value="1">
+                    <input type="number" step="any" inputmode="decimal" aria-label="Matrix A element 1,1" data-matrix="A" data-row="1" data-col="1" value="0">
+                  </div>
+                </div>
+                <div class="matrix-box matrix-box--b">
+                  <div class="matrix-box__head"><span class="matrix-box__name">Matrix B</span><span class="matrix-box__trace" data-matrix-trace="B">tr(B) = 0</span></div>
+                  <div class="matrix-grid matrix-grid--input" data-matrix-inputs="B">
+                    <input type="number" step="any" inputmode="decimal" aria-label="Matrix B element 0,0" data-matrix="B" data-row="0" data-col="0" value="1">
+                    <input type="number" step="any" inputmode="decimal" aria-label="Matrix B element 0,1" data-matrix="B" data-row="0" data-col="1" value="0">
+                    <input type="number" step="any" inputmode="decimal" aria-label="Matrix B element 1,0" data-matrix="B" data-row="1" data-col="0" value="0">
+                    <input type="number" step="any" inputmode="decimal" aria-label="Matrix B element 1,1" data-matrix="B" data-row="1" data-col="1" value="-1">
+                  </div>
+                </div>
+              </div>
+              <p class="matrix-note" data-matrix-note><span aria-hidden="true">💡</span> <strong>Live Identity:</strong> 2-Qubit quantum spin entanglement tensor. tr(σx)=0, tr(σz)=0 ⟹ tr(σx ⊗ σz)=0.</p>
+            </div>
+
+            <div class="power-box">
+              <div class="power-box__head">
+                <label class="power-box__title" for="lab-power">Kronecker Power Exponent: p = <span data-power-val>2</span></label>
+                <span class="mini-badge mini-badge--violet">PR #31284 Feature</span>
+              </div>
+              <input class="range range--violet" type="range" id="lab-power" min="0" max="3" step="1" value="2" data-lab-power>
+              <div class="range-scale" aria-hidden="true"><span>p=0 (Identity)</span><span>p=1</span><span>p=2 (Quadratic)</span><span>p=3 (Cubic)</span></div>
+              <div class="power-box__formula">
+                <span class="power-box__eq">(A ⊗ B)^<span data-power-exp>2</span> = A^<span data-power-exp>2</span> ⊗ B^<span data-power-exp>2</span></span>
+                <span class="power-box__note">Evaluates without expanding into 4×4 intermediate powers.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bench-col">
+            <div class="kron-output">
+              <div class="kron-output__head">
+                <span class="kron-output__label">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 17l9 5 9-5"/></svg>
+                  <span>Kronecker Product Matrix: A ⊗ B (4 × 4)</span>
+                </span>
+                <span class="kron-output__hint">Hover cells for block derivation</span>
+              </div>
+              <div class="matrix-grid matrix-grid--kron" data-kron-grid aria-live="polite">
+                <!-- Populated by soham.js; static fallback mirrors the quantum preset. -->
+                <div class="kron-cell is-diag"><span>[0,0]</span><strong>0</strong></div>
+                <div class="kron-cell"><span>[0,1]</span><strong>0</strong></div>
+                <div class="kron-cell"><span>[0,2]</span><strong>1</strong></div>
+                <div class="kron-cell"><span>[0,3]</span><strong>0</strong></div>
+                <div class="kron-cell"><span>[1,0]</span><strong>0</strong></div>
+                <div class="kron-cell is-diag"><span>[1,1]</span><strong>0</strong></div>
+                <div class="kron-cell"><span>[1,2]</span><strong>0</strong></div>
+                <div class="kron-cell"><span>[1,3]</span><strong>-1</strong></div>
+                <div class="kron-cell"><span>[2,0]</span><strong>1</strong></div>
+                <div class="kron-cell"><span>[2,1]</span><strong>0</strong></div>
+                <div class="kron-cell is-diag"><span>[2,2]</span><strong>0</strong></div>
+                <div class="kron-cell"><span>[2,3]</span><strong>0</strong></div>
+                <div class="kron-cell"><span>[3,0]</span><strong>0</strong></div>
+                <div class="kron-cell"><span>[3,1]</span><strong>-1</strong></div>
+                <div class="kron-cell"><span>[3,2]</span><strong>0</strong></div>
+                <div class="kron-cell is-diag"><span>[3,3]</span><strong>0</strong></div>
+              </div>
+              <div class="kron-output__foot">
+                <span class="kron-output__legend"><i aria-hidden="true"></i> Highlighted diagonal elements (sum to trace)</span>
+                <span class="kron-output__derive" data-kron-derivation aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="verify-banner">
+              <div>
+                <div class="verify-banner__title">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                  <span>Trace Product Theorem Verified (PR #31011)</span>
+                </div>
+                <p class="verify-banner__eq">tr(A ⊗ B) = <span data-tr-kron>0</span> ⟷ tr(A) · tr(B) = <span data-tr-a>0</span> × <span data-tr-b>0</span> = <span data-tr-prod>0</span></p>
+              </div>
+              <button class="btn btn--soft btn--sm btn--mono" type="button" data-copy-sympy>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                <span data-copy-sympy-label>Copy SymPy Verification</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BENCH 2: Cybersecurity Entropy & Attack Physics -->
+      <section class="lab-panel" id="panel-security" role="tabpanel" aria-labelledby="tab-security" data-lab-panel="security" hidden>
+        <div class="bench-head">
+          <div>
+            <h3 class="bench-head__title">Shannon Entropy &amp; GPU Brute-Force Time Calculator <span class="mini-badge mini-badge--indigo">NIST 800-63B</span></h3>
+            <p class="bench-head__sub">Simulating cryptographic password strength evaluator from <code>Cybersecurity-Risk-Analyzer</code> (31⭐ GitHub Project).</p>
+          </div>
+          <div class="preset-row" role="group" aria-label="Password presets">
+            <span class="preset-row__label">Try presets:</span>
+            <button class="chip-btn" type="button" data-password-preset="password123">password123</button>
+            <button class="chip-btn" type="button" data-password-preset="admin#2026">admin#2026</button>
+            <button class="chip-btn" type="button" data-password-preset="Tr0ub4dor&amp;3">Tr0ub4dor&amp;3</button>
+            <button class="chip-btn" type="button" data-password-preset="Soham#IITJ@2027_Quantum">Soham#IITJ@...</button>
+            <button class="chip-btn" type="button" data-password-preset="correct horse battery staple">correct hors...</button>
+          </div>
+        </div>
+
+        <div class="bench-grid bench-grid--security">
+          <div class="bench-col">
+            <div>
+              <label class="field-label" for="lab-password">Enter any sample string to evaluate cryptographic entropy:</label>
+              <input class="text-input text-input--mono" id="lab-password" type="text" value="Soham#IITJ@2027_Quantum" placeholder="Type string..." autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Sample string to evaluate" data-password-input>
+              <div class="input-meta">
+                <span>Length: <span data-password-length>23</span> characters</span>
+                <span>Pool Diversity: <span data-pool-labels>Lowercase + Uppercase + Digits + Symbols</span></span>
+              </div>
+
+              <div class="strength-meter">
+                <div class="strength-meter__top">
+                  <span>Entropy Strength:</span>
+                  <strong data-strength-level class="is-quantum">Quantum-Resistant</strong>
+                </div>
+                <div class="strength-meter__track"><div class="strength-meter__bar is-quantum" data-strength-bar style="width: 100%"></div></div>
+              </div>
+            </div>
+
+            <div class="freq-panel">
+              <div class="freq-panel__head">
+                <span>Top Character Frequencies (Shannon Entropy)</span>
+                <strong data-shannon-bits>H(X) = 4.089 bits/char</strong>
+              </div>
+              <div class="freq-grid" data-char-freq>
+                <div class="freq-cell"><strong>a</strong><span>9%</span></div>
+                <div class="freq-cell"><strong>m</strong><span>9%</span></div>
+                <div class="freq-cell"><strong>I</strong><span>9%</span></div>
+                <div class="freq-cell"><strong>2</strong><span>9%</span></div>
+                <div class="freq-cell"><strong>u</strong><span>9%</span></div>
+                <div class="freq-cell"><strong>S</strong><span>4%</span></div>
+              </div>
+            </div>
+
+            <div class="check-grid">
+              <div class="check-card">
+                <span class="check-card__label">Length ≥ 8</span>
+                <strong class="is-good" data-check-length>PASS ✓</strong>
+              </div>
+              <div class="check-card">
+                <span class="check-card__label">Dictionary Leak</span>
+                <strong class="is-good" data-check-dict>CLEAN ✓</strong>
+              </div>
+              <div class="check-card">
+                <span class="check-card__label">Shannon Density</span>
+                <strong class="is-good" data-check-density>4.09 b/c</strong>
+              </div>
+              <div class="check-card">
+                <span class="check-card__label">Grover Margin</span>
+                <strong class="is-accent" data-check-grover>IMMUNE</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="keyspace-panel">
+            <div>
+              <span class="keyspace-panel__kicker">Calculated Keyspace Metrics (L · log₂R)</span>
+              <div class="keyspace-total">
+                <span class="keyspace-total__label">Total Keyspace Search Entropy:</span>
+                <strong class="keyspace-total__value"><span data-entropy-bits>151</span> <small>bits</small></strong>
+              </div>
+              <div class="threat-list">
+                <span class="threat-list__title">Estimated Crack Time by Threat Tier:</span>
+                <div class="threat-row"><span>📱 Commodity CPU (10 MH/s)</span><strong data-crack-cpu>~4.5 × 10^30 years</strong></div>
+                <div class="threat-row"><span>🎮 RTX 4090 (100 GH/s)</span><strong class="is-indigo" data-crack-rtx>~4.5 × 10^26 years</strong></div>
+                <div class="threat-row"><span>🏢 8x H100 GPU Cluster (10 TH/s)</span><strong class="is-violet" data-crack-h100>~4.5 × 10^24 years</strong></div>
+                <div class="threat-row threat-row--quantum"><span>⚛️ Quantum Grover Search</span><strong class="is-emerald" data-crack-grover>~1.7 × 10^6 years</strong></div>
+              </div>
+            </div>
+            <div class="keyspace-panel__foot">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>NIST SP 800-63B Combinatorics &amp; Cryptanalysis</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BENCH 3: Atomic Lua Rate Limiter & Concurrency Lab -->
+      <section class="lab-panel" id="panel-ratelimit" role="tabpanel" aria-labelledby="tab-ratelimit" data-lab-panel="ratelimit" hidden>
+        <div class="bench-head">
+          <div>
+            <h3 class="bench-head__title">Atomic Lua Sliding Window Simulator (Redis ZSET) <span class="mini-badge mini-badge--cyan">Max 5 req / 6 sec</span></h3>
+            <p class="bench-head__sub">Live client-side reproduction of <code>ai-rate-limiter-shield</code>. Atomic concurrency guarantees with zero database race conditions.</p>
+          </div>
+          <button class="btn btn--soft btn--sm" type="button" data-rl-reset>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>
+            <span>Reset State</span>
+          </button>
+        </div>
+
+        <div class="bench-grid bench-grid--ratelimit">
+          <div class="bench-col">
+            <p class="bench-copy">Trigger manual requests or simulate coordinated botnet attacks. The atomic Lua script runs within Redis memory, ensuring zero race conditions even under 100k req/sec multi-threaded load.</p>
+
+            <div class="rl-actions">
+              <button class="btn btn--cyan btn--lg" type="button" data-rl-send>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7L8 5Z"/></svg>
+                <span>Send API Request (Fire Packet)</span>
+              </button>
+              <button class="btn btn--danger btn--lg" type="button" data-rl-burst>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2c1 4-4 6-4 11a4 4 0 0 0 8 0c0-2-1-3-1-5 2 1 3 3 3 5a6 6 0 0 1-12 0c0-6 6-7 6-11Z"/></svg>
+                <span>Simulate Botnet Attack (12 Spikes)</span>
+              </button>
+            </div>
+            <button class="btn btn--soft btn--block" type="button" data-rl-organic>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/></svg>
+              <span>Simulate Organic User Traffic (Steady Cadence)</span>
+            </button>
+
+            <div class="window-meter">
+              <div class="window-meter__top">
+                <span>Sliding Window Capacity:</span>
+                <strong data-rl-slots>0 / 5 Slots</strong>
+              </div>
+              <div class="window-meter__track"><div class="window-meter__bar" data-rl-window-bar style="width: 0%"></div></div>
+            </div>
+
+            <div class="rl-counters">
+              <div class="rl-counter rl-counter--ok">
+                <span>Authorized (200)</span>
+                <strong data-rl-allowed>0</strong>
+              </div>
+              <div class="rl-counter rl-counter--block">
+                <span>Rate Limited (429)</span>
+                <strong data-rl-blocked>0</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="bench-col">
+            <div class="telemetry">
+              <div class="telemetry__head">
+                <span class="telemetry__live"><i aria-hidden="true"></i> Live Redis Sliding Window Telemetry</span>
+                <span>Latency: <span data-rl-latency>0.62</span> ms</span>
+              </div>
+              <div class="telemetry__cmd"><span>$</span> EVALSHA rate_limiter.lua 1 ip:client_102 <span data-rl-eval-ts>Ready</span> 6000 5</div>
+              <div class="telemetry__status is-ok" data-rl-status-box>
+                <p class="telemetry__status-title">HTTP Status: <span data-rl-status>200</span> <span class="telemetry__time" data-rl-status-time>Ready</span></p>
+                <p class="telemetry__message" data-rl-message>200 OK — Ready. Atomic Lua sliding-window script initialized on Redis cluster.</p>
+              </div>
+              <div class="telemetry__steps">
+                <div class="telemetry__steps-title">Atomic Pipeline Steps Executed:</div>
+                <div>1. <code>ZREMRANGEBYSCORE</code> ip:client_102 0 (now - 6000ms)</div>
+                <div>2. <code>ZCARD</code> ip:client_102 ⟹ <span data-rl-active>0</span> active</div>
+                <div>3. <code data-rl-step3-cmd>ZADD</code> <span data-rl-step3-detail>ip:client_102 &lt;now&gt; &lt;uuid&gt;</span></div>
+              </div>
+              <div class="telemetry__foot"><span>Zero DB Disk I/O</span><span>100% In-Memory Atomicity</span></div>
+            </div>
+
+            <div class="anomaly-row">
+              <div class="anomaly-row__left">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" data-rl-ml-icon><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+                <span>ML Traffic Classifier: <strong data-rl-classifier>Normal User</strong></span>
+              </div>
+              <strong data-rl-risk>Risk: 0%</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Neural TTS Speech Synthesis Bench -->
+    <section class="lab-extra glass-card" id="tts" aria-labelledby="tts-bench-title">
+      <div class="lab-extra__copy">
+        <span class="pill pill--violet">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 10v4M6 6v12M10 3v18M14 7v10M18 5v14M22 10v4"/></svg>
+          <span>Applied Speech ML Bench</span>
+        </span>
+        <h2 id="tts-bench-title">Neural TTS Voice Pipeline</h2>
+        <p>An end-to-end modular speech synthesis pipeline spanning phoneme processing, acoustic modeling and neural vocoding. The browser preview below plays your system&rsquo;s built-in voice alongside a 24 kHz chime; run the repository locally for the full HiFi-GAN vocoder output.</p>
+        <ul class="lab-extra__list">
+          <li>Phonemizer &rarr; acoustic model &rarr; neural vocoder separation</li>
+          <li>Parametric pitch, speed and timbre control</li>
+          <li>Multi-speaker voice embedding support</li>
+        </ul>
+        <div class="lab-extra__actions">
+          <a class="btn btn--primary btn--sm" href="https://github.com/vyassoham/neural-tts" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12.02c0 5.1 3.29 9.42 7.86 10.95.58.1.79-.25.79-.56v-2.18c-3.2.7-3.87-1.36-3.87-1.36-.52-1.34-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.52 11.52 0 0 0 23.5 12.02C23.5 5.65 18.35.5 12 .5Z"/></svg>
+            <span>View neural-tts Repository</span>
+          </a>
+          <a class="btn btn--soft btn--sm" href="/blog/sympy-kronecker-trace/#complexity-simulator">
+            <span>Try the Kronecker Complexity Slider</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+      <div class="lab-extra__preview">
+        {% include neural-tts-preview.liquid %}
+      </div>
+    </section>
+  </div>
+</div>
+
+{% include contact-section.liquid prefix="labs" %}

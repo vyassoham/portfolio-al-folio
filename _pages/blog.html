@@ -1,0 +1,103 @@
+---
+layout: default
+title: "Engineering Blog & Technical Publications"
+seo_title: "Engineering Blog & Technical Publications | Soham Vyas — IIT Jodhpur"
+description: "In-depth engineering publications on computer algebra, SymPy Kronecker traces, distributed Redis rate limiters, and Shannon entropy by Soham Vyas."
+image: /assets/og/og-blog.png
+og_title: "Engineering Blog | Soham Vyas — IIT Jodhpur"
+og_description: "Mathematical and systems engineering deep dives by Soham Vyas at IIT Jodhpur."
+og_image_alt: "Engineering Blog & Technical Publications by Soham Vyas"
+twitter_title: "Engineering Blog | Soham Vyas — IIT Jodhpur"
+twitter_description: "Mathematical and systems engineering deep dives by Soham Vyas."
+permalink: /blog/
+body_class: page-inner page-blog
+---
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": "https://www.soham.lol/blog/#webpage",
+  "url": "https://www.soham.lol/blog/",
+  "name": "Engineering Blog & Technical Publications | Soham Vyas",
+  "description": "In-depth technical publications on computational algebra, distributed systems, and cryptographic entropy by Soham Vyas at IIT Jodhpur.",
+  "isPartOf": { "@id": "https://www.soham.lol/#website" },
+  "about": { "@id": "https://www.soham.lol/#person" },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "@id": "https://www.soham.lol/blog/#breadcrumb",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Portfolio", "item": "https://www.soham.lol/" },
+      { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.soham.lol/blog/" }
+    ]
+  }
+}
+</script>
+
+<div class="page-shell blog-shell">
+  <div class="container container--medium">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/" class="breadcrumb__back">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        <span>Return to Full Portfolio</span>
+      </a>
+      <span aria-hidden="true">/</span>
+      <span class="breadcrumb__current">Engineering Publications</span>
+    </nav>
+
+    <header class="blog-header">
+      <span class="pill pill--indigo">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <span>Technical Publications &amp; Mathematical Notes</span>
+      </span>
+      <h1>Engineering Deep-Dives</h1>
+      <p>Rigorous writeups on algorithmic complexity optimizations, distributed systems concurrency primitives, and cryptographic defense authored by <strong>Soham Vyas</strong> (IIT Jodhpur).</p>
+    </header>
+
+    <div class="post-list">
+      {% assign posts = site.posts | sort: "order" %}
+      {% for post in posts %}
+      <article class="glass-card post-card">
+        {% if post.interactive %}<span class="post-card__strip" aria-hidden="true"></span>{% endif %}
+        <div class="post-card__top">
+          <div class="post-card__badges">
+            <span class="post-card__cat">
+              {% case post.icon %}
+              {% when "git" %}<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v4a3 3 0 0 0 3 3h6M18 15v-4a3 3 0 0 0-3-3H9"/></svg>
+              {% when "zap" %}<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>
+              {% else %}<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+              {% endcase %}
+              <span>{{ post.category }}</span>
+            </span>
+            {% if post.interactive %}
+            <span class="post-card__interactive">Interactive Simulator Included</span>
+            {% endif %}
+          </div>
+          <div class="post-card__meta">
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              {{ post.date | date: "%b %Y" }}
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              {{ post.read_time }}
+            </span>
+          </div>
+        </div>
+
+        <a class="post-card__link" href="{{ post.url }}">
+          <h2>{{ post.title }}</h2>
+          <p>{{ post.description }}</p>
+          <div class="post-card__foot">
+            <span class="post-card__cta">
+              Read Technical Publication
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </span>
+            <span class="post-card__author">Soham Vyas · IIT Jodhpur</span>
+          </div>
+        </a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</div>

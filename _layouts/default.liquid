@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+{% include head.liquid %}
+</head>
+<body class="{{ page.body_class | default: 'page-inner' }}">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+<canvas id="bg-canvas" class="bg-canvas" aria-hidden="true"></canvas>
+<div class="ambient ambient--one" aria-hidden="true"></div>
+<div class="ambient ambient--two" aria-hidden="true"></div>
+<div class="ambient ambient--three" aria-hidden="true"></div>
+
+{% include nav.liquid %}
+
+<main id="main-content" class="site-main">
+{{ content }}
+</main>
+
+{% include footer.liquid %}
+{% include command-palette.liquid %}
+
+<button class="to-top" id="to-top" type="button" aria-label="Back to top" title="Back to top">
+  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script src="/assets/js/soham.js" defer></script>
+</body>
+</html>
