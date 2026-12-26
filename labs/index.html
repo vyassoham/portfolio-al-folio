@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+
+
+
+
+
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive Engineering Labs | SymPy & Systems Simulators | Soham Vyas</title>
+<meta name="description" content="Live client-side computational engineering laboratories: SymPy Kronecker tensor product &amp; power proof engine, atomic Lua sliding-window rate limiter, and Shannon cryptographic entropy calculator by Soham Vyas at IIT Jodhpur.">
+<meta name="author" content="Soham Vyas">
+<meta name="theme-color" content="#04050a">
+<meta name="color-scheme" content="dark">
+
+<link rel="canonical" href="https://www.soham.lol/labs/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Soham Vyas">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Interactive Engineering Labs | Soham Vyas — IIT Jodhpur">
+<meta property="og:description" content="Interactive scientific simulators: SymPy symbolic tensor engine, atomic Redis sliding window, and NIST 800-63B cryptographic crack-time physics by Soham Vyas.">
+<meta property="og:url" content="https://www.soham.lol/labs/">
+<meta property="og:image" content="https://www.soham.lol/assets/og/og-labs.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Interactive Engineering Labs by Soham Vyas — SymPy, Entropy and Rate Limiter simulators">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@vyasoham">
+<meta name="twitter:title" content="Interactive Engineering Labs | Soham Vyas — IIT Jodhpur">
+<meta name="twitter:description" content="In-browser research simulators for symbolic algebra, distributed rate limiting, and cryptographic entropy.">
+<meta name="twitter:image" content="https://www.soham.lol/assets/og/og-labs.png">
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=optional" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="/assets/css/soham.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.soham.lol/#website",
+      "url": "https://www.soham.lol/",
+      "name": "Soham Vyas - Official Portfolio",
+      "alternateName": ["soham.lol", "Soham Vyas Portfolio"],
+      "description": "Official portfolio of Soham Vyas, a Data Science & Applied AI undergraduate at the Indian Institute of Technology Jodhpur, open-source contributor, and systems builder.",
+      "publisher": { "@id": "https://www.soham.lol/#person" },
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.soham.lol/#person",
+      "name": "Soham Vyas",
+      "givenName": "Soham",
+      "familyName": "Vyas",
+      "alternateName": ["vyassoham", "Soham Vyas IIT Jodhpur"],
+      "url": "https://www.soham.lol/",
+      "image": "https://www.soham.lol/assets/soham-vyas.webp",
+      "email": "mailto:hello@soham.lol",
+      "jobTitle": "Data Science & Applied AI Undergraduate, Software Developer & Open-Source Contributor",
+      "description": "Bachelor of Science (Hons) in Data Science & Artificial Intelligence student at IIT Jodhpur based in Rajasthan, India. Open-source contributor to SymPy, ArviZ, and xarray building production AI, data, and systems software.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Jodhpur",
+        "addressRegion": "Rajasthan",
+        "addressCountry": "IN"
+      },
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "Indian Institute of Technology Jodhpur",
+        "alternateName": "IIT Jodhpur",
+        "sameAs": "https://www.iitj.ac.in/",
+        "url": "https://www.iitj.ac.in/"
+      },
+      "knowsAbout": [
+        "Symbolic Computation",
+        "Computer Algebra",
+        "SymPy",
+        "Open-Source AI/ML",
+        "Applied Machine Learning",
+        "Systems Engineering",
+        "Distributed Systems",
+        "Rate Limiting",
+        "Cybersecurity",
+        "Information Theory",
+        "Python",
+        "FastAPI",
+        "Redis",
+        "Data Science",
+        "Artificial Intelligence"
+      ],
+      "sameAs": [
+        "https://github.com/vyassoham",
+        "https://www.linkedin.com/in/vyassoham",
+        "https://x.com/vyasoham",
+        "https://orcid.org/0009-0007-4450-4226",
+        "https://linktr.ee/vyassoham"
+      ]
+    }
+    
+  ]
+}
+</script>
+
+</head>
+<body class="page-inner page-labs">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+
+
+
+<header class="site-header" id="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="/" aria-label="Soham Vyas home">
+      <span class="brand__logo"><img src="/assets/logo.webp" alt="" width="40" height="40"></span>
+      <span class="brand__text">
+        <strong>Soham Vyas</strong>
+        <span><i class="live-dot" aria-hidden="true"></i>soham.lol</span>
+      </span>
+    </a>
+
+    <nav class="primary-nav" aria-label="Primary navigation">
+      <a href="/about/" class="">About</a>
+      <a href="/projects/" class="">Projects</a>
+      <a href="/labs/" class="is-active">Labs</a>
+      <a href="/opensource/" class="">Open Source</a>
+      <a href="/blog/" class="">Blog</a>
+      <a href="/contact/" class="">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn search-trigger" type="button" data-open-palette aria-label="Open quick search" title="Quick search (Ctrl + K)">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="search-trigger__label">Search</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="btn btn--soft btn--sm js-copy-email" type="button" data-email="hello@soham.lol" title="Copy email address">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+        <span data-copy-label>Email</span>
+      </button>
+      <a class="btn btn--primary btn--sm" href="/resume.pdf" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+        <span>Resume</span>
+      </a>
+      <a class="icon-btn header-github" href="https://github.com/vyassoham" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" title="GitHub">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12.02c0 5.1 3.29 9.42 7.86 10.95.58.1.79-.25.79-.56v-2.18c-3.2.7-3.87-1.36-3.87-1.36-.52-1.34-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.52 11.52 0 0 0 23.5 12.02C23.5 5.65 18.35.5 12 .5Z"/></svg>
+      </a>
+      <button class="icon-btn mobile-toggle" type="button" data-mobile-toggle aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav aria-label="Mobile navigation">
+      <a href="/about/">About</a>
+      <a href="/projects/">Projects</a>
+      <a href="/labs/">Labs</a>
+      <a href="/opensource/">Open Source</a>
+      <a href="/blog/">Blog</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <div class="mobile-menu__actions">
+      <button class="btn btn--soft btn--sm js-copy-email" type="button" data-email="hello@soham.lol"><span data-copy-label>Copy Email</span></button>
+      <a class="btn btn--primary btn--sm" href="/resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+      <a class="icon-btn" href="https://github.com/vyassoham" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12.02c0 5.1 3.29 9.42 7.86 10.95.58.1.79-.25.79-.56v-2.18c-3.2.7-3.87-1.36-3.87-1.36-.52-1.34-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.52 11.52 0 0 0 23.5 12.02C23.5 5.65 18.35.5 12 .5Z"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+
+<main id="main-content" class="site-main">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemPage",
+  "@id": "https://www.soham.lol/labs/#webpage",
+  "url": "https://www.soham.lol/labs/",
+  "name": "Interactive Engineering Labs | SymPy & Systems Simulators | Soham Vyas",
+  "description": "Live client-side engineering simulators for symbolic algebra, cybersecurity entropy and distributed rate limiting by Soham Vyas.",
+  "isPartOf": { "@id": "https://www.soham.lol/#website" },
+  "about": { "@id": "https://www.soham.lol/#person" },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "@id": "https://www.soham.lol/labs/#breadcrumb",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Portfolio", "item": "https://www.soham.lol/" },
+      { "@type": "ListItem", "position": 2, "name": "Labs", "item": "https://www.soham.lol/labs/" }
+    ]
+  }
+}
+</script>
+
+<div class="page-shell labs-shell">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/" class="breadcrumb__back">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        <span>Return to Full Portfolio</span>
+      </a>
+      <span aria-hidden="true">/</span>
+      <span class="breadcrumb__current">Interactive Simulators</span>
+    </nav>
+
+    <header class="labs-header">
+      <span class="pill">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>
+        <span>Interactive labs · runs in your browser</span>
+      </span>
+      <h1>Interactive labs</h1>
+      <p>Run these in your browser. Test the SymPy tensor identities I wrote, watch a Redis sliding-window limiter, and calculate password crack times.</p>
+
+      <div class="lab-tabs" role="tablist" aria-label="Research benches">
+        <button class="lab-tab is-active" type="button" role="tab" id="tab-sympy" aria-controls="panel-sympy" aria-selected="true" data-lab-tab="sympy">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h2M12 11h2M16 11h.01M8 15h2M12 15h2M16 15h.01M8 19h2M12 19h2M16 19h.01"/></svg>
+          <span>SymPy Tensor &amp; CAS Engine</span>
+          <span class="lab-tab__chip">GSoC '27 Core</span>
+        </button>
+        <button class="lab-tab" type="button" role="tab" id="tab-security" aria-controls="panel-security" aria-selected="false" tabindex="-1" data-lab-tab="security">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          <span>Cybersecurity Entropy Lab</span>
+          <span class="lab-tab__chip">31⭐ Project</span>
+        </button>
+        <button class="lab-tab" type="button" role="tab" id="tab-ratelimit" aria-controls="panel-ratelimit" aria-selected="false" tabindex="-1" data-lab-tab="ratelimit">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          <span>Atomic Rate Limiter</span>
+          <span class="lab-tab__chip">Lua + Redis</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="lab-stage glass-card">
+      <!-- BENCH 1: SymPy Tensor & Matrix Engine -->
+      <section class="lab-panel" id="panel-sympy" role="tabpanel" aria-labelledby="tab-sympy" data-lab-panel="sympy">
+        <div class="bench-head">
+          <div>
+            <h2 class="bench-head__title">Kronecker Product &amp; Trace Checker <span class="mini-badge">SymPy CAS Upstream</span></h2>
+            <p class="bench-head__sub">A live check of my merged SymPy PRs (#31011, #31284, #31207): mixed-product power distribution and the scalar trace identity.</p>
+          </div>
+          <div class="preset-row" role="group" aria-label="Matrix presets">
+            <span class="preset-row__label">Presets:</span>
+            <button class="chip-btn is-active" type="button" data-lab-preset="quantum" aria-pressed="true">Quantum Spin Operators</button>
+            <button class="chip-btn" type="button" data-lab-preset="matrixunit" aria-pressed="false">MatrixUnit Delta Test</button>
+            <button class="chip-btn" type="button" data-lab-preset="triangular" aria-pressed="false">Triangular &amp; Nilpotent</button>
+            <button class="chip-btn" type="button" data-lab-preset="zeromatrix" aria-pressed="false">Zero-Tensor Collapse</button>
+          </div>
+        </div>
+
+        <div class="bench-grid bench-grid--sympy">
+          <div class="bench-col">
+            <div class="matrix-editor">
+              <span class="field-label">Input Factor Matrices (2 × 2 Real Field)</span>
+              <div class="matrix-editor__boxes">
+                <div class="matrix-box matrix-box--a">
+                  <div class="matrix-box__head"><span class="matrix-box__name">Matrix A</span><span class="matrix-box__trace" data-matrix-trace="A">tr(A) = 0</span></div>
+                  <div class="matrix-grid matrix-grid--input" data-matrix-inputs="A">
+                    <input type="number" step="any" inputmode="decimal" aria-label="Matrix A element 0,0" data-matrix="A" data-row="0" data-col="0" value="0">
+                    <input type="number" step="any" inputmode="decimal" aria-label="Matrix A element 0,1" data-matrix="A" data-row="0" data-col="1" value="1">
+                    <input type="number" step="any" inputmode="decimal" aria-label="Matrix A element 1,0" data-matrix="A" data-row="1" data-col="0" value="1">
+                    <input type="number" step="any" inputmode="decimal" aria-label="Matrix A element 1,1" data-matrix="A" data-row="1" data-col="1" value="0">
+                  </div>
+                </div>
+                <div class="matrix-box matrix-box--b">
+                  <div class="matrix-box__head"><span class="matrix-box__name">Matrix B</span><span class="matrix-box__trace" data-matrix-trace="B">tr(B) = 0</span></div>
+                  <div class="matrix-grid matrix-grid--input" data-matrix-inputs="B">
+                    <input type="number" step="any" inputmode="decimal" aria-label="Matrix B element 0,0" data-matrix="B" data-row="0" data-col="0" value="1">
+                    <input type="number" step="any" inputmode="decimal" aria-label="Matrix B element 0,1" data-matrix="B" data-row="0" data-col="1" value="0">
+                    <input type="number" step="any" inputmode="decimal" aria-label="Matrix B element 1,0" data-matrix="B" data-row="1" data-col="0" value="0">
+                    <input type="number" step="any" inputmode="decimal" aria-label="Matrix B element 1,1" data-matrix="B" data-row="1" data-col="1" value="-1">
+                  </div>
+                </div>
+              </div>
+              <p class="matrix-note" data-matrix-note><span aria-hidden="true">💡</span> <strong>Live Identity:</strong> 2-Qubit quantum spin entanglement tensor. tr(σx)=0, tr(σz)=0 ⟹ tr(σx ⊗ σz)=0.</p>
+            </div>
+
+            <div class="power-box">
+              <div class="power-box__head">
+                <label class="power-box__title" for="lab-power">Kronecker Power Exponent: p = <span data-power-val>2</span></label>
+                <span class="mini-badge">PR #31284 Feature</span>
+              </div>
+              <input class="range" type="range" id="lab-power" min="0" max="3" step="1" value="2" data-lab-power>
+              <div class="range-scale" aria-hidden="true"><span>p=0 (Identity)</span><span>p=1</span><span>p=2 (Quadratic)</span><span>p=3 (Cubic)</span></div>
+              <div class="power-box__formula">
+                <span class="power-box__eq">(A ⊗ B)^<span data-power-exp>2</span> = A^<span data-power-exp>2</span> ⊗ B^<span data-power-exp>2</span></span>
+                <span class="power-box__note">Evaluates without expanding into 4×4 intermediate powers.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bench-col">
+            <div class="kron-output">
+              <div class="kron-output__head">
+                <span class="kron-output__label">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 17l9 5 9-5"/></svg>
+                  <span>Kronecker Product Matrix: A ⊗ B (4 × 4)</span>
+                </span>
+                <span class="kron-output__hint">Hover cells for block derivation</span>
+              </div>
+              <div class="matrix-grid matrix-grid--kron" data-kron-grid aria-live="polite">
+                <!-- Populated by soham.js; static fallback mirrors the quantum preset. -->
+                <div class="kron-cell is-diag"><span>[0,0]</span><strong>0</strong></div>
+                <div class="kron-cell"><span>[0,1]</span><strong>0</strong></div>
+                <div class="kron-cell"><span>[0,2]</span><strong>1</strong></div>
+                <div class="kron-cell"><span>[0,3]</span><strong>0</strong></div>
+                <div class="kron-cell"><span>[1,0]</span><strong>0</strong></div>
+                <div class="kron-cell is-diag"><span>[1,1]</span><strong>0</strong></div>
+                <div class="kron-cell"><span>[1,2]</span><strong>0</strong></div>
+                <div class="kron-cell"><span>[1,3]</span><strong>-1</strong></div>
+                <div class="kron-cell"><span>[2,0]</span><strong>1</strong></div>
+                <div class="kron-cell"><span>[2,1]</span><strong>0</strong></div>
+                <div class="kron-cell is-diag"><span>[2,2]</span><strong>0</strong></div>
+                <div class="kron-cell"><span>[2,3]</span><strong>0</strong></div>
+                <div class="kron-cell"><span>[3,0]</span><strong>0</strong></div>
+                <div class="kron-cell"><span>[3,1]</span><strong>-1</strong></div>
+                <div class="kron-cell"><span>[3,2]</span><strong>0</strong></div>
+                <div class="kron-cell is-diag"><span>[3,3]</span><strong>0</strong></div>
+              </div>
+              <div class="kron-output__foot">
+                <span class="kron-output__legend"><i aria-hidden="true"></i> Highlighted diagonal elements (sum to trace)</span>
+                <span class="kron-output__derive" data-kron-derivation aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="verify-banner">
+              <div>
+                <div class="verify-banner__title">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                  <span>Trace Product Theorem Verified (PR #31011)</span>
+                </div>
+                <p class="verify-banner__eq">tr(A ⊗ B) = <span data-tr-kron>0</span> ⟷ tr(A) · tr(B) = <span data-tr-a>0</span> × <span data-tr-b>0</span> = <span data-tr-prod>0</span></p>
+              </div>
+              <button class="btn btn--soft btn--sm btn--mono" type="button" data-copy-sympy>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                <span data-copy-sympy-label>Copy SymPy Verification</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BENCH 2: Cybersecurity Entropy & Attack Physics -->
+      <section class="lab-panel" id="panel-security" role="tabpanel" aria-labelledby="tab-security" data-lab-panel="security" hidden>
+        <div class="bench-head">
+          <div>
+            <h2 class="bench-head__title">Shannon Entropy &amp; GPU Brute-Force Time Calculator <span class="mini-badge">NIST 800-63B</span></h2>
+            <p class="bench-head__sub">A browser copy of the password strength evaluator from <code>Cybersecurity-Risk-Analyzer</code> (31 GitHub stars).</p>
+          </div>
+          <div class="preset-row" role="group" aria-label="Password presets">
+            <span class="preset-row__label">Try presets:</span>
+            <button class="chip-btn" type="button" data-password-preset="password123">password123</button>
+            <button class="chip-btn" type="button" data-password-preset="admin#2026">admin#2026</button>
+            <button class="chip-btn" type="button" data-password-preset="Tr0ub4dor&amp;3">Tr0ub4dor&amp;3</button>
+            <button class="chip-btn" type="button" data-password-preset="Soham#IITJ@2027_Quantum">Soham#IITJ@...</button>
+            <button class="chip-btn" type="button" data-password-preset="correct horse battery staple">correct hors...</button>
+          </div>
+        </div>
+
+        <div class="bench-grid bench-grid--security">
+          <div class="bench-col">
+            <div>
+              <label class="field-label" for="lab-password">Enter any sample string to evaluate cryptographic entropy:</label>
+              <input class="text-input text-input--mono" id="lab-password" type="text" value="Soham#IITJ@2027_Quantum" placeholder="Type string..." autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Sample string to evaluate" data-password-input>
+              <div class="input-meta">
+                <span>Length: <span data-password-length>23</span> characters</span>
+                <span>Pool Diversity: <span data-pool-labels>Lowercase + Uppercase + Digits + Symbols</span></span>
+              </div>
+
+              <div class="strength-meter">
+                <div class="strength-meter__top">
+                  <span>Entropy Strength:</span>
+                  <strong data-strength-level class="is-quantum">Quantum-Resistant</strong>
+                </div>
+                <div class="strength-meter__track"><div class="strength-meter__bar is-quantum" data-strength-bar style="width: 100%"></div></div>
+              </div>
+            </div>
+
+            <div class="freq-panel">
+              <div class="freq-panel__head">
+                <span>Top Character Frequencies (Shannon Entropy)</span>
+                <strong data-shannon-bits>H(X) = 4.089 bits/char</strong>
+              </div>
+              <div class="freq-grid" data-char-freq>
+                <div class="freq-cell"><strong>a</strong><span>9%</span></div>
+                <div class="freq-cell"><strong>m</strong><span>9%</span></div>
+                <div class="freq-cell"><strong>I</strong><span>9%</span></div>
+                <div class="freq-cell"><strong>2</strong><span>9%</span></div>
+                <div class="freq-cell"><strong>u</strong><span>9%</span></div>
+                <div class="freq-cell"><strong>S</strong><span>4%</span></div>
+              </div>
+            </div>
+
+            <div class="check-grid">
+              <div class="check-card">
+                <span class="check-card__label">Length ≥ 8</span>
+                <strong class="is-good" data-check-length>PASS ✓</strong>
+              </div>
+              <div class="check-card">
+                <span class="check-card__label">Dictionary Leak</span>
+                <strong class="is-good" data-check-dict>CLEAN ✓</strong>
+              </div>
+              <div class="check-card">
+                <span class="check-card__label">Shannon Density</span>
+                <strong class="is-good" data-check-density>4.09 b/c</strong>
+              </div>
+              <div class="check-card">
+                <span class="check-card__label">Grover Margin</span>
+                <strong class="is-accent" data-check-grover>IMMUNE</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="keyspace-panel">
+            <div>
+              <span class="keyspace-panel__kicker">Calculated Keyspace Metrics (L · log₂R)</span>
+              <div class="keyspace-total">
+                <span class="keyspace-total__label">Total Keyspace Search Entropy:</span>
+                <strong class="keyspace-total__value"><span data-entropy-bits>151</span> <small>bits</small></strong>
+              </div>
+              <div class="threat-list">
+                <span class="threat-list__title">Estimated Crack Time by Threat Tier:</span>
+                <div class="threat-row"><span>📱 Commodity CPU (10 MH/s)</span><strong data-crack-cpu>~4.5 × 10^30 years</strong></div>
+                <div class="threat-row"><span>🎮 RTX 4090 (100 GH/s)</span><strong class="is-indigo" data-crack-rtx>~4.5 × 10^26 years</strong></div>
+                <div class="threat-row"><span>🏢 8x H100 GPU Cluster (10 TH/s)</span><strong class="is-violet" data-crack-h100>~4.5 × 10^24 years</strong></div>
+                <div class="threat-row threat-row--quantum"><span>⚛️ Quantum Grover Search</span><strong class="is-emerald" data-crack-grover>~1.7 × 10^6 years</strong></div>
+              </div>
+            </div>
+            <div class="keyspace-panel__foot">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>NIST SP 800-63B Combinatorics &amp; Cryptanalysis</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BENCH 3: Atomic Lua Rate Limiter & Concurrency Lab -->
+      <section class="lab-panel" id="panel-ratelimit" role="tabpanel" aria-labelledby="tab-ratelimit" data-lab-panel="ratelimit" hidden>
+        <div class="bench-head">
+          <div>
+            <h2 class="bench-head__title">Atomic Lua Sliding Window Simulator (Redis ZSET) <span class="mini-badge">Max 5 req / 6 sec</span></h2>
+            <p class="bench-head__sub">A browser copy of <code>ai-rate-limiter-shield</code>. It shows the atomic Lua sliding window.</p>
+          </div>
+          <button class="btn btn--soft btn--sm" type="button" data-rl-reset>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>
+            <span>Reset</span>
+          </button>
+        </div>
+
+        <div class="bench-grid bench-grid--ratelimit">
+          <div class="bench-col">
+            <p class="bench-copy">Send requests one at a time or fire a burst. In the real service, the Lua script runs inside Redis as one atomic call.</p>
+
+            <div class="rl-actions">
+              <button class="btn btn--cyan btn--lg" type="button" data-rl-send>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7L8 5Z"/></svg>
+                <span>Send request</span>
+              </button>
+              <button class="btn btn--danger btn--lg" type="button" data-rl-burst>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2c1 4-4 6-4 11a4 4 0 0 0 8 0c0-2-1-3-1-5 2 1 3 3 3 5a6 6 0 0 1-12 0c0-6 6-7 6-11Z"/></svg>
+                <span>Simulate burst (12 requests)</span>
+              </button>
+            </div>
+            <button class="btn btn--soft btn--block" type="button" data-rl-organic>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/></svg>
+              <span>Simulate steady traffic</span>
+            </button>
+
+            <div class="window-meter">
+              <div class="window-meter__top">
+                <span>Sliding Window Capacity:</span>
+                <strong data-rl-slots>0 / 5 Slots</strong>
+              </div>
+              <div class="window-meter__track"><div class="window-meter__bar" data-rl-window-bar style="width: 0%"></div></div>
+            </div>
+
+            <div class="rl-counters">
+              <div class="rl-counter rl-counter--ok">
+                <span>Authorized (200)</span>
+                <strong data-rl-allowed>0</strong>
+              </div>
+              <div class="rl-counter rl-counter--block">
+                <span>Rate Limited (429)</span>
+                <strong data-rl-blocked>0</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="bench-col">
+            <div class="telemetry">
+              <div class="telemetry__head">
+                <span class="telemetry__live"><i aria-hidden="true"></i> Live Redis Sliding Window Telemetry</span>
+                <span>Latency: <span data-rl-latency>0.62</span> ms</span>
+              </div>
+              <div class="telemetry__cmd"><span>$</span> EVALSHA rate_limiter.lua 1 ip:client_102 <span data-rl-eval-ts>Ready</span> 6000 5</div>
+              <div class="telemetry__status is-ok" data-rl-status-box>
+                <p class="telemetry__status-title">HTTP Status: <span data-rl-status>200</span> <span class="telemetry__time" data-rl-status-time>Ready</span></p>
+                <p class="telemetry__message" data-rl-message>200 OK — Ready. Atomic Lua sliding-window script initialized on Redis cluster.</p>
+              </div>
+              <div class="telemetry__steps">
+                <div class="telemetry__steps-title">Atomic Pipeline Steps Executed:</div>
+                <div>1. <code>ZREMRANGEBYSCORE</code> ip:client_102 0 (now - 6000ms)</div>
+                <div>2. <code>ZCARD</code> ip:client_102 ⟹ <span data-rl-active>0</span> active</div>
+                <div>3. <code data-rl-step3-cmd>ZADD</code> <span data-rl-step3-detail>ip:client_102 &lt;now&gt; &lt;uuid&gt;</span></div>
+              </div>
+              <div class="telemetry__foot"><span>Zero DB Disk I/O</span><span>100% In-Memory Atomicity</span></div>
+            </div>
+
+            <div class="anomaly-row">
+              <div class="anomaly-row__left">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" data-rl-ml-icon><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+                <span>ML Traffic Classifier: <strong data-rl-classifier>Normal User</strong></span>
+              </div>
+              <strong data-rl-risk>Risk: 0%</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Neural TTS Speech Synthesis Bench -->
+    <section class="lab-extra glass-card" id="tts" aria-labelledby="tts-bench-title">
+      <div class="lab-extra__copy">
+        <span class="pill">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 10v4M6 6v12M10 3v18M14 7v10M18 5v14M22 10v4"/></svg>
+          <span>Applied Speech ML Bench</span>
+        </span>
+        <h2 id="tts-bench-title">Neural TTS Voice Pipeline</h2>
+        <p>My speech pipeline has three steps: phonemes, acoustic model, then neural vocoder. The preview below plays your browser&rsquo;s built-in voice with a 24 kHz chime. Run the repository locally for the full HiFi-GAN output.</p>
+        <ul class="lab-extra__list">
+          <li>Phonemizer &rarr; acoustic model &rarr; neural vocoder separation</li>
+          <li>Parametric pitch, speed and timbre control</li>
+          <li>Multi-speaker voice embedding support</li>
+        </ul>
+        <div class="lab-extra__actions">
+          <a class="btn btn--primary btn--sm" href="https://github.com/vyassoham/neural-tts" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12.02c0 5.1 3.29 9.42 7.86 10.95.58.1.79-.25.79-.56v-2.18c-3.2.7-3.87-1.36-3.87-1.36-.52-1.34-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.52 11.52 0 0 0 23.5 12.02C23.5 5.65 18.35.5 12 .5Z"/></svg>
+            <span>View neural-tts Repository</span>
+          </a>
+          <a class="btn btn--soft btn--sm" href="/blog/sympy-kronecker-trace/#complexity-simulator">
+            <span>Try the Kronecker Complexity Slider</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+      <div class="lab-extra__preview">
+        
+<div class="tts-card" data-tts>
+  <div class="tts-card__head">
+    <span class="tts-card__title">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+      Voice Pipeline Preview
+    </span>
+    <span class="tts-card__chip">Browser voice + 24kHz chime</span>
+  </div>
+  <div class="tts-card__player">
+    <button class="tts-card__play" type="button" data-tts-toggle aria-label="Play voice sample" title="Play Synthesized Voice Sample">
+      <svg class="tts-icon-play" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7L8 5Z"/></svg>
+      <svg class="tts-icon-pause" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+    </button>
+    <div class="tts-card__bars" data-tts-bars aria-hidden="true">
+      
+      <i style="--h: 40%; --i: 0"></i><i style="--h: 75%; --i: 1"></i><i style="--h: 55%; --i: 2"></i><i style="--h: 90%; --i: 3"></i><i style="--h: 60%; --i: 4"></i><i style="--h: 85%; --i: 5"></i><i style="--h: 45%; --i: 6"></i><i style="--h: 70%; --i: 7"></i><i style="--h: 95%; --i: 8"></i><i style="--h: 50%; --i: 9"></i><i style="--h: 80%; --i: 10"></i><i style="--h: 65%; --i: 11"></i>
+    </div>
+    <span class="tts-card__time" data-tts-time>0:00 / 0:07</span>
+  </div>
+  <div class="tts-card__progress"><i data-tts-progress></i></div>
+  <p class="tts-card__phrase">&ldquo;Neural TTS acoustic pipeline initialized. Synthesized for Soham Vyas, Indian Institute of Technology Jodhpur.&rdquo;</p>
+  <p class="tts-card__note">Preview only: plays your browser&rsquo;s built-in voice plus a sample chime. Run the repo locally to hear the actual acoustic model and HiFi-GAN vocoder output.</p>
+</div>
+
+      </div>
+    </section>
+  </div>
+</div>
+
+
+
+<section class="contact-section section-anchor" id="contact" aria-labelledby="labs-contact-heading">
+  <div class="container">
+    <div class="section-heading section-heading--center">
+      <span class="eyebrow">Get in Touch</span>
+      <h2 id="labs-contact-heading">Tell me what you are building.</h2>
+      <p>I am looking for GSoC 2027 mentorship, research conversations in symbolic computing and ML, and engineering roles.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-channels">
+        <div class="channel-grid">
+          <a class="channel-card" href="mailto:hello@soham.lol">
+            <span class="channel-card__kicker">Email</span>
+            <strong>hello@soham.lol</strong>
+            <span class="channel-card__cta">Send email <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="channel-card" href="https://github.com/vyassoham" target="_blank" rel="noopener noreferrer">
+            <span class="channel-card__kicker">GitHub</span>
+            <strong>@vyassoham</strong>
+            <span class="channel-card__cta">Repositories <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="channel-card" href="https://www.linkedin.com/in/vyassoham" target="_blank" rel="noopener noreferrer">
+            <span class="channel-card__kicker">LinkedIn</span>
+            <strong>/in/vyassoham</strong>
+            <span class="channel-card__cta">LinkedIn profile <span aria-hidden="true">↗</span></span>
+          </a>
+          <div class="channel-card channel-card--static">
+            <span class="channel-card__kicker">Campus Location</span>
+            <strong>IIT Jodhpur Campus</strong>
+            <span class="channel-card__detail">NH 62, Nagaur Road, Karwar<br>Jodhpur, Rajasthan, India<br>Timezone: Asia/Kolkata (IST)</span>
+          </div>
+        </div>
+
+        <div class="all-channels">
+          <div class="all-channels__head">
+            <span class="eyebrow">All Channels</span>
+            <button class="btn btn--soft btn--sm js-copy-email" type="button" data-email="hello@soham.lol">
+              <span data-copy-label>Copy Email</span>
+            </button>
+          </div>
+          <div class="social-links">
+            <a href="https://github.com/vyassoham" target="_blank" rel="noopener noreferrer"><strong>GitHub</strong><span>@vyassoham</span></a>
+            <a href="https://www.linkedin.com/in/vyassoham" target="_blank" rel="noopener noreferrer"><strong>LinkedIn</strong><span>/in/vyassoham</span></a>
+            <a href="https://x.com/vyasoham" target="_blank" rel="noopener noreferrer"><strong>X</strong><span>@vyasoham</span></a>
+            <a href="https://orcid.org/0009-0007-4450-4226" target="_blank" rel="noopener noreferrer"><strong>ORCID</strong><span>0009-0007-4450-4226</span></a>
+            <a href="https://linktr.ee/vyassoham" target="_blank" rel="noopener noreferrer"><strong>Linktree</strong><span>vyassoham</span></a>
+            <a href="/resume.pdf" target="_blank" rel="noopener noreferrer"><strong>Résumé</strong><span>PDF dossier ↗</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="composer-card">
+        <div class="composer-card__head">
+          <span class="eyebrow">Message composer</span>
+          <h3>Send me a note</h3>
+          <p>Fill this in and it opens a pre-written email to hello@soham.lol in your mail app. No mail app? You can copy the draft instead.</p>
+          <span class="pill pill--emerald">Replies within 24h</span>
+        </div>
+
+        <form class="contact-form js-contact-form" data-prefix="labs" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="labs-name">Name</label>
+              <input id="labs-name" name="name" type="text" autocomplete="name" placeholder="Ada Lovelace">
+              <span class="field__error" data-error-for="name" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="labs-email">Email</label>
+              <input id="labs-email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+              <span class="field__error" data-error-for="email" aria-live="polite"></span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="labs-subject">Topic</label>
+            <select id="labs-subject" name="subject">
+              <option value="GSoC 2027 / SymPy">GSoC 2027 / SymPy</option>
+              <option value="General / hello">General / hello</option>
+              <option value="AI systems role">AI systems role</option>
+              <option value="Open-source collaboration">Open-source collaboration</option>
+              <option value="Research conversation">Research conversation</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="labs-message">Message <span data-char-count>0 chars</span></label>
+            <textarea id="labs-message" name="message" rows="5" placeholder="What are you building, and where could I help?"></textarea>
+            <span class="field__error" data-error-for="message" aria-live="polite"></span>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn--primary" type="submit">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7Z"/><path d="M22 2 11 13"/></svg>
+              <span>Open mail client</span>
+            </button>
+            <button class="btn btn--soft" type="button" data-copy-draft>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+              <span>Copy draft</span>
+            </button>
+          </div>
+          <p class="form-status" role="status" aria-live="polite"></p>
+          <p class="form-note">This is a static site with no backend. The form opens a pre-filled email in your mail app; nothing is stored or transmitted by soham.lol.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+</main>
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <nav aria-label="Footer Navigation" class="footer-directory">
+      <a href="/about/">About</a>
+      <span aria-hidden="true">•</span>
+      <a href="/projects/">Projects</a>
+      <span aria-hidden="true">•</span>
+      <a href="/blog/">Blog</a>
+      <span aria-hidden="true">•</span>
+      <a href="/opensource/">Open Source</a>
+      <span aria-hidden="true">•</span>
+      <a href="/labs/">Labs</a>
+      <span aria-hidden="true">•</span>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <div class="footer-main">
+      <div class="footer-brand">
+        <strong>Soham Vyas</strong>
+        <span aria-hidden="true">•</span>
+        <span>© 2026 Soham Vyas. Built with Jekyll on al-folio.</span>
+      </div>
+      <div class="footer-social">
+        <a href="https://x.com/vyasoham" target="_blank" rel="noopener noreferrer">X (@vyasoham)</a>
+        <a href="https://github.com/vyassoham/myweb" target="_blank" rel="noopener noreferrer">Source code</a>
+        <a href="https://github.com/vyassoham" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/vyassoham" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:hello@soham.lol">hello@soham.lol</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="palette" id="command-palette" hidden>
+  <div class="palette__backdrop" data-close-palette></div>
+  <div class="palette__dialog" role="dialog" aria-modal="true" aria-label="Quick search">
+    <div class="palette__search">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="palette-input" placeholder="Search pages, projects, labs, writing..." autocomplete="off" aria-label="Search portfolio">
+      <kbd>ESC</kbd>
+    </div>
+    <div class="palette__results" id="palette-results">
+      <p class="palette__group">Navigate</p>
+      <a href="/" data-search="home origin soham vyas portfolio iit jodhpur">Home <span>Origin / overview</span></a>
+      <a href="/about/" data-search="about profile academic iit jodhpur curriculum skills">About <span>Profile &amp; skills</span></a>
+      <a href="/projects/" data-search="projects systems security ai data engineering">Projects <span>7 projects</span></a>
+      <a href="/labs/" data-search="labs simulators sympy kronecker entropy lua rate limiter neural tts">Labs <span>4 live simulators</span></a>
+      <a href="/opensource/" data-search="open source sympy arviz xarray sktime cvxpy gsoc prs">Open Source <span>Verified PR index</span></a>
+      <a href="/blog/" data-search="blog engineering publications articles sympy redis shannon">Blog <span>Writing</span></a>
+      <a href="/contact/" data-search="contact email hello@soham.lol github linkedin">Contact <span>Send a message</span></a>
+      <p class="palette__group">Projects &amp; Writing</p>
+      <a href="/projects/cybersecurity-risk-analyzer/" data-search="cybersecurity risk analyzer shannon entropy nist python streamlit">Cybersecurity Risk Analyzer <span>Project deep dive</span></a>
+      <a href="/projects/ai-rate-limiter-shield/" data-search="ai rate limiter shield redis lua fastapi isolation forest">AI Rate Limiter Shield <span>Project deep dive</span></a>
+      <a href="/projects/sociallogger/" data-search="sociallogger gemini fastapi saas">SocialLogger <span>Project deep dive</span></a>
+      <a href="/projects/soham-crypto-tracker/" data-search="crypto tracker streamlit plotly coingecko 429">Soham Crypto Tracker <span>Project deep dive</span></a>
+      <a href="/blog/sympy-kronecker-trace/" data-search="sympy kronecker trace pr 31011 matrix complexity">SymPy Kronecker Trace <span>Blog publication</span></a>
+      <a href="/blog/redis-lua-rate-limiter/" data-search="redis lua rate limiter atomic sliding window">Atomic Redis Lua Rate Limiting <span>Blog publication</span></a>
+      <a href="/blog/shannon-entropy-cybersecurity/" data-search="shannon entropy nist 800-63b cybersecurity gpu">Shannon Entropy &amp; NIST Security <span>Blog publication</span></a>
+      <a href="/resume.pdf" data-search="resume cv pdf">Resume PDF <span>Download CV</span></a>
+      <p class="palette__empty" hidden>No matching destinations. Try “SymPy”, “Lua”, “entropy”, or “contact”.</p>
+    </div>
+    <div class="palette__footer"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+  </div>
+</div>
+
+
+<button class="to-top" id="to-top" type="button" aria-label="Back to top" title="Back to top">
+  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script src="/assets/js/soham.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+
+
+
+
+
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantifying Cryptographic Strength: Shannon Entropy & NIST 800-63B Defense | Soham Vyas</title>
+<meta name="description" content="How I used Claude Shannon&#39;s information theory and NIST password guidelines to estimate brute-force resistance against 100 GH/s GPU clusters.">
+<meta name="author" content="Soham Vyas">
+<meta name="theme-color" content="#04050a">
+<meta name="color-scheme" content="dark">
+
+<link rel="canonical" href="https://www.soham.lol/blog/shannon-entropy-cybersecurity/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Soham Vyas">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Quantifying Cryptographic Strength: Shannon Entropy &amp; NIST 800-63B Defense | Soham Vyas">
+<meta property="og:description" content="How I used Claude Shannon&#39;s information theory and NIST password guidelines to estimate brute-force resistance against 100 GH/s GPU clusters.">
+<meta property="og:url" content="https://www.soham.lol/blog/shannon-entropy-cybersecurity/">
+<meta property="og:image" content="https://www.soham.lol/assets/og/og-entropy.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Soham Vyas - Data Science &amp; Applied AI at IIT Jodhpur">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@vyasoham">
+<meta name="twitter:title" content="Quantifying Cryptographic Strength: Shannon Entropy &amp; NIST 800-63B Defense | Soham Vyas">
+<meta name="twitter:description" content="How I used Claude Shannon&#39;s information theory and NIST password guidelines to estimate brute-force resistance against 100 GH/s GPU clusters.">
+<meta name="twitter:image" content="https://www.soham.lol/assets/og/og-entropy.png">
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=optional" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="/assets/css/soham.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.soham.lol/#website",
+      "url": "https://www.soham.lol/",
+      "name": "Soham Vyas - Official Portfolio",
+      "alternateName": ["soham.lol", "Soham Vyas Portfolio"],
+      "description": "Official portfolio of Soham Vyas, a Data Science & Applied AI undergraduate at the Indian Institute of Technology Jodhpur, open-source contributor, and systems builder.",
+      "publisher": { "@id": "https://www.soham.lol/#person" },
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.soham.lol/#person",
+      "name": "Soham Vyas",
+      "givenName": "Soham",
+      "familyName": "Vyas",
+      "alternateName": ["vyassoham", "Soham Vyas IIT Jodhpur"],
+      "url": "https://www.soham.lol/",
+      "image": "https://www.soham.lol/assets/soham-vyas.webp",
+      "email": "mailto:hello@soham.lol",
+      "jobTitle": "Data Science & Applied AI Undergraduate, Software Developer & Open-Source Contributor",
+      "description": "Bachelor of Science (Hons) in Data Science & Artificial Intelligence student at IIT Jodhpur based in Rajasthan, India. Open-source contributor to SymPy, ArviZ, and xarray building production AI, data, and systems software.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Jodhpur",
+        "addressRegion": "Rajasthan",
+        "addressCountry": "IN"
+      },
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "Indian Institute of Technology Jodhpur",
+        "alternateName": "IIT Jodhpur",
+        "sameAs": "https://www.iitj.ac.in/",
+        "url": "https://www.iitj.ac.in/"
+      },
+      "knowsAbout": [
+        "Symbolic Computation",
+        "Computer Algebra",
+        "SymPy",
+        "Open-Source AI/ML",
+        "Applied Machine Learning",
+        "Systems Engineering",
+        "Distributed Systems",
+        "Rate Limiting",
+        "Cybersecurity",
+        "Information Theory",
+        "Python",
+        "FastAPI",
+        "Redis",
+        "Data Science",
+        "Artificial Intelligence"
+      ],
+      "sameAs": [
+        "https://github.com/vyassoham",
+        "https://www.linkedin.com/in/vyassoham",
+        "https://x.com/vyasoham",
+        "https://orcid.org/0009-0007-4450-4226",
+        "https://linktr.ee/vyassoham"
+      ]
+    }
+    ,
+    {
+      "@type": "WebPage",
+      "@id": "https://www.soham.lol/blog/shannon-entropy-cybersecurity/#webpage",
+      "url": "https://www.soham.lol/blog/shannon-entropy-cybersecurity/",
+      "name": "Quantifying Cryptographic Strength: Shannon Entropy & NIST 800-63B Defense | Soham Vyas",
+      "description": "How I used Claude Shannon's information theory and NIST password guidelines to estimate brute-force resistance against 100 GH/s GPU clusters.",
+      "isPartOf": { "@id": "https://www.soham.lol/#website" },
+      "about": { "@id": "https://www.soham.lol/#person" },
+      "inLanguage": "en-US"
+    }
+    
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "@id": "https://www.soham.lol/blog/shannon-entropy-cybersecurity/#article",
+  "headline": "Quantifying Cryptographic Strength: Shannon Entropy & NIST 800-63B Defense | Soham Vyas",
+  "description": "How I used Claude Shannon's information theory and NIST password guidelines to estimate brute-force resistance against 100 GH/s GPU clusters.",
+  "datePublished": "2026-11-13",
+  "dateModified": "2026-11-13",
+  "author": { "@id": "https://www.soham.lol/#person" },
+  "publisher": { "@id": "https://www.soham.lol/#person" },
+  "isPartOf": { "@id": "https://www.soham.lol/#website" },
+  "mainEntityOfPage": { "@id": "https://www.soham.lol/blog/shannon-entropy-cybersecurity/#webpage" },
+  "image": "https://www.soham.lol/assets/og/og-entropy.png",
+  "inLanguage": "en-US"
+}
+</script>
+</head>
+<body class="page-inner page-article">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+
+
+
+<header class="site-header" id="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="/" aria-label="Soham Vyas home">
+      <span class="brand__logo"><img src="/assets/logo.webp" alt="" width="40" height="40"></span>
+      <span class="brand__text">
+        <strong>Soham Vyas</strong>
+        <span><i class="live-dot" aria-hidden="true"></i>soham.lol</span>
+      </span>
+    </a>
+
+    <nav class="primary-nav" aria-label="Primary navigation">
+      <a href="/about/" class="">About</a>
+      <a href="/projects/" class="">Projects</a>
+      <a href="/labs/" class="">Labs</a>
+      <a href="/opensource/" class="">Open Source</a>
+      <a href="/blog/" class="is-active">Blog</a>
+      <a href="/contact/" class="">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn search-trigger" type="button" data-open-palette aria-label="Open quick search" title="Quick search (Ctrl + K)">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="search-trigger__label">Search</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="btn btn--soft btn--sm js-copy-email" type="button" data-email="hello@soham.lol" title="Copy email address">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+        <span data-copy-label>Email</span>
+      </button>
+      <a class="btn btn--primary btn--sm" href="/resume.pdf" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+        <span>Resume</span>
+      </a>
+      <a class="icon-btn header-github" href="https://github.com/vyassoham" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" title="GitHub">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12.02c0 5.1 3.29 9.42 7.86 10.95.58.1.79-.25.79-.56v-2.18c-3.2.7-3.87-1.36-3.87-1.36-.52-1.34-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.52 11.52 0 0 0 23.5 12.02C23.5 5.65 18.35.5 12 .5Z"/></svg>
+      </a>
+      <button class="icon-btn mobile-toggle" type="button" data-mobile-toggle aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav aria-label="Mobile navigation">
+      <a href="/about/">About</a>
+      <a href="/projects/">Projects</a>
+      <a href="/labs/">Labs</a>
+      <a href="/opensource/">Open Source</a>
+      <a href="/blog/">Blog</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <div class="mobile-menu__actions">
+      <button class="btn btn--soft btn--sm js-copy-email" type="button" data-email="hello@soham.lol"><span data-copy-label>Copy Email</span></button>
+      <a class="btn btn--primary btn--sm" href="/resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+      <a class="icon-btn" href="https://github.com/vyassoham" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12.02c0 5.1 3.29 9.42 7.86 10.95.58.1.79-.25.79-.56v-2.18c-3.2.7-3.87-1.36-3.87-1.36-.52-1.34-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.52 11.52 0 0 0 23.5 12.02C23.5 5.65 18.35.5 12 .5Z"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+
+<main id="main-content" class="site-main">
+  <article class="page-shell article-page">
+    <div class="container container--article">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/" class="breadcrumb__back">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          <span>Portfolio</span>
+        </a>
+        <span aria-hidden="true">/</span>
+        <a href="/blog/">Engineering Blog</a>
+        <span aria-hidden="true">/</span>
+        <span class="breadcrumb__current">Shannon Entropy & NIST Defense</span>
+      </nav>
+
+      <header class="article-hero">
+        <div class="badge-row">
+          <span class="pill">Cybersecurity & Cryptography</span>
+          <span class="pill">Information Theory</span>
+        </div>
+        <h1>Quantifying Cryptographic Strength: Shannon Entropy & NIST 800-63B Defense</h1>
+        <p class="article-hero__lede">How I used Claude Shannon's information theory and NIST password guidelines to estimate brute-force resistance against 100 GH/s GPU clusters.</p>
+        <div class="article-meta">
+          <span class="author-chip"><span class="author-chip__avatar" aria-hidden="true">SV</span><span><strong>Soham Vyas</strong><small>IIT Jodhpur</small></span></span>
+          <span>November 2026</span>
+          <span>5 min read</span>
+        </div>
+      </header>
+
+      <div class="prose article-content">
+        <div class="badge-row article-pills">
+  <a class="pill pill--emerald pill--link" href="/projects/cybersecurity-risk-analyzer/">
+    <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z" /></svg>
+    <span>31 Stars Project</span>
+    <span aria-hidden="true">↗</span>
+  </a>
+  <span class="pill">Flagship Security Analyzer</span>
+</div>
+
+<div class="callout callout--emerald"><strong>Quick Summary / Direct Answer:</strong> Heuristic password complexity rules (e.g. requiring symbols and digits) fail to measure real resistance against modern 100 GH/s GPU cracking rigs. By applying Shannon's information entropy E = L · log₂(R) alongside NIST SP 800-63B pattern penalties (repetition, sequences, dictionary terms), the Cybersecurity Risk Analyzer computes an exact bit-metric of randomness and projects realistic offline brute-force attack durations.</div>
+
+<h2 id="1-the-mathematics-of-information-entropy">1. The Mathematics of Information Entropy</h2>
+
+<p>Claude Shannon defined information entropy as the average rate at which information is produced by a stochastic source of data. For a string of length L drawn from an alphabet of size R:</p>
+
+<div class="formula-card">
+  <p class="formula-card__eq formula-card__eq--accent">E = L · log₂(R)</p>
+</div>
+
+<p>In practical vulnerability analysis, we classify the character pool R dynamically:</p>
+
+<ul>
+  <li><strong>Numeric only:</strong> R = 10 (log₂(10) ≈ 3.32 bits/char)</li>
+  <li><strong>Alphanumeric lower:</strong> R = 36 (log₂(36) ≈ 5.17 bits/char)</li>
+  <li><strong>Full mixed case + numbers:</strong> R = 62 (log₂(62) ≈ 5.95 bits/char)</li>
+  <li><strong>Base64 / Symbols:</strong> R = 94 (log₂(94) ≈ 6.55 bits/char)</li>
+</ul>
+
+<h2 id="2-gpu-cluster-brute-force-estimation">2. GPU Cluster Brute-Force Estimation</h2>
+
+<p>Modern distributed password-cracking rigs equipped with multiple NVIDIA RTX 4090 GPUs can compute approximately <strong>100 Billion hashes per second</strong> (100 × 10⁹ hashes/sec for NTLM/MD5).</p>
+
+<p>The expected time to recover a secret with total combination space S = R^L is given by:</p>
+
+<div class="formula-card">
+  <p class="formula-card__eq">T(seconds) = (R^L / 2) / (100 × 10⁹)</p>
+</div>
+
+<p>Under NIST 800-63B standards:</p>
+
+<ul>
+  <li><strong>Critical (&lt; 35 bits):</strong> Crackable in milliseconds to seconds.</li>
+  <li><strong>Moderate (35 – 60 bits):</strong> Vulnerable within hours or days of distributed cracking.</li>
+  <li><strong>Strong (&gt; 60 bits):</strong> Computationally intractable (centuries to millennia).</li>
+</ul>
+
+<div class="callout callout--emerald callout--interactive">
+  <strong>Test Live Inside the Interactive Playground</strong>
+  <p>Calculate the exact Shannon entropy, NIST grade, and brute-force time for any token or password in real time.</p>
+  <div class="callout__links">
+    <a class="btn btn--primary btn--sm" href="/labs/#security"><span>Launch Interactive Entropy Lab</span><span aria-hidden="true">→</span></a>
+    <a class="btn btn--soft btn--sm" href="/projects/cybersecurity-risk-analyzer/"><span>View Project Architecture</span><span aria-hidden="true">↗</span></a>
+  </div>
+</div>
+
+<h2 id="primary-sources--security-standards">Primary Sources &amp; Security Standards</h2>
+
+<div class="ref-list">
+  <div class="ref-card">
+    <div class="ref-card__title">1. Shannon, C. E. (1948)</div>
+    <p><em>"A Mathematical Theory of Communication"</em>. Bell System Technical Journal, 27(3), 379–423. Foundational formulation of entropy as a measure of information uncertainty.</p>
+  </div>
+  <div class="ref-card">
+    <div class="ref-card__title">2. NIST Special Publication 800-63B</div>
+    <p>Grassi, P. A. et al. (2020). <em>"Digital Identity Guidelines: Authentication and Lifecycle Management"</em>. National Institute of Standards and Technology. Recommendation for length over complexity composition rules.</p>
+  </div>
+  <div class="ref-card">
+    <div class="ref-card__title">3. Cybersecurity Risk Analyzer Repository</div>
+    <p>Soham Vyas. Open-source Python implementation. <strong>31 Stars on GitHub</strong>.</p>
+    <a href="https://github.com/vyassoham/Cybersecurity-Risk-Analyzer" target="_blank" rel="noopener noreferrer">https://github.com/vyassoham/Cybersecurity-Risk-Analyzer</a>
+  </div>
+</div>
+
+      </div>
+
+      <section class="share-cite" aria-labelledby="share-heading">
+        <div class="share-cite__head">
+          <h2 id="share-heading">Share this post</h2>
+          <p>Questions or corrections? Reach out below.</p>
+        </div>
+        <div class="share-buttons">
+          <a class="btn btn--soft btn--sm" href="https://twitter.com/intent/tweet?text=Quantifying%20Cryptographic%20Strength:%20Shannon%20Entropy%20&%20NIST%20800-63B%20Defense&amp;url=https://www.soham.lol/blog/shannon-entropy-cybersecurity/" target="_blank" rel="noopener noreferrer">Share on X</a>
+          <a class="btn btn--soft btn--sm" href="https://www.linkedin.com/sharing/share-offsite/?url=https://www.soham.lol/blog/shannon-entropy-cybersecurity/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <button class="btn btn--soft btn--sm js-copy-url" type="button" data-url="https://www.soham.lol/blog/shannon-entropy-cybersecurity/">Copy Link</button>
+        </div>
+        <div class="citation-box">
+          <p class="citation-box__label">Cite this post</p>
+          <p class="citation-box__apa" id="apa-citation">Vyas, S. (2026). "Quantifying Cryptographic Strength: Shannon Entropy & NIST 800-63B Defense". Indian Institute of Technology (IIT) Jodhpur. Available at: https://www.soham.lol/blog/shannon-entropy-cybersecurity/</p>
+          <div class="share-buttons">
+            <button class="btn btn--soft btn--sm js-copy-text" type="button" data-copy-target="apa-citation">Copy APA</button>
+            <button class="btn btn--soft btn--sm js-toggle-bibtex" type="button">Show BibTeX</button>
+          </div>
+          <pre class="citation-box__bibtex" id="bibtex-block" hidden>@misc{vyas2026shannonentropy,
+  author       = {Vyas, Soham},
+  title        = {Quantifying Cryptographic Strength: Shannon Entropy and NIST 800-63B Defense},
+  year         = {2026},
+  month        = {November},
+  institution  = {Indian Institute of Technology Jodhpur},
+  howpublished = {\url{https://www.soham.lol/blog/shannon-entropy-cybersecurity/}},
+  note         = {Technical publication, soham.lol}
+}
+</pre>
+        </div>
+      </section>
+
+      <div class="article-footer">
+        <div class="author-box">
+          <span class="author-box__avatar" aria-hidden="true">SV</span>
+          <div>
+            <strong>Soham Vyas</strong>
+            <span>Bachelor of Science (Hons) in Data Science & AI @ IIT Jodhpur · Open Source Contributor (GSoC '27)</span>
+            <div class="author-box__links">
+              <a href="https://github.com/vyassoham" target="_blank" rel="noopener noreferrer">github.com/vyassoham</a>
+              <span aria-hidden="true">·</span>
+              <a href="/">soham.lol</a>
+            </div>
+          </div>
+        </div>
+        <div class="article-footer__actions">
+          <a class="inline-link" href="/blog/">All Engineering Articles</a>
+          <a class="inline-link" href="/labs/">Open Interactive Labs →</a>
+        </div>
+      </div>
+    </div>
+
+    
+
+<section class="contact-section section-anchor" id="contact" aria-labelledby="contact-contact-heading">
+  <div class="container">
+    <div class="section-heading section-heading--center">
+      <span class="eyebrow">Get in Touch</span>
+      <h2 id="contact-contact-heading">Tell me what you are building.</h2>
+      <p>I am looking for GSoC 2027 mentorship, research conversations in symbolic computing and ML, and engineering roles.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-channels">
+        <div class="channel-grid">
+          <a class="channel-card" href="mailto:hello@soham.lol">
+            <span class="channel-card__kicker">Email</span>
+            <strong>hello@soham.lol</strong>
+            <span class="channel-card__cta">Send email <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="channel-card" href="https://github.com/vyassoham" target="_blank" rel="noopener noreferrer">
+            <span class="channel-card__kicker">GitHub</span>
+            <strong>@vyassoham</strong>
+            <span class="channel-card__cta">Repositories <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="channel-card" href="https://www.linkedin.com/in/vyassoham" target="_blank" rel="noopener noreferrer">
+            <span class="channel-card__kicker">LinkedIn</span>
+            <strong>/in/vyassoham</strong>
+            <span class="channel-card__cta">LinkedIn profile <span aria-hidden="true">↗</span></span>
+          </a>
+          <div class="channel-card channel-card--static">
+            <span class="channel-card__kicker">Campus Location</span>
+            <strong>IIT Jodhpur Campus</strong>
+            <span class="channel-card__detail">NH 62, Nagaur Road, Karwar<br>Jodhpur, Rajasthan, India<br>Timezone: Asia/Kolkata (IST)</span>
+          </div>
+        </div>
+
+        <div class="all-channels">
+          <div class="all-channels__head">
+            <span class="eyebrow">All Channels</span>
+            <button class="btn btn--soft btn--sm js-copy-email" type="button" data-email="hello@soham.lol">
+              <span data-copy-label>Copy Email</span>
+            </button>
+          </div>
+          <div class="social-links">
+            <a href="https://github.com/vyassoham" target="_blank" rel="noopener noreferrer"><strong>GitHub</strong><span>@vyassoham</span></a>
+            <a href="https://www.linkedin.com/in/vyassoham" target="_blank" rel="noopener noreferrer"><strong>LinkedIn</strong><span>/in/vyassoham</span></a>
+            <a href="https://x.com/vyasoham" target="_blank" rel="noopener noreferrer"><strong>X</strong><span>@vyasoham</span></a>
+            <a href="https://orcid.org/0009-0007-4450-4226" target="_blank" rel="noopener noreferrer"><strong>ORCID</strong><span>0009-0007-4450-4226</span></a>
+            <a href="https://linktr.ee/vyassoham" target="_blank" rel="noopener noreferrer"><strong>Linktree</strong><span>vyassoham</span></a>
+            <a href="/resume.pdf" target="_blank" rel="noopener noreferrer"><strong>Résumé</strong><span>PDF dossier ↗</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="composer-card">
+        <div class="composer-card__head">
+          <span class="eyebrow">Message composer</span>
+          <h3>Send me a note</h3>
+          <p>Fill this in and it opens a pre-written email to hello@soham.lol in your mail app. No mail app? You can copy the draft instead.</p>
+          <span class="pill pill--emerald">Replies within 24h</span>
+        </div>
+
+        <form class="contact-form js-contact-form" data-prefix="contact" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="contact-name">Name</label>
+              <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Ada Lovelace">
+              <span class="field__error" data-error-for="name" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="contact-email">Email</label>
+              <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+              <span class="field__error" data-error-for="email" aria-live="polite"></span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="contact-subject">Topic</label>
+            <select id="contact-subject" name="subject">
+              <option value="GSoC 2027 / SymPy">GSoC 2027 / SymPy</option>
+              <option value="General / hello">General / hello</option>
+              <option value="AI systems role">AI systems role</option>
+              <option value="Open-source collaboration">Open-source collaboration</option>
+              <option value="Research conversation">Research conversation</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="contact-message">Message <span data-char-count>0 chars</span></label>
+            <textarea id="contact-message" name="message" rows="5" placeholder="What are you building, and where could I help?"></textarea>
+            <span class="field__error" data-error-for="message" aria-live="polite"></span>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn--primary" type="submit">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7Z"/><path d="M22 2 11 13"/></svg>
+              <span>Open mail client</span>
+            </button>
+            <button class="btn btn--soft" type="button" data-copy-draft>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+              <span>Copy draft</span>
+            </button>
+          </div>
+          <p class="form-status" role="status" aria-live="polite"></p>
+          <p class="form-note">This is a static site with no backend. The form opens a pre-filled email in your mail app; nothing is stored or transmitted by soham.lol.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <nav aria-label="Footer Navigation" class="footer-directory">
+      <a href="/about/">About</a>
+      <span aria-hidden="true">•</span>
+      <a href="/projects/">Projects</a>
+      <span aria-hidden="true">•</span>
+      <a href="/blog/">Blog</a>
+      <span aria-hidden="true">•</span>
+      <a href="/opensource/">Open Source</a>
+      <span aria-hidden="true">•</span>
+      <a href="/labs/">Labs</a>
+      <span aria-hidden="true">•</span>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <div class="footer-main">
+      <div class="footer-brand">
+        <strong>Soham Vyas</strong>
+        <span aria-hidden="true">•</span>
+        <span>© 2026 Soham Vyas. Built with Jekyll on al-folio.</span>
+      </div>
+      <div class="footer-social">
+        <a href="https://x.com/vyasoham" target="_blank" rel="noopener noreferrer">X (@vyasoham)</a>
+        <a href="https://github.com/vyassoham/myweb" target="_blank" rel="noopener noreferrer">Source code</a>
+        <a href="https://github.com/vyassoham" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/vyassoham" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:hello@soham.lol">hello@soham.lol</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="palette" id="command-palette" hidden>
+  <div class="palette__backdrop" data-close-palette></div>
+  <div class="palette__dialog" role="dialog" aria-modal="true" aria-label="Quick search">
+    <div class="palette__search">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="palette-input" placeholder="Search pages, projects, labs, writing..." autocomplete="off" aria-label="Search portfolio">
+      <kbd>ESC</kbd>
+    </div>
+    <div class="palette__results" id="palette-results">
+      <p class="palette__group">Navigate</p>
+      <a href="/" data-search="home origin soham vyas portfolio iit jodhpur">Home <span>Origin / overview</span></a>
+      <a href="/about/" data-search="about profile academic iit jodhpur curriculum skills">About <span>Profile &amp; skills</span></a>
+      <a href="/projects/" data-search="projects systems security ai data engineering">Projects <span>7 projects</span></a>
+      <a href="/labs/" data-search="labs simulators sympy kronecker entropy lua rate limiter neural tts">Labs <span>4 live simulators</span></a>
+      <a href="/opensource/" data-search="open source sympy arviz xarray sktime cvxpy gsoc prs">Open Source <span>Verified PR index</span></a>
+      <a href="/blog/" data-search="blog engineering publications articles sympy redis shannon">Blog <span>Writing</span></a>
+      <a href="/contact/" data-search="contact email hello@soham.lol github linkedin">Contact <span>Send a message</span></a>
+      <p class="palette__group">Projects &amp; Writing</p>
+      <a href="/projects/cybersecurity-risk-analyzer/" data-search="cybersecurity risk analyzer shannon entropy nist python streamlit">Cybersecurity Risk Analyzer <span>Project deep dive</span></a>
+      <a href="/projects/ai-rate-limiter-shield/" data-search="ai rate limiter shield redis lua fastapi isolation forest">AI Rate Limiter Shield <span>Project deep dive</span></a>
+      <a href="/projects/sociallogger/" data-search="sociallogger gemini fastapi saas">SocialLogger <span>Project deep dive</span></a>
+      <a href="/projects/soham-crypto-tracker/" data-search="crypto tracker streamlit plotly coingecko 429">Soham Crypto Tracker <span>Project deep dive</span></a>
+      <a href="/blog/sympy-kronecker-trace/" data-search="sympy kronecker trace pr 31011 matrix complexity">SymPy Kronecker Trace <span>Blog publication</span></a>
+      <a href="/blog/redis-lua-rate-limiter/" data-search="redis lua rate limiter atomic sliding window">Atomic Redis Lua Rate Limiting <span>Blog publication</span></a>
+      <a href="/blog/shannon-entropy-cybersecurity/" data-search="shannon entropy nist 800-63b cybersecurity gpu">Shannon Entropy &amp; NIST Security <span>Blog publication</span></a>
+      <a href="/resume.pdf" data-search="resume cv pdf">Resume PDF <span>Download CV</span></a>
+      <p class="palette__empty" hidden>No matching destinations. Try “SymPy”, “Lua”, “entropy”, or “contact”.</p>
+    </div>
+    <div class="palette__footer"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+  </div>
+</div>
+
+<button class="to-top" id="to-top" type="button" aria-label="Back to top" title="Back to top">
+  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+<script src="/assets/js/soham.js" defer></script>
+</body>
+</html>

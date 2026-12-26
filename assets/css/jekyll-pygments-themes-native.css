@@ -1,0 +1,89 @@
+/* https://github.com/jwarby/jekyll-pygments-themes */
+.highlight pre {
+  background-color: #404040;
+}
+.highlight .c {
+  color: #999999;
+  font-style: italic;
+} /* Comment */ /* Error */
+.highlight .g {
+  color: #d0d0d0;
+} /* Generic */
+.highlight .k {
+  color: #6ab825;
+  font-weight: bold;
+} /* Keyword */
+.highlight .l {
+  color: #d0d0d0;
+} /* Literal */
+.highlight .n {
+  color: #d0d0d0;
+} /* Name */
+.highlight .o {
+  color: #d0d0d0;
+} /* Operator */
+.highlight .x {
+  color: #d0d0d0;
+} /* Other */
+.highlight .p {
+  color: #d0d0d0;
+} /* Punctuation */ /* Comment.Multiline */ /* Comment.Preproc */
+.highlight .c1 {
+  color: #999999;
+  font-style: italic;
+} /* Comment.Single */ /* Comment.Special */ /* Generic.Deleted */ /* Generic.Emph */ /* Generic.Error */ /* Generic.Heading */ /* Generic.Inserted */ /* Generic.Output */ /* Generic.Prompt */ /* Generic.Strong */ /* Generic.Subheading */
+.highlight .gt {
+  color: #d22323;
+} /* Generic.Traceback */ /* Keyword.Constant */
+.highlight .kd {
+  color: #6ab825;
+  font-weight: bold;
+} /* Keyword.Declaration */
+.highlight .kn {
+  color: #6ab825;
+  font-weight: bold;
+} /* Keyword.Namespace */
+.highlight .kp {
+  color: #6ab825;
+} /* Keyword.Pseudo */ /* Keyword.Reserved */ /* Keyword.Type */
+.highlight .ld {
+  color: #d0d0d0;
+} /* Literal.Date */
+.highlight .m {
+  color: #3677a9;
+} /* Literal.Number */
+.highlight .s {
+  color: #ed9d13;
+} /* Literal.String */ /* Name.Attribute */
+.highlight .nb {
+  color: #24909d;
+} /* Name.Builtin */
+.highlight .nc {
+  color: #447fcf;
+  text-decoration: underline;
+} /* Name.Class */
+.highlight .no {
+  color: #40ffff;
+} /* Name.Constant */ /* Name.Decorator */ /* Name.Entity */ /* Name.Exception */
+.highlight .nf {
+  color: #447fcf;
+} /* Name.Function */ /* Name.Label */ /* Name.Namespace */ /* Name.Other */
+.highlight .py {
+  color: #d0d0d0;
+} /* Name.Property */ /* Name.Tag */ /* Name.Variable */
+.highlight .ow {
+  color: #6ab825;
+  font-weight: bold;
+} /* Operator.Word */
+.highlight .w {
+  color: #666666;
+} /* Text.Whitespace */ /* Literal.Number.Float */ /* Literal.Number.Hex */
+.highlight .mi {
+  color: #3677a9;
+} /* Literal.Number.Integer */ /* Literal.Number.Oct */ /* Literal.String.Backtick */ /* Literal.String.Char */ /* Literal.String.Doc */ /* Literal.String.Double */ /* Literal.String.Escape */ /* Literal.String.Heredoc */ /* Literal.String.Interpol */ /* Literal.String.Other */ /* Literal.String.Regex */
+.highlight .s1 {
+  color: #ed9d13;
+} /* Literal.String.Single */ /* Literal.String.Symbol */
+.highlight .bp {
+  color: #24909d;
+} /* Name.Builtin.Pseudo */ /* Name.Variable.Class */ /* Name.Variable.Global */ /* Name.Variable.Instance */ /* Literal.Number.Integer.Long */

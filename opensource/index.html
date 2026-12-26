@@ -1,0 +1,877 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+
+
+
+
+
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Source Contributions — SymPy, ArviZ & xarray | Soham Vyas</title>
+<meta name="description" content="Verified December 2026 open-source contributions by Soham Vyas at IIT Jodhpur: 7 merged and 4 open SymPy PRs, 3 merged ArviZ PRs, 1 merged xarray PR, plus open PRs in sktime and CVXPY.">
+<meta name="author" content="Soham Vyas">
+<meta name="theme-color" content="#04050a">
+<meta name="color-scheme" content="dark">
+
+<link rel="canonical" href="https://www.soham.lol/opensource/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Soham Vyas">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Open Source Contributions — SymPy, ArviZ &amp; xarray | Soham Vyas">
+<meta property="og:description" content="Upstream PRs by Soham Vyas: 7 merged SymPy PRs (#31317, #31311, #31303, #31284, #31207, #31011, #31010), 4 open SymPy PRs, 3 merged ArviZ PRs, and 1 merged xarray PR.">
+<meta property="og:url" content="https://www.soham.lol/opensource/">
+<meta property="og:image" content="https://www.soham.lol/assets/og/og-opensource.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Open Source Contributions by Soham Vyas — SymPy, ArviZ, xarray, sktime, CVXPY">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@vyasoham">
+<meta name="twitter:title" content="Open Source Contributions — SymPy, ArviZ &amp; xarray | Soham Vyas">
+<meta name="twitter:description" content="Upstream open-source contributions by Soham Vyas at IIT Jodhpur, verified December 2026.">
+<meta name="twitter:image" content="https://www.soham.lol/assets/og/og-opensource.png">
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=optional" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="/assets/css/soham.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.soham.lol/#website",
+      "url": "https://www.soham.lol/",
+      "name": "Soham Vyas - Official Portfolio",
+      "alternateName": ["soham.lol", "Soham Vyas Portfolio"],
+      "description": "Official portfolio of Soham Vyas, a Data Science & Applied AI undergraduate at the Indian Institute of Technology Jodhpur, open-source contributor, and systems builder.",
+      "publisher": { "@id": "https://www.soham.lol/#person" },
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.soham.lol/#person",
+      "name": "Soham Vyas",
+      "givenName": "Soham",
+      "familyName": "Vyas",
+      "alternateName": ["vyassoham", "Soham Vyas IIT Jodhpur"],
+      "url": "https://www.soham.lol/",
+      "image": "https://www.soham.lol/assets/soham-vyas.webp",
+      "email": "mailto:hello@soham.lol",
+      "jobTitle": "Data Science & Applied AI Undergraduate, Software Developer & Open-Source Contributor",
+      "description": "Bachelor of Science (Hons) in Data Science & Artificial Intelligence student at IIT Jodhpur based in Rajasthan, India. Open-source contributor to SymPy, ArviZ, and xarray building production AI, data, and systems software.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Jodhpur",
+        "addressRegion": "Rajasthan",
+        "addressCountry": "IN"
+      },
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "Indian Institute of Technology Jodhpur",
+        "alternateName": "IIT Jodhpur",
+        "sameAs": "https://www.iitj.ac.in/",
+        "url": "https://www.iitj.ac.in/"
+      },
+      "knowsAbout": [
+        "Symbolic Computation",
+        "Computer Algebra",
+        "SymPy",
+        "Open-Source AI/ML",
+        "Applied Machine Learning",
+        "Systems Engineering",
+        "Distributed Systems",
+        "Rate Limiting",
+        "Cybersecurity",
+        "Information Theory",
+        "Python",
+        "FastAPI",
+        "Redis",
+        "Data Science",
+        "Artificial Intelligence"
+      ],
+      "sameAs": [
+        "https://github.com/vyassoham",
+        "https://www.linkedin.com/in/vyassoham",
+        "https://x.com/vyasoham",
+        "https://orcid.org/0009-0007-4450-4226",
+        "https://linktr.ee/vyassoham"
+      ]
+    }
+    
+  ]
+}
+</script>
+
+</head>
+<body class="page-inner page-opensource">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+
+
+
+<header class="site-header" id="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="/" aria-label="Soham Vyas home">
+      <span class="brand__logo"><img src="/assets/logo.webp" alt="" width="40" height="40"></span>
+      <span class="brand__text">
+        <strong>Soham Vyas</strong>
+        <span><i class="live-dot" aria-hidden="true"></i>soham.lol</span>
+      </span>
+    </a>
+
+    <nav class="primary-nav" aria-label="Primary navigation">
+      <a href="/about/" class="">About</a>
+      <a href="/projects/" class="">Projects</a>
+      <a href="/labs/" class="">Labs</a>
+      <a href="/opensource/" class="is-active">Open Source</a>
+      <a href="/blog/" class="">Blog</a>
+      <a href="/contact/" class="">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn search-trigger" type="button" data-open-palette aria-label="Open quick search" title="Quick search (Ctrl + K)">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="search-trigger__label">Search</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="btn btn--soft btn--sm js-copy-email" type="button" data-email="hello@soham.lol" title="Copy email address">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+        <span data-copy-label>Email</span>
+      </button>
+      <a class="btn btn--primary btn--sm" href="/resume.pdf" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+        <span>Resume</span>
+      </a>
+      <a class="icon-btn header-github" href="https://github.com/vyassoham" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" title="GitHub">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12.02c0 5.1 3.29 9.42 7.86 10.95.58.1.79-.25.79-.56v-2.18c-3.2.7-3.87-1.36-3.87-1.36-.52-1.34-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.52 11.52 0 0 0 23.5 12.02C23.5 5.65 18.35.5 12 .5Z"/></svg>
+      </a>
+      <button class="icon-btn mobile-toggle" type="button" data-mobile-toggle aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav aria-label="Mobile navigation">
+      <a href="/about/">About</a>
+      <a href="/projects/">Projects</a>
+      <a href="/labs/">Labs</a>
+      <a href="/opensource/">Open Source</a>
+      <a href="/blog/">Blog</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <div class="mobile-menu__actions">
+      <button class="btn btn--soft btn--sm js-copy-email" type="button" data-email="hello@soham.lol"><span data-copy-label>Copy Email</span></button>
+      <a class="btn btn--primary btn--sm" href="/resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+      <a class="icon-btn" href="https://github.com/vyassoham" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12.02c0 5.1 3.29 9.42 7.86 10.95.58.1.79-.25.79-.56v-2.18c-3.2.7-3.87-1.36-3.87-1.36-.52-1.34-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.52 11.52 0 0 0 23.5 12.02C23.5 5.65 18.35.5 12 .5Z"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+
+<main id="main-content" class="site-main">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemPage",
+  "@id": "https://www.soham.lol/opensource/#webpage",
+  "url": "https://www.soham.lol/opensource/",
+  "name": "Open Source Contributions — SymPy, ArviZ & xarray | Soham Vyas",
+  "description": "Verified December 2026 upstream contributions by Soham Vyas: 7 merged SymPy PRs, 4 open SymPy PRs, 3 merged ArviZ PRs, 1 merged xarray PR, and open PRs in sktime and CVXPY.",
+  "isPartOf": { "@id": "https://www.soham.lol/#website" },
+  "about": { "@id": "https://www.soham.lol/#person" },
+  "mainEntity": { "@id": "https://www.soham.lol/#person" },
+  "dateModified": "2026-12-23",
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "@id": "https://www.soham.lol/opensource/#breadcrumb",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Portfolio", "item": "https://www.soham.lol/" },
+      { "@type": "ListItem", "position": 2, "name": "Open Source", "item": "https://www.soham.lol/opensource/" }
+    ]
+  }
+}
+</script>
+
+<div class="page-shell os-shell">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/" class="breadcrumb__back">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        <span>Return to Full Portfolio</span>
+      </a>
+      <span aria-hidden="true">/</span>
+      <span class="breadcrumb__current">Open Source (SymPy)</span>
+    </nav>
+
+    <header class="os-header">
+      <span class="pill pill--emerald">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v4a3 3 0 0 0 3 3h6M18 15v-4a3 3 0 0 0-3-3H9"/></svg>
+        <span>Verified Dec 2026 · 11 merged PRs · 7 open PRs · 5 repositories</span>
+      </span>
+      <h1>SymPy &amp; Mathematical Systems</h1>
+      <p>I contribute to <strong>SymPy</strong> matrix expressions (<code>sympy.matrices.expressions</code>) and matrix assumptions (<code>sympy.assumptions</code>): 7 merged and 4 open PRs. I also have PRs in ArviZ, xarray, sktime, and CVXPY ahead of Google Summer of Code 2027.</p>
+    </header>
+
+    <!-- SymPy Spotlight -->
+    <section class="glass-card os-spotlight" aria-labelledby="sympy-record-title">
+      <div class="os-spotlight__head">
+        <div class="os-spotlight__id">
+          <div class="os-glyph" aria-hidden="true">∫dx</div>
+          <div>
+            <div class="os-spotlight__title-row">
+              <h2 id="sympy-record-title">SymPy Upstream Track Record</h2>
+              <span class="pill pill--emerald pill--sm">
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM18 9a9 9 0 0 1-9 9"/><circle cx="6" cy="15" r="3"/><circle cx="18" cy="6" r="3"/><path d="M6 15h6a6 6 0 0 0 6-6"/></svg>
+                <span>GSoC 2027 Candidate</span>
+              </span>
+            </div>
+            <p class="os-spotlight__sub">github.com/sympy/sympy · 7 merged PRs · 4 open PRs · reviewed and merged by core maintainer S.Y. Lee (@sylee957)</p>
+          </div>
+        </div>
+
+        <div class="os-spotlight__actions">
+          <a class="os-btn os-btn--emerald" href="https://github.com/sympy/sympy/pulls?q=is%3Apr+author%3Avyassoham+is%3Amerged" target="_blank" rel="noopener noreferrer">
+            <span>View Merged PRs (7)</span>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+          </a>
+          <a class="os-btn os-btn--ghost" href="https://github.com/sympy/sympy/pulls?q=is%3Apr+author%3Avyassoham+is%3Aopen" target="_blank" rel="noopener noreferrer">
+            <span>Open PRs (4)</span>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="os-pr-grid" role="list" aria-label="Merged SymPy pull requests">
+        
+        <div class="os-pr-card is-selected" role="listitem"
+             data-pr-card
+             data-pr-title="Diagonal Matrix Algebraic Calculus"
+             data-pr-url="https://github.com/sympy/sympy/pull/31317"
+             data-pr-verify="PR #31317 · Merged into sympy:master"
+             data-pr-before="Diagonal matrix expressions left trace, determinant, powers, inverse, conjugate, and adjoint as generic unevaluated expression nodes."
+             data-pr-after="Implemented closed-form _eval_trace, _eval_determinant, _eval_power, _eval_inverse, _eval_conjugate, and _eval_adjoint hooks for DiagMatrix and DiagonalMatrix.">
+          <div class="os-pr-card__top">
+            <a class="os-pr-link" href="https://github.com/sympy/sympy/pull/31317" target="_blank" rel="noopener noreferrer" title="View officially merged PR on GitHub">
+              <span>PR #31317</span>
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+            <span class="status-badge status-badge--merged">Merged</span>
+          </div>
+          <h3 class="os-pr-card__title">Diagonal Matrix Algebraic Calculus</h3>
+          <p class="os-pr-card__module">sympy.<wbr>matrices.<wbr>expressions.<wbr>diagonal</p>
+          <p class="os-pr-card__desc">Added closed-form trace, determinant, power, inverse, conjugate, and adjoint evaluation for DiagMatrix and DiagonalMatrix.</p>
+          <div class="os-pr-card__foot">
+            <span class="os-pr-card__math">DiagMatrix(v)^{-1} = DiagMatrix(v^{-1})</span>
+            <button type="button" class="os-pr-card__inspect" data-pr-inspect aria-pressed="true">Inspect →</button>
+          </div>
+        </div>
+        
+        <div class="os-pr-card" role="listitem"
+             data-pr-card
+             data-pr-title="PermutationMatrix Power Guard"
+             data-pr-url="https://github.com/sympy/sympy/pull/31311"
+             data-pr-verify="PR #31311 · Merged into sympy:master"
+             data-pr-before="PermutationMatrix._eval_power passed non-integer and symbolic exponents directly to Permutation.__pow__, which only handles integer powers."
+             data-pr-after="Checks that the exponent is an integer before delegating; non-integer and symbolic powers remain unevaluated instead of producing invalid permutation powers.">
+          <div class="os-pr-card__top">
+            <a class="os-pr-link" href="https://github.com/sympy/sympy/pull/31311" target="_blank" rel="noopener noreferrer" title="View officially merged PR on GitHub">
+              <span>PR #31311</span>
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+            <span class="status-badge status-badge--merged">Merged</span>
+          </div>
+          <h3 class="os-pr-card__title">PermutationMatrix Power Guard</h3>
+          <p class="os-pr-card__module">sympy.<wbr>matrices.<wbr>expressions.<wbr>permutation</p>
+          <p class="os-pr-card__desc">Fixed PermutationMatrix._eval_power for non-integer and symbolic exponents by guarding the integer-only permutation power path.</p>
+          <div class="os-pr-card__foot">
+            <span class="os-pr-card__math">P^k valid for k ∈ ℤ</span>
+            <button type="button" class="os-pr-card__inspect" data-pr-inspect aria-pressed="false">Inspect →</button>
+          </div>
+        </div>
+        
+        <div class="os-pr-card" role="listitem"
+             data-pr-card
+             data-pr-title="Hermitian / Antihermitian Squareness Guards"
+             data-pr-url="https://github.com/sympy/sympy/pull/31303"
+             data-pr-verify="PR #31303 · Merged into sympy:master"
+             data-pr-before="HermitianPredicate and AntihermitianPredicate compared elements before checking shape, so tall matrices could return True and wide matrices raised IndexError."
+             data-pr-after="Added explicit `if not mat.is_square: return False` guards to both MatrixBase predicate handlers.">
+          <div class="os-pr-card__top">
+            <a class="os-pr-link" href="https://github.com/sympy/sympy/pull/31303" target="_blank" rel="noopener noreferrer" title="View officially merged PR on GitHub">
+              <span>PR #31303</span>
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+            <span class="status-badge status-badge--merged">Merged</span>
+          </div>
+          <h3 class="os-pr-card__title">Hermitian / Antihermitian Squareness Guards</h3>
+          <p class="os-pr-card__module">sympy.<wbr>assumptions.<wbr>handlers.<wbr>sets</p>
+          <p class="os-pr-card__desc">Checks squareness before elementwise comparison in Hermitian and antihermitian assumption handlers.</p>
+          <div class="os-pr-card__foot">
+            <span class="os-pr-card__math">M non-square ⇒ Q.hermitian(M) = False</span>
+            <button type="button" class="os-pr-card__inspect" data-pr-inspect aria-pressed="false">Inspect →</button>
+          </div>
+        </div>
+        
+        <div class="os-pr-card" role="listitem"
+             data-pr-card
+             data-pr-title="KroneckerProduct Exponentiation &amp; Powers"
+             data-pr-url="https://github.com/sympy/sympy/pull/31284"
+             data-pr-verify="PR #31284 · Merged into sympy:master"
+             data-pr-before="MatPow(KroneckerProduct(A, B), p) stayed unevaluated even when the exponent was a concrete or symbolic integer."
+             data-pr-after="KroneckerProduct._eval_power(exp) distributes integer powers over square factors and returns Identity for exp = 0.">
+          <div class="os-pr-card__top">
+            <a class="os-pr-link" href="https://github.com/sympy/sympy/pull/31284" target="_blank" rel="noopener noreferrer" title="View officially merged PR on GitHub">
+              <span>PR #31284</span>
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+            <span class="status-badge status-badge--merged">Merged</span>
+          </div>
+          <h3 class="os-pr-card__title">KroneckerProduct Exponentiation & Powers</h3>
+          <p class="os-pr-card__module">sympy.<wbr>matrices.<wbr>expressions.<wbr>kronecker</p>
+          <p class="os-pr-card__desc">Implemented mixed-product power distribution for Kronecker products across concrete and symbolic integer exponents.</p>
+          <div class="os-pr-card__foot">
+            <span class="os-pr-card__math">(A ⊗ B)^p = A^p ⊗ B^p, p ∈ ℤ</span>
+            <button type="button" class="os-pr-card__inspect" data-pr-inspect aria-pressed="false">Inspect →</button>
+          </div>
+        </div>
+        
+        <div class="os-pr-card" role="listitem"
+             data-pr-card
+             data-pr-title="KroneckerProduct ZeroMatrix Canonicalization"
+             data-pr-url="https://github.com/sympy/sympy/pull/31207"
+             data-pr-verify="PR #31207 · Merged into sympy:master"
+             data-pr-before="KroneckerProduct containing a ZeroMatrix factor remained unevaluated after .doit() and failed fuzzy boolean matrix checks."
+             data-pr-after="KroneckerProduct with a ZeroMatrix factor canonicalizes to a single ZeroMatrix with the correct dimensions.">
+          <div class="os-pr-card__top">
+            <a class="os-pr-link" href="https://github.com/sympy/sympy/pull/31207" target="_blank" rel="noopener noreferrer" title="View officially merged PR on GitHub">
+              <span>PR #31207</span>
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+            <span class="status-badge status-badge--merged">Merged</span>
+          </div>
+          <h3 class="os-pr-card__title">KroneckerProduct ZeroMatrix Canonicalization</h3>
+          <p class="os-pr-card__module">sympy.<wbr>matrices.<wbr>expressions.<wbr>kronecker</p>
+          <p class="os-pr-card__desc">Canonicalized Kronecker products with a ZeroMatrix factor into a single ZeroMatrix and simplified factor extraction.</p>
+          <div class="os-pr-card__foot">
+            <span class="os-pr-card__math">A ⊗ 0_{m×n} = 0_{(rows·m)×(cols·n)}</span>
+            <button type="button" class="os-pr-card__inspect" data-pr-inspect aria-pressed="false">Inspect →</button>
+          </div>
+        </div>
+        
+        <div class="os-pr-card" role="listitem"
+             data-pr-card
+             data-pr-title="KroneckerProduct.trace() Evaluation"
+             data-pr-url="https://github.com/sympy/sympy/pull/31011"
+             data-pr-verify="PR #31011 · Merged into sympy:master"
+             data-pr-before="KroneckerProduct._eval_trace called trace(a) unconditionally on each factor, raising NonSquareMatrixError for rectangular factors (e.g., 2×3 ⊗ 3×2) even when the overall product is square."
+             data-pr-after="Added `if not all(a.is_square for a in self.args): return None` (matching _eval_determinant), leaving Trace(kp) unevaluated for non-square or indeterminate factors while keeping Mul(*[trace(a) ...]) for square ones.">
+          <div class="os-pr-card__top">
+            <a class="os-pr-link" href="https://github.com/sympy/sympy/pull/31011" target="_blank" rel="noopener noreferrer" title="View officially merged PR on GitHub">
+              <span>PR #31011</span>
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+            <span class="status-badge status-badge--merged">Merged</span>
+          </div>
+          <h3 class="os-pr-card__title">KroneckerProduct.trace() Evaluation</h3>
+          <p class="os-pr-card__module">sympy.<wbr>matrices.<wbr>expressions.<wbr>kronecker</p>
+          <p class="os-pr-card__desc">Guarded KroneckerProduct._eval_trace so rectangular factors forming a square product stay unevaluated instead of raising NonSquareMatrixError.</p>
+          <div class="os-pr-card__foot">
+            <span class="os-pr-card__math">tr(A ⊗ B) = tr(A) · tr(B) (square factors)</span>
+            <button type="button" class="os-pr-card__inspect" data-pr-inspect aria-pressed="false">Inspect →</button>
+          </div>
+        </div>
+        
+        <div class="os-pr-card" role="listitem"
+             data-pr-card
+             data-pr-title="MatrixUnit.trace() Canonical Evaluation"
+             data-pr-url="https://github.com/sympy/sympy/pull/31010"
+             data-pr-verify="PR #31010 · Merged into sympy:master"
+             data-pr-before="Trace(MatrixUnit(n, n, i, j)) returned incorrect results for diagonal matrix units, and is_square needed a valid boolean contract."
+             data-pr-after="MatrixUnit.trace() evaluates to KroneckerDelta(i, j) with bounded indices, and is_square returns a fuzzy-safe boolean.">
+          <div class="os-pr-card__top">
+            <a class="os-pr-link" href="https://github.com/sympy/sympy/pull/31010" target="_blank" rel="noopener noreferrer" title="View officially merged PR on GitHub">
+              <span>PR #31010</span>
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+            <span class="status-badge status-badge--merged">Merged</span>
+          </div>
+          <h3 class="os-pr-card__title">MatrixUnit.trace() Canonical Evaluation</h3>
+          <p class="os-pr-card__module">sympy.<wbr>matrices.<wbr>expressions.<wbr>special</p>
+          <p class="os-pr-card__desc">Fixed MatrixUnit trace evaluation to KroneckerDelta(i, j) and corrected is_square for square matrix units.</p>
+          <div class="os-pr-card__foot">
+            <span class="os-pr-card__math">tr(E_{i,j}) = δ_{i,j}</span>
+            <button type="button" class="os-pr-card__inspect" data-pr-inspect aria-pressed="false">Inspect →</button>
+          </div>
+        </div>
+        
+      </div>
+
+      <!-- Algebraic Transformation Inspector -->
+      <div class="os-inspector" data-inspector aria-live="polite">
+        
+        <div class="os-inspector__head">
+          <div class="os-inspector__title">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h2M12 10h2M16 10h.01M8 14h2M12 14h2M16 14h.01M8 18h2M12 18h2M16 18h.01"/></svg>
+            <span>Algebraic Transformation Inspector: <span data-inspector-title>Diagonal Matrix Algebraic Calculus</span></span>
+          </div>
+          <a class="os-verify" href="https://github.com/sympy/sympy/pull/31317" target="_blank" rel="noopener noreferrer" data-inspector-link>
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+            <span data-inspector-verify>PR #31317 · Merged into sympy:master</span>
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
+        <div class="os-inspector__grid">
+          <div class="os-diff os-diff--before">
+            <span class="os-diff__label">Before:</span>
+            <p data-inspector-before>Diagonal matrix expressions left trace, determinant, powers, inverse, conjugate, and adjoint as generic unevaluated expression nodes.</p>
+          </div>
+          <div class="os-diff os-diff--after">
+            <span class="os-diff__label">After:</span>
+            <p data-inspector-after>Implemented closed-form _eval_trace, _eval_determinant, _eval_power, _eval_inverse, _eval_conjugate, and _eval_adjoint hooks for DiagMatrix and DiagonalMatrix.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Open SymPy PRs -->
+      <div class="os-open">
+        <div class="os-open__head">
+          <div class="os-open__title">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>
+            <h3>Open SymPy Pull Requests (4)</h3>
+          </div>
+          <a class="inline-link" href="https://github.com/sympy/sympy/pulls?q=is%3Apr+author%3Avyassoham+is%3Aopen" target="_blank" rel="noopener noreferrer">
+            <span>View on GitHub</span>
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+          </a>
+        </div>
+        <div class="os-open__grid">
+          
+          <a class="os-open-card" href="https://github.com/sympy/sympy/pull/31336" target="_blank" rel="noopener noreferrer">
+            <span class="os-open-card__top">
+              <span class="os-open-card__num">
+                <span>PR #31336</span>
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+              </span>
+              <span class="status-badge status-badge--open">Open</span>
+            </span>
+            <span class="os-open-card__title">matrices.expressions: evaluate Trace and Determinant for CompanionMatrix</span>
+          </a>
+          
+          <a class="os-open-card" href="https://github.com/sympy/sympy/pull/31232" target="_blank" rel="noopener noreferrer">
+            <span class="os-open-card__top">
+              <span class="os-open-card__num">
+                <span>PR #31232</span>
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+              </span>
+              <span class="status-badge status-badge--open">Open</span>
+            </span>
+            <span class="os-open-card__title">assumptions: register KroneckerProduct in matrix predicate handlers</span>
+          </a>
+          
+          <a class="os-open-card" href="https://github.com/sympy/sympy/pull/31746" target="_blank" rel="noopener noreferrer">
+            <span class="os-open-card__top">
+              <span class="os-open-card__num">
+                <span>PR #31746</span>
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+              </span>
+              <span class="status-badge status-badge--open">Open</span>
+            </span>
+            <span class="os-open-card__title">solvers: use exact polynomial remainder in checksol for ComplexRootOf</span>
+          </a>
+          
+          <a class="os-open-card" href="https://github.com/sympy/sympy/pull/31593" target="_blank" rel="noopener noreferrer">
+            <span class="os-open-card__top">
+              <span class="os-open-card__num">
+                <span>PR #31593</span>
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+              </span>
+              <span class="status-badge status-badge--open">Open</span>
+            </span>
+            <span class="os-open-card__title">polys: handle expanded constants in _construct_composite and filter zeros in sympy_dict_to_dm</span>
+          </a>
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- Additional organizations -->
+    <section class="os-orgs" aria-labelledby="os-orgs-title">
+      <div class="os-orgs__head">
+        <div>
+          <h2 id="os-orgs-title">More Open-Source Contributions</h2>
+          <p>Grouped by organization · merged and open PRs verified December 2026.</p>
+        </div>
+        <a class="inline-link" href="https://github.com/vyassoham" target="_blank" rel="noopener noreferrer">
+          <span>View GitHub profile</span>
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+        </a>
+      </div>
+
+      <div class="os-org-grid">
+        
+        <article class="glass-card os-org-card">
+          <div class="os-org-card__head">
+            <div>
+              <h3>ArviZ</h3>
+              <a class="os-org-card__repo" href="https://github.com/arviz-devs/arviz-stats" target="_blank" rel="noopener noreferrer">
+                <span>arviz-devs/arviz-stats</span>
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+              </a>
+            </div>
+            <div class="os-org-card__pills">
+              <span class="os-count os-count--merged">3 Merged</span>
+              
+            </div>
+          </div>
+          <ul class="os-org-card__list">
+            
+            <li class="os-org-pr">
+              <div class="os-org-pr__head">
+                <a class="os-org-pr__num" href="https://github.com/arviz-devs/arviz-stats/pull/616" target="_blank" rel="noopener noreferrer">
+                  <span>PR #616</span>
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                </a>
+                
+                <span class="status-badge status-badge--merged">Merged</span>
+                
+              </div>
+              <p class="os-org-pr__title">Use raw log_likelihood ratios for loo_expectations k-hat</p>
+            </li>
+            
+            <li class="os-org-pr">
+              <div class="os-org-pr__head">
+                <a class="os-org-pr__num" href="https://github.com/arviz-devs/arviz-stats/pull/622" target="_blank" rel="noopener noreferrer">
+                  <span>PR #622</span>
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                </a>
+                
+                <span class="status-badge status-badge--merged">Merged</span>
+                
+              </div>
+              <p class="os-org-pr__title">Allow log_lik_fun in SamplingWrapper.check_implemented_methods</p>
+            </li>
+            
+            <li class="os-org-pr">
+              <div class="os-org-pr__head">
+                <a class="os-org-pr__num" href="https://github.com/arviz-devs/arviz-stats/pull/624" target="_blank" rel="noopener noreferrer">
+                  <span>PR #624</span>
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                </a>
+                
+                <span class="status-badge status-badge--merged">Merged</span>
+                
+              </div>
+              <p class="os-org-pr__title">Handle scalar probs in loo_influence</p>
+            </li>
+            
+          </ul>
+        </article>
+        
+        <article class="glass-card os-org-card">
+          <div class="os-org-card__head">
+            <div>
+              <h3>xarray</h3>
+              <a class="os-org-card__repo" href="https://github.com/pydata/xarray" target="_blank" rel="noopener noreferrer">
+                <span>pydata/xarray</span>
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+              </a>
+            </div>
+            <div class="os-org-card__pills">
+              <span class="os-count os-count--merged">1 Merged</span>
+              
+            </div>
+          </div>
+          <ul class="os-org-card__list">
+            
+            <li class="os-org-pr">
+              <div class="os-org-pr__head">
+                <a class="os-org-pr__num" href="https://github.com/pydata/xarray/pull/12001" target="_blank" rel="noopener noreferrer">
+                  <span>PR #12001</span>
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                </a>
+                
+                <span class="status-badge status-badge--merged">Merged</span>
+                
+              </div>
+              <p class="os-org-pr__title">Use PEP 695 type parameters in backends, rolling, and missing</p>
+            </li>
+            
+          </ul>
+        </article>
+        
+        <article class="glass-card os-org-card">
+          <div class="os-org-card__head">
+            <div>
+              <h3>sktime</h3>
+              <a class="os-org-card__repo" href="https://github.com/sktime/sktime" target="_blank" rel="noopener noreferrer">
+                <span>sktime/sktime</span>
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+              </a>
+            </div>
+            <div class="os-org-card__pills">
+              
+              <span class="os-count os-count--open">2 Open</span>
+            </div>
+          </div>
+          <ul class="os-org-card__list">
+            
+            <li class="os-org-pr">
+              <div class="os-org-pr__head">
+                <a class="os-org-pr__num" href="https://github.com/sktime/sktime/pull/12431" target="_blank" rel="noopener noreferrer">
+                  <span>PR #12431</span>
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                </a>
+                
+                <span class="status-badge status-badge--open">Open</span>
+                
+              </div>
+              <p class="os-org-pr__title">[BUG] Skip test_conditional_deseasonalization when statsmodels is not installed</p>
+            </li>
+            
+            <li class="os-org-pr">
+              <div class="os-org-pr__head">
+                <a class="os-org-pr__num" href="https://github.com/sktime/sktime/pull/12439" target="_blank" rel="noopener noreferrer">
+                  <span>PR #12439</span>
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                </a>
+                
+                <span class="status-badge status-badge--open">Open</span>
+                
+              </div>
+              <p class="os-org-pr__title">[BUG] Fix integer fh TypeError in test_arar.py</p>
+            </li>
+            
+          </ul>
+        </article>
+        
+        <article class="glass-card os-org-card">
+          <div class="os-org-card__head">
+            <div>
+              <h3>CVXPY</h3>
+              <a class="os-org-card__repo" href="https://github.com/cvxpy/cvxpy" target="_blank" rel="noopener noreferrer">
+                <span>cvxpy/cvxpy</span>
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+              </a>
+            </div>
+            <div class="os-org-card__pills">
+              
+              <span class="os-count os-count--open">1 Open</span>
+            </div>
+          </div>
+          <ul class="os-org-card__list">
+            
+            <li class="os-org-pr">
+              <div class="os-org-pr__head">
+                <a class="os-org-pr__num" href="https://github.com/cvxpy/cvxpy/pull/3804" target="_blank" rel="noopener noreferrer">
+                  <span>PR #3804</span>
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                </a>
+                
+                <span class="status-badge status-badge--open">Open</span>
+                
+              </div>
+              <p class="os-org-pr__title">Re-enable TestQuantumRelEntr.test_1 on Windows</p>
+            </li>
+            
+          </ul>
+        </article>
+        
+      </div>
+    </section>
+  </div>
+</div>
+
+
+
+<section class="contact-section section-anchor" id="contact" aria-labelledby="opensource-contact-heading">
+  <div class="container">
+    <div class="section-heading section-heading--center">
+      <span class="eyebrow">Get in Touch</span>
+      <h2 id="opensource-contact-heading">Tell me what you are building.</h2>
+      <p>I am looking for GSoC 2027 mentorship, research conversations in symbolic computing and ML, and engineering roles.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-channels">
+        <div class="channel-grid">
+          <a class="channel-card" href="mailto:hello@soham.lol">
+            <span class="channel-card__kicker">Email</span>
+            <strong>hello@soham.lol</strong>
+            <span class="channel-card__cta">Send email <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="channel-card" href="https://github.com/vyassoham" target="_blank" rel="noopener noreferrer">
+            <span class="channel-card__kicker">GitHub</span>
+            <strong>@vyassoham</strong>
+            <span class="channel-card__cta">Repositories <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="channel-card" href="https://www.linkedin.com/in/vyassoham" target="_blank" rel="noopener noreferrer">
+            <span class="channel-card__kicker">LinkedIn</span>
+            <strong>/in/vyassoham</strong>
+            <span class="channel-card__cta">LinkedIn profile <span aria-hidden="true">↗</span></span>
+          </a>
+          <div class="channel-card channel-card--static">
+            <span class="channel-card__kicker">Campus Location</span>
+            <strong>IIT Jodhpur Campus</strong>
+            <span class="channel-card__detail">NH 62, Nagaur Road, Karwar<br>Jodhpur, Rajasthan, India<br>Timezone: Asia/Kolkata (IST)</span>
+          </div>
+        </div>
+
+        <div class="all-channels">
+          <div class="all-channels__head">
+            <span class="eyebrow">All Channels</span>
+            <button class="btn btn--soft btn--sm js-copy-email" type="button" data-email="hello@soham.lol">
+              <span data-copy-label>Copy Email</span>
+            </button>
+          </div>
+          <div class="social-links">
+            <a href="https://github.com/vyassoham" target="_blank" rel="noopener noreferrer"><strong>GitHub</strong><span>@vyassoham</span></a>
+            <a href="https://www.linkedin.com/in/vyassoham" target="_blank" rel="noopener noreferrer"><strong>LinkedIn</strong><span>/in/vyassoham</span></a>
+            <a href="https://x.com/vyasoham" target="_blank" rel="noopener noreferrer"><strong>X</strong><span>@vyasoham</span></a>
+            <a href="https://orcid.org/0009-0007-4450-4226" target="_blank" rel="noopener noreferrer"><strong>ORCID</strong><span>0009-0007-4450-4226</span></a>
+            <a href="https://linktr.ee/vyassoham" target="_blank" rel="noopener noreferrer"><strong>Linktree</strong><span>vyassoham</span></a>
+            <a href="/resume.pdf" target="_blank" rel="noopener noreferrer"><strong>Résumé</strong><span>PDF dossier ↗</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="composer-card">
+        <div class="composer-card__head">
+          <span class="eyebrow">Message composer</span>
+          <h3>Send me a note</h3>
+          <p>Fill this in and it opens a pre-written email to hello@soham.lol in your mail app. No mail app? You can copy the draft instead.</p>
+          <span class="pill pill--emerald">Replies within 24h</span>
+        </div>
+
+        <form class="contact-form js-contact-form" data-prefix="opensource" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="opensource-name">Name</label>
+              <input id="opensource-name" name="name" type="text" autocomplete="name" placeholder="Ada Lovelace">
+              <span class="field__error" data-error-for="name" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="opensource-email">Email</label>
+              <input id="opensource-email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+              <span class="field__error" data-error-for="email" aria-live="polite"></span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="opensource-subject">Topic</label>
+            <select id="opensource-subject" name="subject">
+              <option value="GSoC 2027 / SymPy">GSoC 2027 / SymPy</option>
+              <option value="General / hello">General / hello</option>
+              <option value="AI systems role">AI systems role</option>
+              <option value="Open-source collaboration">Open-source collaboration</option>
+              <option value="Research conversation">Research conversation</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="opensource-message">Message <span data-char-count>0 chars</span></label>
+            <textarea id="opensource-message" name="message" rows="5" placeholder="What are you building, and where could I help?"></textarea>
+            <span class="field__error" data-error-for="message" aria-live="polite"></span>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn--primary" type="submit">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7Z"/><path d="M22 2 11 13"/></svg>
+              <span>Open mail client</span>
+            </button>
+            <button class="btn btn--soft" type="button" data-copy-draft>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+              <span>Copy draft</span>
+            </button>
+          </div>
+          <p class="form-status" role="status" aria-live="polite"></p>
+          <p class="form-note">This is a static site with no backend. The form opens a pre-filled email in your mail app; nothing is stored or transmitted by soham.lol.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+</main>
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <nav aria-label="Footer Navigation" class="footer-directory">
+      <a href="/about/">About</a>
+      <span aria-hidden="true">•</span>
+      <a href="/projects/">Projects</a>
+      <span aria-hidden="true">•</span>
+      <a href="/blog/">Blog</a>
+      <span aria-hidden="true">•</span>
+      <a href="/opensource/">Open Source</a>
+      <span aria-hidden="true">•</span>
+      <a href="/labs/">Labs</a>
+      <span aria-hidden="true">•</span>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <div class="footer-main">
+      <div class="footer-brand">
+        <strong>Soham Vyas</strong>
+        <span aria-hidden="true">•</span>
+        <span>© 2026 Soham Vyas. Built with Jekyll on al-folio.</span>
+      </div>
+      <div class="footer-social">
+        <a href="https://x.com/vyasoham" target="_blank" rel="noopener noreferrer">X (@vyasoham)</a>
+        <a href="https://github.com/vyassoham/myweb" target="_blank" rel="noopener noreferrer">Source code</a>
+        <a href="https://github.com/vyassoham" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/vyassoham" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:hello@soham.lol">hello@soham.lol</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="palette" id="command-palette" hidden>
+  <div class="palette__backdrop" data-close-palette></div>
+  <div class="palette__dialog" role="dialog" aria-modal="true" aria-label="Quick search">
+    <div class="palette__search">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="palette-input" placeholder="Search pages, projects, labs, writing..." autocomplete="off" aria-label="Search portfolio">
+      <kbd>ESC</kbd>
+    </div>
+    <div class="palette__results" id="palette-results">
+      <p class="palette__group">Navigate</p>
+      <a href="/" data-search="home origin soham vyas portfolio iit jodhpur">Home <span>Origin / overview</span></a>
+      <a href="/about/" data-search="about profile academic iit jodhpur curriculum skills">About <span>Profile &amp; skills</span></a>
+      <a href="/projects/" data-search="projects systems security ai data engineering">Projects <span>7 projects</span></a>
+      <a href="/labs/" data-search="labs simulators sympy kronecker entropy lua rate limiter neural tts">Labs <span>4 live simulators</span></a>
+      <a href="/opensource/" data-search="open source sympy arviz xarray sktime cvxpy gsoc prs">Open Source <span>Verified PR index</span></a>
+      <a href="/blog/" data-search="blog engineering publications articles sympy redis shannon">Blog <span>Writing</span></a>
+      <a href="/contact/" data-search="contact email hello@soham.lol github linkedin">Contact <span>Send a message</span></a>
+      <p class="palette__group">Projects &amp; Writing</p>
+      <a href="/projects/cybersecurity-risk-analyzer/" data-search="cybersecurity risk analyzer shannon entropy nist python streamlit">Cybersecurity Risk Analyzer <span>Project deep dive</span></a>
+      <a href="/projects/ai-rate-limiter-shield/" data-search="ai rate limiter shield redis lua fastapi isolation forest">AI Rate Limiter Shield <span>Project deep dive</span></a>
+      <a href="/projects/sociallogger/" data-search="sociallogger gemini fastapi saas">SocialLogger <span>Project deep dive</span></a>
+      <a href="/projects/soham-crypto-tracker/" data-search="crypto tracker streamlit plotly coingecko 429">Soham Crypto Tracker <span>Project deep dive</span></a>
+      <a href="/blog/sympy-kronecker-trace/" data-search="sympy kronecker trace pr 31011 matrix complexity">SymPy Kronecker Trace <span>Blog publication</span></a>
+      <a href="/blog/redis-lua-rate-limiter/" data-search="redis lua rate limiter atomic sliding window">Atomic Redis Lua Rate Limiting <span>Blog publication</span></a>
+      <a href="/blog/shannon-entropy-cybersecurity/" data-search="shannon entropy nist 800-63b cybersecurity gpu">Shannon Entropy &amp; NIST Security <span>Blog publication</span></a>
+      <a href="/resume.pdf" data-search="resume cv pdf">Resume PDF <span>Download CV</span></a>
+      <p class="palette__empty" hidden>No matching destinations. Try “SymPy”, “Lua”, “entropy”, or “contact”.</p>
+    </div>
+    <div class="palette__footer"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+  </div>
+</div>
+
+
+<button class="to-top" id="to-top" type="button" aria-label="Back to top" title="Back to top">
+  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script src="/assets/js/soham.js" defer></script>
+</body>
+</html>
